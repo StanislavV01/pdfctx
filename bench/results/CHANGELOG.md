@@ -85,3 +85,18 @@ Paired bootstrap vs pdfctx-tables: R@10 +0.107 [+0.053, +0.167], 18 won / 2 lost
 [+0.053, +0.160]. By type (R@10): metrics-generated 0.64 → 0.78, domain-relevant 0.40 → 0.56,
 novel-generated 0.66 → 0.68. Corpus scope R@10 0.200 → 0.213. Caveat: the entries are generic accounting
 terms, but they were written knowing the benchmark's question style; no held-out split exists.
+
+## Dense, rerank and pdf-mcp (CI, parallel workflow, commit c1cb3c5, no glossary)
+
+| system | R@1 | R@3 | R@5 | R@10 | MRR | tok | p50 latency |
+|---|---|---|---|---|---|---|---|
+| pdfctx-rerank | 0.267 | 0.447 | 0.540 | 0.713 | 0.389 | 505 | 8.5 s |
+| pdf-mcp | 0.247 | 0.427 | 0.553 | 0.693 | 0.368 | 940 | 20.3 s |
+| pdfctx-hybrid | did not finish in 5 h (embedding all units on a CI runner) | | | | | | |
+
+Paired bootstrap against pdfctx-glossary (the default). pdf-mcp: R@10 +0.020 [−0.073, +0.107], R@1
++0.047 [−0.027, +0.120]. pdfctx-rerank: R@10 +0.040 [−0.033, +0.113], R@1 +0.067 [−0.013, +0.147]. All
+three are statistically tied. R@10 by type (glossary / pdf-mcp / rerank): metrics-generated
+0.78 / 0.72 / 0.86, domain-relevant 0.56 / 0.52 / 0.46, novel-generated 0.68 / 0.84 / 0.82.
+Next experiment: glossary + rerank together, and rerank over BM25 candidates only (no dense pass) to
+keep it fast.

@@ -38,6 +38,8 @@ is involved and nothing is graded by a model.
 | pdfctx: + section context | 0.160 | 0.267 | 0.353 | 0.500 | 0.242 | 572 |
 | pdfctx: + table rows | 0.167 | 0.313 | 0.393 | 0.567 | 0.269 | 458 |
 | **pdfctx: + finance glossary (default)** | **0.200** | **0.407** | **0.500** | **0.673** | **0.332** | **419** |
+| pdfctx: + dense vectors + cross-encoder rerank (no glossary) | 0.267 | 0.447 | 0.540 | 0.713 | 0.389 | 505 |
+| [`jztan/pdf-mcp`](https://github.com/jztan/pdf-mcp) `pdf_search`, mode auto | 0.247 | 0.427 | 0.553 | 0.693 | 0.368 | 940 |
 
 **The default finds the evidence page in the top 10 for 67% of questions, against 51% for page search,
 and hands the agent 11× fewer tokens.** The paired bootstrap (`python3 -m bench.compare`, 10,000 resamples)
@@ -63,9 +65,18 @@ metric questions and from 0.40 to 0.56 on domain questions. Novel questions stay
 - **Tokens** count passage text only (len/4), not the JSON fields around it.
 - **Full log.** [`bench/results/CHANGELOG.md`](bench/results/CHANGELOG.md) records every choice, including
   what did not work: summed page boosts lost to boilerplate, and document routing hurt corpus search.
-- **Dense vectors, a cross-encoder reranker and [`jztan/pdf-mcp`](https://github.com/jztan/pdf-mcp)** run in
-  the [parallel benchmark workflow](.github/workflows/bench-matrix.yml), and their rows are added here when
-  that run finishes.
+- **Compared with pdf-mcp and the reranker, it is a tie.** Both score higher than the lexical default,
+  but within noise. Against the default, pdf-mcp gets R@10 +0.020 with 95% CI [−0.073, +0.107], and the
+  reranker +0.040 [−0.033, +0.113]. Rank-1 leans their way (+0.047 and +0.067), and the CIs still cross
+  zero. By question type the rankings differ: on human-written "novel" questions both reach 0.82–0.84
+  R@10 against 0.68, while on domain questions the glossary leads (0.56 against 0.52 and 0.46).
+- **The difference is cost.** Median latency per question was 45 ms for the default, 8.5 s for the
+  reranker (CPU) and 20 s for pdf-mcp, which re-reads the filing for each query. pdf-mcp also returns
+  2.2× the tokens. The latencies come from different machines (default measured locally, the other two on
+  CI runners), so compare orders of magnitude only.
+- **Dense vectors alone** (`pdfctx-hybrid`) did not finish within the 5-hour CI limit. Embedding every
+  block and table row of 84 filings on a 4-core runner is too slow, so dense search stays opt-in
+  (`pdfctx[embed]`).
 
 Corpus scope (search all 84 filings at once) stays hard: R@10 0.213 with the glossary vs 0.187 for the baseline
 at 13× fewer tokens, but rank-1 is lower (0.073 vs 0.093). Finding the right filing among 84 similar ones
