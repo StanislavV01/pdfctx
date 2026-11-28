@@ -151,7 +151,10 @@ def create_cloud_app(data_dir: Path | str, public_url: str, host: str = "127.0.0
             "could sign in as any user. Set it, or PDFCTX_LOG_SIGNIN_LINKS=1 for a private test server."
         )
     signin_times: dict[str, list[float]] = {}
-    acc = Accounts(data_dir / "accounts.db")
+    default_plan = os.environ.get("PDFCTX_DEFAULT_PLAN", "free")
+    if default_plan != "free" and secure_cookie:
+        raise PdfctxError("PDFCTX_DEFAULT_PLAN is for local demos only (http:// public URL)")
+    acc = Accounts(data_dir / "accounts.db", default_plan=default_plan)
     tenants = Tenants(data_dir)
 
     # -- who is calling --------------------------------------------------------------------------

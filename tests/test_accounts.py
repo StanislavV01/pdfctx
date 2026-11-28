@@ -102,3 +102,11 @@ def test_quota_free_is_lifetime_paid_is_monthly(acc):
 
 def test_stripe_events_are_processed_once(acc):
     assert acc.first_time_event("evt_1") and not acc.first_time_event("evt_1")
+
+
+def test_default_plan_for_local_demos(tmp_path):
+    a = Accounts(tmp_path / "d.db", default_plan="team")
+    assert a.workspace_for_user(a.verify_magic(a.request_magic("x@y.co"))).plan == "team"
+    a.close()
+    with pytest.raises(PdfctxError):
+        Accounts(tmp_path / "e.db", default_plan="gold")

@@ -89,8 +89,11 @@ class Workspace:
 
 
 class Accounts:
-    def __init__(self, path: Path | str, now=_now):
+    def __init__(self, path: Path | str, now=_now, default_plan: str = "free"):
         self.path = Path(path)
+        if default_plan not in PLANS:
+            raise PdfctxError(f"unknown plan '{default_plan}'")
+        self.default_plan = default_plan  # plan of new workspaces (a local demo can start on "team")
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.now = now  # injectable clock for tests
         self._lock = threading.RLock()
@@ -167,8 +170,8 @@ class Accounts:
         try:
             self.db.execute("INSERT INTO users VALUES (?,?,?)", (uid, email, _iso(self.now())))
             self.db.execute(
-                "INSERT INTO workspaces (id, owner_id, name, created_at) VALUES (?,?,?,?)",
-                (wid, uid, email.split("@")[0], _iso(self.now())),
+                "INSERT INTO workspaces (id, owner_id, name, plan, created_at) VALUES (?,?,?,?,?)",
+                (wid, uid, email.split("@")[0], self.default_plan, _iso(self.now())),
             )
             self.db.execute("COMMIT")
         except Exception:

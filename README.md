@@ -156,6 +156,9 @@ call.
 ./scripts/demo.sh                    # or: ./scripts/demo.sh ~/Documents/reports
 ```
 
+`./scripts/cloud-demo.sh` runs pdfctx Cloud the same way, with landing, sign-in, metrics table and API keys.
+The sign-in link is printed in the terminal. Deploying it is described in [docs/DEPLOY.md](docs/DEPLOY.md).
+
 **HTTP (REST + remote MCP)**
 
 ```bash
