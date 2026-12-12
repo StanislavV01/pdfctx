@@ -79,8 +79,14 @@ class Library:
     # -- indexing -----------------------------------------------------------------------------
 
     def refresh(self, force: bool = False) -> IndexReport | None:
-        """Re-index roots when files were added, changed or removed (checked at most every interval)."""
-        with self._lock:
+        """Re-index roots when files were added, changed or removed (checked at most every interval).
+
+        If another thread is already re-indexing, return at once: callers search the index as it is and
+        see the new files on a later call, instead of waiting for a large file to finish.
+        """
+        if not self._lock.acquire(blocking=force):
+            return None
+        try:
             now = time.monotonic()
             if not force and now - self._last_refresh < self.refresh_interval:
                 return None
@@ -91,6 +97,8 @@ class Library:
                 return None
             self._fingerprint = fingerprint
             return index_paths(self.store, self.roots, self.options)
+        finally:
+            self._lock.release()
 
     def index(self, paths: list[Path]) -> IndexReport:
         with self._lock:

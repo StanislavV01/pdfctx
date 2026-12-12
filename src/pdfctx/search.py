@@ -117,6 +117,9 @@ class SearchConfig:
     route_mode: str = "boost"  # "filter": search only the routed documents; "boost": favour them
     route_weight: float = 1.0  # boost mode: a routed document's units score up to (1 + weight) ×
     year_bonus: float = 1.0  # card score added when the document is about a year the query names
+    # "bm25": with one ranking (no vectors), score by BM25 strength relative to the best match, so a
+    # passage that matches every word beats two weak matches on one page. "rrf": rank positions only.
+    fusion: str = "bm25"
 
 
 @dataclass
@@ -134,16 +137,25 @@ def _scope_sql(doc_ids: list[str] | None) -> tuple[str, list[str]]:
     return f" AND u.doc_id IN ({','.join('?' * len(doc_ids))})", list(doc_ids)
 
 
-def _bm25(store: Store, query: str, doc_ids: list[str] | None, cfg: SearchConfig) -> list[int]:
+def _bm25_scored(
+    store: Store, query: str, doc_ids: list[str] | None, cfg: SearchConfig
+) -> list[tuple[int, float]]:
+    """(rowid, strength) best first; strength is -bm25, so higher is better."""
     q = fts_query(query)
     if q is None or doc_ids == []:
         return []
     scope, args = _scope_sql(doc_ids)
     sql = (
-        "SELECT u.rowid FROM units_fts JOIN units u ON u.rowid = units_fts.rowid "
-        f"WHERE units_fts MATCH ?{scope} ORDER BY bm25(units_fts, ?, 1.0) LIMIT ?"
+        "SELECT u.rowid, bm25(units_fts, ?, 1.0) AS s "
+        "FROM units_fts JOIN units u ON u.rowid = units_fts.rowid "
+        f"WHERE units_fts MATCH ?{scope} ORDER BY s LIMIT ?"
     )
-    return [r[0] for r in store.db.execute(sql, [q, *args, cfg.context_weight, cfg.k_candidates])]
+    rows = store.db.execute(sql, [cfg.context_weight, q, *args, cfg.k_candidates])
+    return [(r[0], -r[1]) for r in rows]
+
+
+def _bm25(store: Store, query: str, doc_ids: list[str] | None, cfg: SearchConfig) -> list[int]:
+    return [r for r, _ in _bm25_scored(store, query, doc_ids, cfg)]
 
 
 def _dense(
@@ -234,18 +246,28 @@ def search(
         prior = {m.doc_id: m.score for m in routed}
 
     rankings: list[list[int]] = []
+    strength: dict[int, float] = {}
     bm25_query = expand(query) if cfg.glossary else query
     if cfg.bm25:
-        rankings.append(_bm25(store, bm25_query, doc_ids, cfg))
+        scored = _bm25_scored(store, bm25_query, doc_ids, cfg)
+        rankings.append([r for r, _ in scored])
+        strength.update(scored)
         if prior:  # the routed documents' own best units, which a corpus-wide top-k can miss
-            rankings.append(_bm25(store, bm25_query, list(prior), cfg))
+            extra = _bm25_scored(store, bm25_query, list(prior), cfg)
+            rankings.append([r for r, _ in extra])
+            for r, v in extra:
+                strength.setdefault(r, v)
     if cfg.vectors and embedder is not None:
         rankings.append(_dense(store, query, doc_ids, cfg, embedder))
 
     fused: dict[int, float] = {}
-    for ranking in rankings:
-        for rank, rowid in enumerate(ranking):
-            fused[rowid] = fused.get(rowid, 0.0) + 1.0 / (60 + rank)
+    if cfg.fusion == "bm25" and strength and not (cfg.vectors and embedder is not None):
+        top = max(strength.values()) or 1.0
+        fused = {r: v / top for r, v in strength.items()}
+    else:
+        for ranking in rankings:
+            for rank, rowid in enumerate(ranking):
+                fused[rowid] = fused.get(rowid, 0.0) + 1.0 / (60 + rank)
     units = store.units_by_rowid(fused)
     blocks = store.blocks_by_ids({u.block_id for u in units.values()})
     for rowid, u in units.items():

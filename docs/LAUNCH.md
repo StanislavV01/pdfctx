@@ -75,7 +75,7 @@ What we measured, on public benchmarks with the runners in the repository:
 
 - FinanceBench, one filing: the evidence page is in the top 10 for 67% of questions, against 51% for
   page search, with 11× fewer tokens.
-- FinanceBench, all 84 filings at once: 48% against 21% before document routing. Each document gets a
+- FinanceBench, all 84 filings at once: 50% against 21% before document routing. Each document gets a
   card (cover page, title, the years it covers), so "3M's FY2018 capex" lands in 3M's 2018 10-K.
 - Answer accuracy and LegalBench-RAG: *(fill in from step 2)*.
 
@@ -96,7 +96,7 @@ read sections and cite the page and bounding box. Indexing needs no LLM; everyth
 
 On FinanceBench it finds the evidence page in the top 10 for 67% of questions against 51% for page
 search, using 11× fewer tokens; across all 84 filings, routing by document cards takes that from 21%
-to 48%. Benchmarks, misses and what didn't work are in the repo.
+to 50%. Benchmarks, misses and what didn't work are in the repo.
 
 I'd like feedback on: which documents break it, and whether `plan_read` (agent-driven map-and-merge
 over a whole document) is the right shape for "summarise / list every…" questions.

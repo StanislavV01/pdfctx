@@ -75,13 +75,21 @@ class _HtmlReader(HTMLParser):
         if self.skip:
             return
         m = _HEADING.match(tag)
+        if self.heading and (tag in _BLOCK or tag == "table" or m) and not self.tables:
+            self._flush()  # a heading HTML left open ends where the next block starts
+            self.heading = 0
         if tag == "table":
             if not self.tables:
                 self._flush()
             self.tables.append({"rows": [], "row": None, "cell": None, "caption": [], "in_caption": False})
         elif self.tables and tag == "tr":
-            self.tables[-1]["row"] = []
+            self._end_cell()  # </td> and </tr> are optional in HTML
+            t = self.tables[-1]
+            if t["row"] is not None:
+                t["rows"].append(t["row"])
+            t["row"] = []
         elif self.tables and tag in ("td", "th"):
+            self._end_cell()
             t = self.tables[-1]
             if t["row"] is None:
                 t["row"] = []
@@ -100,6 +108,15 @@ class _HtmlReader(HTMLParser):
                 if tag == "li":
                     self.buf.append("• ")
 
+    def _end_cell(self) -> None:
+        t = self.tables[-1]
+        if t["cell"] is not None:
+            if t["row"] is None:
+                t["row"] = []
+            t["row"].append("".join(t["cell"]).strip())
+            t["row"].extend([""] * (t.get("span", 1) - 1))
+            t["cell"] = None
+
     def handle_endtag(self, tag):
         if tag == "title" and self.in_title:
             self.in_title = False
@@ -117,18 +134,16 @@ class _HtmlReader(HTMLParser):
                 self._flush()
             return
         t = self.tables[-1]
-        if tag in ("td", "th") and t["cell"] is not None:
-            if t["row"] is None:
-                t["row"] = []
-            t["row"].append("".join(t["cell"]).strip())
-            t["row"].extend([""] * (t.get("span", 1) - 1))
-            t["cell"] = None
+        if tag in ("td", "th"):
+            self._end_cell()
         elif tag == "tr" and t["row"] is not None:
+            self._end_cell()
             t["rows"].append(t["row"])
             t["row"] = None
         elif tag == "caption":
             t["in_caption"] = False
         elif tag == "table":
+            self._end_cell()
             self.tables.pop()
             if t["row"]:
                 t["rows"].append(t["row"])
