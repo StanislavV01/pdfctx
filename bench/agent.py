@@ -211,26 +211,25 @@ def _responses_tools(specs: list[dict]) -> list[dict]:
 
 
 def run_agent(model: str, tools, question: str) -> dict:
-    """OpenAI Responses API loop: the model calls tools until it answers or MAX_TURNS runs out. Earlier
-    turns (with the model's reasoning) are carried by previous_response_id."""
+    """OpenAI Responses API loop: the model calls tools until it answers or MAX_TURNS runs out. The whole
+    conversation (including the model's reasoning items) is sent each turn, so no server-side state is
+    needed (a previous_response_id can expire mid-run)."""
     calls, usage = [], {"prompt": 0, "completion": 0}
-    previous: str | None = None
-    pending: list[dict] = [{"role": "user", "content": question}]
+    history: list[dict] = [{"role": "user", "content": question}]
     for turn in range(MAX_TURNS + 1):
         body: dict = {
             "model": model,
             "instructions": AGENT_SYSTEM,
-            "input": pending,
+            "input": history,
             "max_output_tokens": 12000,
+            "store": False,
+            "include": ["reasoning.encrypted_content"],
         }
-        if previous:
-            body["previous_response_id"] = previous
         if turn < MAX_TURNS:
             body["tools"] = _responses_tools(tools.specs)
         else:
-            body["input"] = [*pending, {"role": "user", "content": "Tool budget used up. Answer now."}]
+            body["input"] = [*history, {"role": "user", "content": "Tool budget used up. Answer now."}]
         data = _openai(body)
-        previous = data.get("id")
         u = data.get("usage") or {}
         usage["prompt"] += u.get("input_tokens", 0)
         usage["completion"] += u.get("output_tokens", 0)
@@ -245,7 +244,7 @@ def run_agent(model: str, tools, question: str) -> dict:
                 if c.get("type") in ("output_text", "text")
             )
             return {"answer": text, "calls": calls, "usage": usage, "turns": turn}
-        pending = []
+        history.extend(i for i in items if i.get("type") in ("reasoning", "function_call", "message"))
         for fc in fcalls:
             name = fc.get("name", "")
             try:
@@ -254,7 +253,7 @@ def run_agent(model: str, tools, question: str) -> dict:
             except Exception as e:  # a bad id or argument is the agent's problem to fix, as in real use
                 args, result = {}, json.dumps({"error": str(e)[:300]})
             calls.append({"tool": name, "args": args})
-            pending.append(
+            history.append(
                 {"type": "function_call_output", "call_id": fc["call_id"], "output": result[:TOOL_CHARS]}
             )
     return {"answer": "", "calls": calls, "usage": usage, "turns": MAX_TURNS}
