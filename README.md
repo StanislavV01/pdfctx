@@ -156,10 +156,12 @@ privacy policies) scores returned character spans against the marked answer span
 
 | k | 1 | 2 | 4 | 8 | 16 | 32 |
 |---|---|---|---|---|---|---|
-| recall@k | 0.423 | 0.496 | 0.531 | 0.578 | 0.631 | 0.688 |
-| precision@k | 0.029 | 0.023 | 0.020 | 0.017 | 0.013 | 0.010 |
+| recall@k (v0.3) | **0.479** | **0.505** | **0.532** | **0.581** | **0.642** | **0.690** |
+| recall@k (v0.2.0) | 0.423 | 0.496 | 0.531 | 0.578 | 0.631 | 0.688 |
+| precision@k (v0.3) | 0.032 | 0.031 | 0.034 | 0.034 | 0.034 | 0.032 |
 
-Search latency p50 is 35 ms. Precision is low by construction: pdfctx returns whole paragraphs and
+Search latency p50 is 14 ms (35 ms in v0.2.0). Nothing in v0.3 was tuned on LegalBench-RAG, so its gain
+is an independent check that the routing changes carry over from filings to contracts. Precision is low by construction: pdfctx returns whole paragraphs and
 sections, while the answer spans are often a sentence. `python -m bench.legalbench` repeats the run.
 
 ## Why it works

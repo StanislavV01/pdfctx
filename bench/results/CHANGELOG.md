@@ -197,3 +197,7 @@ doc 0.673 → 0.800. Corpus latency p50 148 → 53 ms.
 in-document misses are mostly qualitative questions (14 of 22 "domain-relevant": legal proceedings,
 acquisitions, customers, geographies, cyclicality) whose answer is a paragraph that shares few words
 with the question; 11 of them are not in the top 100. See docs/PLAN.md.
+
+**LegalBench-RAG (not tuned on, run in CI on the branch):** recall@1 0.423 → 0.479, @8 0.578 → 0.581,
+@32 0.688 → 0.690, precision@32 0.010 → 0.032, latency p50 35 → 14 ms. Contracts name their parties, so
+name-aware routing and auto filtering carry over.

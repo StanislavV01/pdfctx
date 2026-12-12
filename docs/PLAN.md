@@ -10,7 +10,7 @@ is the `test` split (67 questions, a third of the filings), never used to pick a
 | held-out, all 84 filings | 0.373 | 0.627 |
 | held-out, one filing | 0.567 | 0.672 |
 | corpus latency p50 / p95 | 148 / 274 ms | 53 / 186 ms |
-| LegalBench-RAG recall@1 / @32 | 0.423 / 0.688 | rerun in CI before release |
+| LegalBench-RAG recall@1 / @32 (not tuned on) | 0.423 / 0.688 | 0.479 / 0.690 |
 | answer accuracy (held-out, gpt-6.2-sol) | 0.313 (page BM25 0.269) | rerun when the OpenAI account has credits |
 
 Index-time work is unchanged (no model, no key, no re-index needed for v0.3: statement tags are computed
