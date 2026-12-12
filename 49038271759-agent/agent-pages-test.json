@@ -1,0 +1,70 @@
+{
+ "system": "agent-pages",
+ "split": "test",
+ "questions": 3,
+ "metrics": {
+  "accuracy_strict": 0.0,
+  "accuracy_lenient": 0.0,
+  "tool_calls_mean": 0,
+  "tokens_mean": 0,
+  "latency_p50_s": 0.4,
+  "errors": 3
+ },
+ "model": "gpt-6.2-sol",
+ "grader_model": "gpt-6.2-astra",
+ "max_turns": 12,
+ "date": "2026-12-12",
+ "per_question": [
+  {
+   "id": "financebench_id_03029",
+   "kind": "metrics-generated",
+   "strict": false,
+   "lenient": false,
+   "why_strict": "The candidate answer is blank; the reference answer is $1,577.00 million.",
+   "why_lenient": "The candidate answer is blank and does not provide the FY2018 capital expenditure of $1,577 million.",
+   "answer": "",
+   "tool_calls": [],
+   "turns": 0,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "seconds": 0.5,
+   "error": "model API returned HTTP 400: {\n  \"error\": {\n    \"message\": \"Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'none'.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"reasoning_effor"
+  },
+  {
+   "id": "financebench_id_04672",
+   "kind": "metrics-generated",
+   "strict": false,
+   "lenient": false,
+   "why_strict": "The candidate provided no answer; the reference is $8.70 billion.",
+   "why_lenient": "The candidate answer is blank and does not provide the reference value of $8.70 billion.",
+   "answer": "",
+   "tool_calls": [],
+   "turns": 0,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "seconds": 0.2,
+   "error": "model API returned HTTP 400: {\n  \"error\": {\n    \"message\": \"Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'none'.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"reasoning_effor"
+  },
+  {
+   "id": "financebench_id_02987",
+   "kind": "metrics-generated",
+   "strict": false,
+   "lenient": false,
+   "why_strict": "The candidate answer is blank and does not provide the required ratio of 24.26.",
+   "why_lenient": "The candidate provided no answer, so it does not match the reference ratio of 24.26.",
+   "answer": "",
+   "tool_calls": [],
+   "turns": 0,
+   "tokens": {
+    "prompt": 0,
+    "completion": 0
+   },
+   "seconds": 0.4,
+   "error": "model API returned HTTP 400: {\n  \"error\": {\n    \"message\": \"Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'none'.\",\n    \"type\": \"invalid_request_error\",\n    \"param\": \"reasoning_effor"
+  }
+ ]
+}
