@@ -15,7 +15,7 @@ HAS_DATA = (BENCH_DIR / "data" / "financebench_open_source.jsonl").exists()
 def test_final_answer_takes_the_last_answer_line():
     assert final_answer("Capex was 1,577.\nAnswer: $1,577 million") == "$1,577 million"
     assert final_answer("Answer: 3\nthinking again\nAnswer: 4") == "4"
-    assert final_answer("just text") == "just text"
+    assert final_answer("just text") == ""  # no marker: callers grade the whole answer
 
 
 def test_grade_reads_json_and_survives_noise():

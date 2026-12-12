@@ -74,7 +74,9 @@ def run(
         except Exception as e:
             answer, error = "", str(e)[:300]
         seconds = time.perf_counter() - t
-        strict, why_s = grade(grader, GRADE_SYSTEM, q.answer, q.question, final_answer(answer) or answer)
+        strict, why_s = grade(
+            grader, GRADE_SYSTEM, q.answer, q.question, final_answer(answer) or answer[-3000:]
+        )
         lenient, why_l = grade(grader, GRADE_LENIENT, q.answer, q.question, answer[-3000:])
         row = {
             "id": q.id,
