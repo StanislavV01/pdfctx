@@ -13,6 +13,8 @@ Never load a whole document into context when these tools can answer.
 
 1. **Find the document.** `list_documents` shows what is indexed and whether each file parsed
    (`ok`, `no_text`, `encrypted`, `failed`). Skip files that did not parse and say so.
+   With many similar files (several companies or years), call `find_documents(question)` and
+   keep the top documents' ids for the next calls.
 2. **Search first for specific facts.** `search(query, doc_ids, k)` returns paragraphs, tables or
    single table rows with page, box and section path. Use the document's own words when you can
    guess them ("purchases of property, plant and equipment" rather than "capex").

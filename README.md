@@ -81,10 +81,13 @@ metric questions and from 0.40 to 0.56 on domain questions. Novel questions stay
   block and table row of 84 filings on a 4-core runner is too slow, so dense search stays opt-in
   (`pdfctx[embed]`).
 
-Corpus scope (search all 84 filings at once) stays hard: R@10 0.213 with the glossary vs 0.187 for the baseline
-at 13× fewer tokens, but rank-1 is lower (0.073 vs 0.093). Finding the right filing among 84 similar ones
-is the open problem
-([details](https://github.com/StanislavV01/pdfctx/blob/main/bench/results/CHANGELOG.md#corpus-scope)).
+Corpus scope (search all 84 filings at once) is where v0.2 moved most. Each document gets a **card**
+(title, file name, cover page, top-level sections, the years it covers), and a question is first routed to
+the documents its card matches, so "3M's FY2018 capex" lands in 3M's 2018 10-K and not in Boeing's. R@10
+across all 150 questions went from 0.213 to 0.480, and to 0.433 with file names left out of the cards.
+On the held-out `test` questions it went from 0.104 to 0.298. Agents can call the same ranking directly
+with `find_documents`
+([details](https://github.com/StanislavV01/pdfctx/blob/main/bench/results/CHANGELOG.md#kept-document-cards-and-routing-for-corpus-scope-v02)).
 
 ## Why it works
 
@@ -111,6 +114,7 @@ is the open problem
 | Tool | What it returns |
 |---|---|
 | `list_documents` | indexed documents with status (`ok`, `no_text`, `encrypted`, `failed`) |
+| `find_documents(query, k)` | which documents a question is about, ranked from title, file name, cover page and the years they cover |
 | `outline(doc_id)` | the section tree with ids and pages |
 | `read_section(section_id, max_tokens)` | a whole section, sub-sections included, in reading order |
 | `search(query, doc_ids, k)` | paragraphs, tables or single table rows, with page, bbox and section path |

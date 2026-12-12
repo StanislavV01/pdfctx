@@ -43,6 +43,39 @@ Defaults were rounded (`page_boost=1.0`, not the best grid value 0.35), so they 
   0.193 to 0.120 / 0.153 / 0.153 for N = 1 / 2 / 3.
 - **Sum-of-page boost**: see Kept 2.
 
+## Kept: document cards and routing for corpus scope (v0.2)
+
+Most corpus-scope misses were the wrong filing, not the wrong passage: 84 filings share the same
+vocabulary. The earlier routing attempt (above, reverted) ranked documents by their best passages,
+which carry that shared vocabulary. This one ranks them by a **card** per document: title, file name,
+the cover pages (registrant name, form type, "fiscal year ended …") and top-level section titles, in
+their own FTS table, plus the years the document is about (from the cover's period phrases, the title
+and the file name). A query's target year is the latest year it names (`FY2015 to FY2016` → 2016).
+Card rank gives 1/(1+rank), a target-year match adds 1.0, and scores are normalised to the best. In
+corpus scope the top 3 documents get their own BM25 candidates, and their units are scored up to 2×.
+
+Chosen on the `tune` split (55 filings' questions; the corpus is always all 84 filings), then run once
+on `test`. Defaults are round numbers, not grid optima (`route_weight` 3 and 10 gave the same R@10 on tune).
+
+| corpus scope, R@10 | tune (83 q) | test (67 q) | all (150 q) |
+|---|---|---|---|
+| no routing (v0.1 default) | 0.301 | 0.104 | 0.213 |
+| **cards + routing, boost (default)** | **0.626** | **0.298** | **0.480** |
+| cards + routing, search only the top 3 | 0.626 | 0.373 | — |
+| cards without the year match | 0.422 | 0.164 | — |
+| cards without file names (index option `card_file_name=False`) | — | — | 0.433 |
+
+All 150 questions, default: R@1 0.073 → 0.140, R@3 0.113 → 0.260, R@5 0.180 → 0.347, MRR 0.110 → 0.229,
+tokens@5 358 → 420, median latency 84 → 124 ms.
+
+How far to trust it:
+- FinanceBench file names state company, form and year. Without them the gain mostly holds (0.433),
+  because the cover page says the same thing.
+- The test split's questions are harder at every setting (doc scope R@10: 0.567 on test vs 0.673 on
+  all), so the absolute test numbers are low; the relative gain (about 3×) is the stable part.
+- "Filter" mode (search only the routed documents) did better on test (0.373) but not on tune; it was
+  not chosen, because choosing it after seeing test would make test a tuning set.
+
 ## Corpus scope
 
 The defaults were not tuned on corpus scope, but one corpus-scope change (document routing) was tried

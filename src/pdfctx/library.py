@@ -15,7 +15,7 @@ from . import metrics as metrics_mod
 from .embed import Embedder, Reranker
 from .errors import PdfctxError
 from .indexer import IndexOptions, IndexReport, expand, index_paths
-from .search import SearchConfig, search
+from .search import SearchConfig, route, search
 from .store import Store
 
 
@@ -157,6 +157,34 @@ class Library:
             [out["section"]["doc_id"]],
         )
         return out
+
+    def find_documents(self, query: str, k: int = 5) -> dict:
+        """Documents a question is most likely about, from their cards (title, file name, cover page,
+        top-level sections, the years they cover). Best first; scores are relative to the best."""
+        self.refresh()
+        if not isinstance(query, str) or not query.strip():
+            raise PdfctxError("query must be a non-empty string")
+        _check("k", k, 1, 50)
+        matches = route(self.store, query, k, self.config.year_bonus)
+        docs = []
+        for m in matches:
+            d = self.store.get_document(m.doc_id)
+            card = self.store.card_for(m.doc_id)
+            cover = card[0].split("\n", 2)[-1][:300] if card else ""
+            docs.append(
+                {
+                    "doc_id": d.id,
+                    "title": d.title,
+                    "file": self.display_path(d.path),
+                    "pages": d.pages,
+                    "years": m.years,
+                    "year_match": m.year_match,
+                    "score": m.score,
+                    "cover": cover,
+                }
+            )
+        self._audit("find_documents", {"query": query, "k": k}, [], [x["doc_id"] for x in docs])
+        return {"documents": docs}
 
     def _search(self, query: str, doc_ids: list[str] | None, k: int, per_page_cap: int | None = None):
         if not isinstance(query, str) or not query.strip():
