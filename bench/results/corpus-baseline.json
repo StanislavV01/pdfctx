@@ -1,6 +1,7 @@
 {
  "system": "baseline",
  "scope": "corpus",
+ "split": "all",
  "questions": 150,
  "metrics": {
   "page_recall@1": 0.0933,
@@ -9,12 +10,12 @@
   "page_recall@10": 0.1867,
   "mrr@10": 0.1118,
   "tokens@5": 4790.94,
-  "latency_p50_ms": 14.0744
+  "latency_p50_ms": 11.1276
  },
- "prepare_s": 46.9,
+ "prepare_s": 37.8,
  "version": "",
  "financebench_commit": "cc39aeb4afdf33909ee1412188bf89035950c2eb",
- "date": "2026-11-27",
+ "date": "2026-12-12",
  "per_question": [
   {
    "id": "financebench_id_03029",

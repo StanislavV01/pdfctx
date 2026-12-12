@@ -151,3 +151,53 @@ three are statistically tied. R@10 by type (glossary / pdf-mcp / rerank): metric
 0.78 / 0.72 / 0.86, domain-relevant 0.56 / 0.52 / 0.46, novel-generated 0.68 / 0.84 / 0.82.
 Next experiment: glossary + rerank together, and rerank over BM25 candidates only (no dense pass) to
 keep it fast.
+
+## v0.3: logs, miss analysis, name-aware routing, statement pages
+
+Method: every change was chosen on the `tune` split (83 questions) and run on `test` (67, other
+filings) once, after the defaults were frozen. `bench/diagnose.py` traces each search (stage timings,
+routing decision) and puts every miss in one bucket: extraction, in-document ranking, routing, or
+cross-document ranking.
+
+**Diagnosis of v0.2.0 (tune, corpus scope, 50/83 hits).** No misses came from text extraction (the
+evidence's numbers were on the indexed page every time). 20 were in-document ranking (the page at 11–81
+even when searching only the right filing; 9 of them primary statements, 3 segment tables), 12 were
+cross-document ranking (routed correctly, then outranked by other filings), 1 was routing. The right
+filing was the top card for only 54% of questions: long earnings releases (Ulta, MGM, J&J, Amcor)
+outvoted the named company on generic words. Time: corpus search 138 ms p50, of which the corpus-wide
+BM25 pass took 87 ms.
+
+| step (tune) | corpus R@10 | doc R@10 | corpus p50 |
+|---|---|---|---|
+| v0.2.0 | 0.590 | 0.759 | 122 ms |
+| + name-aware card scoring (`name_bonus=2`): top card right 54% → 86% | 0.590 | 0.759 | 120 ms |
+| + routing weight 10 | 0.639 | 0.759 | 127 ms |
+| filter to the top document only (`route_docs=1`, filter) | 0.675 | 0.759 | 39 ms |
+| `route_mode=auto` (filter when named and ahead, else boost), `route_sure=0.8` | 0.651 | 0.759 | 61 ms |
+| + statement boost 0.25 / 0.5 / **1.0** / 2.0 | 0.675 / 0.711 / **0.711** / 0.747 | 0.807 / 0.843 / **0.843** / 0.855 | 50 ms |
+| + year settles same-company runners-up in auto mode | 0.747 | 0.843 | 54 ms |
+| + segment pages for segment/region questions | 0.783 | 0.892 | 51 ms |
+| + `k_candidates` 200 → 500 | 0.783 | 0.904 | 49 ms |
+
+Not kept:
+- **Filter to the top document always.** Best on tune (0.675 before statements), but FinanceBench always
+  names one filing; a unit test with five equally relevant files showed it hides four of them. `auto`
+  filters only when the query names the top document.
+- **Reserved slots for runner-up documents** (last 2–3 of 10): 0.626–0.663, below top-1 filtering.
+- **Statement-page candidates by rowid** (BM25 over the statement pages' units, added to the pool):
+  the same +1 question as 500 candidates, at 258 ms instead of 42 ms (FTS5 re-runs the match per chunk).
+- **FTS prefilter by document rowid range**: correct results, 1.8 s p50; SQLite chose a worse plan.
+- Statement boost 2.0 scored slightly higher on tune; 1.0 was kept as the middle of the plateau.
+
+**Held-out (`test`, run once):** corpus R@10 0.373 → 0.627 (+0.254, 95% CI [+0.164, +0.358], 17 won,
+0 lost), doc 0.567 → 0.672 (+0.104 [+0.030, +0.194], 8 won, 1 lost). All 150: corpus 0.500 → 0.713,
+doc 0.673 → 0.800. Corpus latency p50 148 → 53 ms.
+
+**What is left (test, 67):** 42 hits, 22 in-document ranking, 2 cross-document, 1 routing. The
+in-document misses are mostly qualitative questions (14 of 22 "domain-relevant": legal proceedings,
+acquisitions, customers, geographies, cyclicality) whose answer is a paragraph that shares few words
+with the question; 11 of them are not in the top 100. See docs/PLAN.md.
+
+**LegalBench-RAG (not tuned on, run in CI on the branch):** recall@1 0.423 → 0.479, @8 0.578 → 0.581,
+@32 0.688 → 0.690, precision@32 0.010 → 0.032, latency p50 35 → 14 ms. Contracts name their parties, so
+name-aware routing and auto filtering carry over.

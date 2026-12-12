@@ -1,0 +1,1903 @@
+{
+ "split": "test",
+ "system": "pdfctx-glossary",
+ "questions": 67,
+ "buckets": {
+  "hit": 42,
+  "in_doc_rank": 22,
+  "corpus_rank": 2,
+  "routing": 1
+ },
+ "card_rank": {
+  "top1": 0.7313432835820896,
+  "top3": 0.9552238805970149,
+  "top10": 0.9850746268656716,
+  "median": 1
+ },
+ "doc_deep_rank": {
+  "in_top10": 0.6716417910447762,
+  "in_top30": 0.7910447761194029,
+  "in_top100": 0.9701492537313433
+ },
+ "timing_ms": {
+  "corpus": {
+   "bm25": {
+    "p50": 37.1,
+    "p95": 112.0
+   },
+   "bm25_routed": {
+    "p50": 0.0,
+    "p95": 49.1
+   },
+   "load": {
+    "p50": 4.7,
+    "p95": 11.3
+   },
+   "place": {
+    "p50": 0.2,
+    "p95": 0.5
+   },
+   "route": {
+    "p50": 2.6,
+    "p95": 5.5
+   },
+   "statements": {
+    "p50": 0.0,
+    "p95": 25.3
+   },
+   "total": {
+    "p50": 48.0,
+    "p95": 185.9
+   }
+  },
+  "doc": {
+   "bm25": {
+    "p50": 28.3,
+    "p95": 47.0
+   },
+   "load": {
+    "p50": 3.8,
+    "p95": 4.5
+   },
+   "place": {
+    "p50": 0.1,
+    "p95": 0.2
+   },
+   "statements": {
+    "p50": 0.0,
+    "p95": 0.1
+   },
+   "total": {
+    "p50": 31.6,
+    "p95": 50.6
+   }
+  }
+ },
+ "per_question": [
+  {
+   "id": "financebench_id_03029",
+   "kind": "metrics-generated",
+   "doc": "3M_2018_10K",
+   "bucket": "hit",
+   "rank_corpus": 3,
+   "rank_doc": 3,
+   "rank_doc_deep": 3,
+   "card_rank": 1,
+   "routed_to": [
+    "3M_2018_10K",
+    "3M_2023Q2_10Q",
+    "3M_2022_10K"
+   ],
+   "evidence_pages": [
+    60
+   ],
+   "top_pages_doc": [
+    49,
+    46,
+    60,
+    81,
+    58
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 2711
+  },
+  {
+   "id": "financebench_id_04672",
+   "kind": "metrics-generated",
+   "doc": "3M_2018_10K",
+   "bucket": "in_doc_rank",
+   "rank_corpus": null,
+   "rank_doc": null,
+   "rank_doc_deep": 42,
+   "card_rank": 1,
+   "routed_to": [
+    "3M_2018_10K",
+    "3M_2023Q2_10Q",
+    "3M_2022_10K"
+   ],
+   "evidence_pages": [
+    58
+   ],
+   "top_pages_doc": [
+    81,
+    106,
+    44,
+    49,
+    84
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 2191
+  },
+  {
+   "id": "financebench_id_02987",
+   "kind": "metrics-generated",
+   "doc": "ACTIVISIONBLIZZARD_2019_10K",
+   "bucket": "hit",
+   "rank_corpus": 1,
+   "rank_doc": 1,
+   "rank_doc_deep": 1,
+   "card_rank": 1,
+   "routed_to": [
+    "ACTIVISIONBLIZZARD_2019_10K",
+    "GENERALMILLS_2019_10K",
+    "BESTBUY_2019_10K"
+   ],
+   "evidence_pages": [
+    69,
+    70
+   ],
+   "top_pages_doc": [
+    69,
+    41,
+    70,
+    71,
+    66
+   ],
+   "numbers_kept": 0.96,
+   "page_chars": 3471
+  },
+  {
+   "id": "financebench_id_07966",
+   "kind": "metrics-generated",
+   "doc": "ACTIVISIONBLIZZARD_2019_10K",
+   "bucket": "hit",
+   "rank_corpus": 1,
+   "rank_doc": 1,
+   "rank_doc_deep": 1,
+   "card_rank": 1,
+   "routed_to": [
+    "ACTIVISIONBLIZZARD_2019_10K",
+    "BESTBUY_2019_10K",
+    "KRAFTHEINZ_2019_10K"
+   ],
+   "evidence_pages": [
+    70,
+    73
+   ],
+   "top_pages_doc": [
+    73,
+    70,
+    41,
+    40,
+    101
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 4671
+  },
+  {
+   "id": "financebench_id_07507",
+   "kind": "metrics-generated",
+   "doc": "ADOBE_2016_10K",
+   "bucket": "hit",
+   "rank_corpus": 2,
+   "rank_doc": 2,
+   "rank_doc_deep": 2,
+   "card_rank": 1,
+   "routed_to": [
+    "ADOBE_2016_10K",
+    "ADOBE_2015_10K",
+    "ADOBE_2022_10K"
+   ],
+   "evidence_pages": [
+    62
+   ],
+   "top_pages_doc": [
+    102,
+    62,
+    63,
+    45,
+    92
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 2071
+  },
+  {
+   "id": "financebench_id_00799",
+   "kind": "domain-relevant",
+   "doc": "AMCOR_2023_10K",
+   "bucket": "hit",
+   "rank_corpus": 7,
+   "rank_doc": 1,
+   "rank_doc_deep": 1,
+   "card_rank": 3,
+   "routed_to": [
+    "AMCOR_2023Q4_EARNINGS",
+    "AMCOR_2023Q2_10Q",
+    "AMCOR_2023_10K"
+   ],
+   "evidence_pages": [
+    52
+   ],
+   "top_pages_doc": [
+    52,
+    107,
+    66,
+    38,
+    78
+   ],
+   "numbers_kept": 0.99,
+   "page_chars": 2465
+  },
+  {
+   "id": "financebench_id_01079",
+   "kind": "domain-relevant",
+   "doc": "AMCOR_2023_10K",
+   "bucket": "in_doc_rank",
+   "rank_corpus": null,
+   "rank_doc": null,
+   "rank_doc_deep": 34,
+   "card_rank": 3,
+   "routed_to": [
+    "AMCOR_2023Q4_EARNINGS",
+    "AMCOR_2023Q2_10Q",
+    "AMCOR_2023_10K"
+   ],
+   "evidence_pages": [
+    64
+   ],
+   "top_pages_doc": [
+    37,
+    152,
+    114,
+    3,
+    147
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 4598
+  },
+  {
+   "id": "financebench_id_01148",
+   "kind": "domain-relevant",
+   "doc": "AMCOR_2023_10K",
+   "bucket": "in_doc_rank",
+   "rank_corpus": null,
+   "rank_doc": null,
+   "rank_doc_deep": 40,
+   "card_rank": 5,
+   "routed_to": [
+    "AMCOR_2022_8K_dated-2022-07-01",
+    "AMCOR_2023Q4_EARNINGS",
+    "AMCOR_2023Q2_10Q"
+   ],
+   "evidence_pages": [
+    5
+   ],
+   "top_pages_doc": [
+    14,
+    37,
+    152,
+    114,
+    12
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 3754
+  },
+  {
+   "id": "financebench_id_00684",
+   "kind": "domain-relevant",
+   "doc": "AMCOR_2023_10K",
+   "bucket": "hit",
+   "rank_corpus": 5,
+   "rank_doc": 1,
+   "rank_doc_deep": 1,
+   "card_rank": 3,
+   "routed_to": [
+    "AMCOR_2023Q4_EARNINGS",
+    "AMCOR_2023Q2_10Q",
+    "AMCOR_2023_10K"
+   ],
+   "evidence_pages": [
+    50
+   ],
+   "top_pages_doc": [
+    50,
+    29,
+    38,
+    105,
+    32
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 1264
+  },
+  {
+   "id": "financebench_id_00222",
+   "kind": "domain-relevant",
+   "doc": "AMD_2022_10K",
+   "bucket": "hit",
+   "rank_corpus": 2,
+   "rank_doc": 1,
+   "rank_doc_deep": 1,
+   "card_rank": 1,
+   "routed_to": [
+    "AMD_2022_10K",
+    "AMD_2015_10K",
+    "JOHNSON_JOHNSON_2023Q2_EARNINGS"
+   ],
+   "evidence_pages": [
+    56
+   ],
+   "top_pages_doc": [
+    56,
+    72,
+    70,
+    52,
+    11
+   ],
+   "numbers_kept": 0.93,
+   "page_chars": 1938
+  },
+  {
+   "id": "financebench_id_00995",
+   "kind": "domain-relevant",
+   "doc": "AMD_2022_10K",
+   "bucket": "corpus_rank",
+   "rank_corpus": null,
+   "rank_doc": 9,
+   "rank_doc_deep": 9,
+   "card_rank": 1,
+   "routed_to": [
+    "AMD_2022_10K",
+    "AMD_2015_10K",
+    "ADOBE_2022_10K"
+   ],
+   "evidence_pages": [
+    4
+   ],
+   "top_pages_doc": [
+    11,
+    7,
+    9,
+    8,
+    44
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 3950
+  },
+  {
+   "id": "financebench_id_01198",
+   "kind": "domain-relevant",
+   "doc": "AMD_2022_10K",
+   "bucket": "in_doc_rank",
+   "rank_corpus": null,
+   "rank_doc": null,
+   "rank_doc_deep": 17,
+   "card_rank": 1,
+   "routed_to": [
+    "AMD_2022_10K",
+    "AMD_2015_10K",
+    "PEPSICO_2023Q1_EARNINGS"
+   ],
+   "evidence_pages": [
+    43
+   ],
+   "top_pages_doc": [
+    49,
+    11,
+    73,
+    55,
+    112
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 4856
+  },
+  {
+   "id": "financebench_id_00917",
+   "kind": "domain-relevant",
+   "doc": "AMD_2022_10K",
+   "bucket": "in_doc_rank",
+   "rank_corpus": null,
+   "rank_doc": null,
+   "rank_doc_deep": 20,
+   "card_rank": 1,
+   "routed_to": [
+    "AMD_2022_10K",
+    "AMD_2015_10K",
+    "PEPSICO_2023Q1_EARNINGS"
+   ],
+   "evidence_pages": [
+    43
+   ],
+   "top_pages_doc": [
+    49,
+    73,
+    9,
+    11,
+    93
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 4856
+  },
+  {
+   "id": "financebench_id_01279",
+   "kind": "domain-relevant",
+   "doc": "AMD_2022_10K",
+   "bucket": "hit",
+   "rank_corpus": 4,
+   "rank_doc": 3,
+   "rank_doc_deep": 3,
+   "card_rank": 2,
+   "routed_to": [
+    "AMD_2015_10K",
+    "AMD_2022_10K",
+    "MGMRESORTS_2022Q4_EARNINGS"
+   ],
+   "evidence_pages": [
+    58
+   ],
+   "top_pages_doc": [
+    51,
+    59,
+    58,
+    52,
+    11
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 2701
+  },
+  {
+   "id": "financebench_id_00563",
+   "kind": "novel-generated",
+   "doc": "AMD_2022_10K",
+   "bucket": "in_doc_rank",
+   "rank_corpus": null,
+   "rank_doc": null,
+   "rank_doc_deep": 18,
+   "card_rank": 1,
+   "routed_to": [
+    "AMD_2022_10K",
+    "AMD_2015_10K",
+    "JOHNSON_JOHNSON_2022Q4_EARNINGS"
+   ],
+   "evidence_pages": [
+    48
+   ],
+   "top_pages_doc": [
+    68,
+    67,
+    6,
+    11,
+    75
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 2820
+  },
+  {
+   "id": "financebench_id_00757",
+   "kind": "novel-generated",
+   "doc": "AMD_2022_10K",
+   "bucket": "in_doc_rank",
+   "rank_corpus": null,
+   "rank_doc": null,
+   "rank_doc_deep": 44,
+   "card_rank": 1,
+   "routed_to": [
+    "AMD_2022_10K",
+    "AMD_2015_10K",
+    "ADOBE_2022_10K"
+   ],
+   "evidence_pages": [
+    12
+   ],
+   "top_pages_doc": [
+    11,
+    101,
+    7,
+    9,
+    8
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 3597
+  },
+  {
+   "id": "financebench_id_00476",
+   "kind": "domain-relevant",
+   "doc": "AMERICANEXPRESS_2022_10K",
+   "bucket": "hit",
+   "rank_corpus": 4,
+   "rank_doc": 4,
+   "rank_doc_deep": 4,
+   "card_rank": 1,
+   "routed_to": [
+    "AMERICANEXPRESS_2022_10K",
+    "AMERICANWATERWORKS_2022_10K",
+    "AES_2022_10K"
+   ],
+   "evidence_pages": [
+    1
+   ],
+   "top_pages_doc": [
+    92,
+    150,
+    253,
+    1,
+    65
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 4180
+  },
+  {
+   "id": "financebench_id_01028",
+   "kind": "domain-relevant",
+   "doc": "AMERICANEXPRESS_2022_10K",
+   "bucket": "in_doc_rank",
+   "rank_corpus": null,
+   "rank_doc": null,
+   "rank_doc_deep": null,
+   "card_rank": 1,
+   "routed_to": [
+    "AMERICANEXPRESS_2022_10K",
+    "AMERICANWATERWORKS_2022_10K",
+    "MGMRESORTS_2022Q4_EARNINGS"
+   ],
+   "evidence_pages": [
+    155
+   ],
+   "top_pages_doc": [
+    252,
+    253,
+    150,
+    65,
+    153
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 1794
+  },
+  {
+   "id": "financebench_id_00723",
+   "kind": "domain-relevant",
+   "doc": "AMERICANEXPRESS_2022_10K",
+   "bucket": "in_doc_rank",
+   "rank_corpus": null,
+   "rank_doc": null,
+   "rank_doc_deep": 18,
+   "card_rank": 23,
+   "routed_to": [
+    "MGMRESORTS_2022Q4_EARNINGS",
+    "ULTABEAUTY_2023Q4_EARNINGS",
+    "JOHNSON_JOHNSON_2022Q4_EARNINGS"
+   ],
+   "evidence_pages": [
+    96
+   ],
+   "top_pages_doc": [
+    156,
+    146,
+    236,
+    60,
+    57
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 2537
+  },
+  {
+   "id": "financebench_id_00720",
+   "kind": "domain-relevant",
+   "doc": "AMERICANEXPRESS_2022_10K",
+   "bucket": "in_doc_rank",
+   "rank_corpus": null,
+   "rank_doc": null,
+   "rank_doc_deep": null,
+   "card_rank": 1,
+   "routed_to": [
+    "AMERICANEXPRESS_2022_10K",
+    "AMERICANWATERWORKS_2022_10K",
+    "JOHNSON_JOHNSON_2022Q4_EARNINGS"
+   ],
+   "evidence_pages": [
+    96
+   ],
+   "top_pages_doc": [
+    253,
+    102,
+    3,
+    252,
+    150
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 2537
+  },
+  {
+   "id": "financebench_id_01351",
+   "kind": "domain-relevant",
+   "doc": "AMERICANEXPRESS_2022_10K",
+   "bucket": "hit",
+   "rank_corpus": 3,
+   "rank_doc": 3,
+   "rank_doc_deep": 3,
+   "card_rank": 1,
+   "routed_to": [
+    "AMERICANEXPRESS_2022_10K",
+    "AMERICANWATERWORKS_2022_10K",
+    "PEPSICO_2023_8K_dated-2023-05-30"
+   ],
+   "evidence_pages": [
+    44
+   ],
+   "top_pages_doc": [
+    146,
+    102,
+    44,
+    150,
+    189
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 3518
+  },
+  {
+   "id": "financebench_id_01964",
+   "kind": "novel-generated",
+   "doc": "AMERICANEXPRESS_2022_10K",
+   "bucket": "in_doc_rank",
+   "rank_corpus": null,
+   "rank_doc": null,
+   "rank_doc_deep": 48,
+   "card_rank": 1,
+   "routed_to": [
+    "AMERICANEXPRESS_2022_10K",
+    "AMERICANWATERWORKS_2022_10K",
+    "AMCOR_2023Q4_EARNINGS"
+   ],
+   "evidence_pages": [
+    98
+   ],
+   "top_pages_doc": [
+    92,
+    253,
+    71,
+    65,
+    252
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 2605
+  },
+  {
+   "id": "financebench_id_01981",
+   "kind": "novel-generated",
+   "doc": "AMERICANEXPRESS_2022_10K",
+   "bucket": "in_doc_rank",
+   "rank_corpus": null,
+   "rank_doc": null,
+   "rank_doc_deep": 67,
+   "card_rank": 1,
+   "routed_to": [
+    "AMERICANEXPRESS_2022_10K",
+    "AMERICANWATERWORKS_2022_10K",
+    "ULTABEAUTY_2023Q4_EARNINGS"
+   ],
+   "evidence_pages": [
+    45
+   ],
+   "top_pages_doc": [
+    7,
+    5,
+    29,
+    252,
+    253
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 4915
+  },
+  {
+   "id": "financebench_id_05718",
+   "kind": "metrics-generated",
+   "doc": "AMERICANWATERWORKS_2020_10K",
+   "bucket": "hit",
+   "rank_corpus": 1,
+   "rank_doc": 1,
+   "rank_doc_deep": 1,
+   "card_rank": 1,
+   "routed_to": [
+    "AMERICANWATERWORKS_2020_10K",
+    "AMERICANWATERWORKS_2021_10K",
+    "AMERICANWATERWORKS_2022_10K"
+   ],
+   "evidence_pages": [
+    86
+   ],
+   "top_pages_doc": [
+    86,
+    50,
+    87,
+    145,
+    135
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 3253
+  },
+  {
+   "id": "financebench_id_04254",
+   "kind": "metrics-generated",
+   "doc": "AMERICANWATERWORKS_2021_10K",
+   "bucket": "hit",
+   "rank_corpus": 1,
+   "rank_doc": 1,
+   "rank_doc_deep": 1,
+   "card_rank": 1,
+   "routed_to": [
+    "AMERICANWATERWORKS_2021_10K",
+    "AMERICANWATERWORKS_2020_10K",
+    "AMERICANWATERWORKS_2022_10K"
+   ],
+   "evidence_pages": [
+    86,
+    88
+   ],
+   "top_pages_doc": [
+    88,
+    86,
+    87,
+    137,
+    67
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 4996
+  },
+  {
+   "id": "financebench_id_00685",
+   "kind": "domain-relevant",
+   "doc": "BESTBUY_2023_10K",
+   "bucket": "hit",
+   "rank_corpus": 8,
+   "rank_doc": 2,
+   "rank_doc_deep": 2,
+   "card_rank": 1,
+   "routed_to": [
+    "BESTBUY_2023_10K",
+    "BESTBUY_2024Q2_10Q",
+    "BESTBUY_2017_10K"
+   ],
+   "evidence_pages": [
+    40
+   ],
+   "top_pages_doc": [
+    25,
+    40,
+    69,
+    70,
+    55
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 1073
+  },
+  {
+   "id": "financebench_id_01077",
+   "kind": "domain-relevant",
+   "doc": "BESTBUY_2023_10K",
+   "bucket": "in_doc_rank",
+   "rank_corpus": null,
+   "rank_doc": null,
+   "rank_doc_deep": 34,
+   "card_rank": 2,
+   "routed_to": [
+    "BESTBUY_2024Q2_10Q",
+    "BESTBUY_2023_10K",
+    "BESTBUY_2017_10K"
+   ],
+   "evidence_pages": [
+    51
+   ],
+   "top_pages_doc": [
+    69,
+    22,
+    66,
+    12,
+    27
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 4613
+  },
+  {
+   "id": "financebench_id_01275",
+   "kind": "domain-relevant",
+   "doc": "BESTBUY_2023_10K",
+   "bucket": "hit",
+   "rank_corpus": 4,
+   "rank_doc": 2,
+   "rank_doc_deep": 2,
+   "card_rank": 2,
+   "routed_to": [
+    "BESTBUY_2024Q2_10Q",
+    "BESTBUY_2023_10K",
+    "BESTBUY_2017_10K"
+   ],
+   "evidence_pages": [
+    42
+   ],
+   "top_pages_doc": [
+    29,
+    42,
+    69,
+    22,
+    66
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 2279
+  },
+  {
+   "id": "financebench_id_04660",
+   "kind": "metrics-generated",
+   "doc": "BLOCK_2016_10K",
+   "bucket": "hit",
+   "rank_corpus": 2,
+   "rank_doc": 2,
+   "rank_doc_deep": 2,
+   "card_rank": 1,
+   "routed_to": [
+    "BLOCK_2016_10K",
+    "BLOCK_2020_10K",
+    "AMCOR_2022_8K_dated-2022-07-01"
+   ],
+   "evidence_pages": [
+    68
+   ],
+   "top_pages_doc": [
+    41,
+    68,
+    92,
+    91,
+    63
+   ],
+   "numbers_kept": 0.95,
+   "page_chars": 2389
+  },
+  {
+   "id": "financebench_id_00517",
+   "kind": "domain-relevant",
+   "doc": "BOEING_2022_10K",
+   "bucket": "hit",
+   "rank_corpus": 2,
+   "rank_doc": 2,
+   "rank_doc_deep": 2,
+   "card_rank": 1,
+   "routed_to": [
+    "BOEING_2022_10K",
+    "BOEING_2018_10K",
+    "ULTABEAUTY_2023Q4_EARNINGS"
+   ],
+   "evidence_pages": [
+    62
+   ],
+   "top_pages_doc": [
+    3,
+    62,
+    48,
+    118,
+    55
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 1613
+  },
+  {
+   "id": "financebench_id_01091",
+   "kind": "domain-relevant",
+   "doc": "BOEING_2022_10K",
+   "bucket": "in_doc_rank",
+   "rank_corpus": null,
+   "rank_doc": null,
+   "rank_doc_deep": 42,
+   "card_rank": 1,
+   "routed_to": [
+    "BOEING_2022_10K",
+    "BOEING_2018_10K",
+    "MGMRESORTS_2022Q4_EARNINGS"
+   ],
+   "evidence_pages": [
+    113
+   ],
+   "top_pages_doc": [
+    149,
+    145,
+    185,
+    5,
+    175
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 4066
+  },
+  {
+   "id": "financebench_id_00678",
+   "kind": "domain-relevant",
+   "doc": "BOEING_2022_10K",
+   "bucket": "hit",
+   "rank_corpus": 1,
+   "rank_doc": 1,
+   "rank_doc_deep": 1,
+   "card_rank": 1,
+   "routed_to": [
+    "BOEING_2022_10K",
+    "BOEING_2018_10K",
+    "ULTABEAUTY_2023Q4_EARNINGS"
+   ],
+   "evidence_pages": [
+    55
+   ],
+   "top_pages_doc": [
+    55,
+    56,
+    24,
+    119,
+    50
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 1371
+  },
+  {
+   "id": "financebench_id_01290",
+   "kind": "domain-relevant",
+   "doc": "BOEING_2022_10K",
+   "bucket": "in_doc_rank",
+   "rank_corpus": null,
+   "rank_doc": null,
+   "rank_doc_deep": 58,
+   "card_rank": 1,
+   "routed_to": [
+    "BOEING_2022_10K",
+    "BOEING_2018_10K",
+    "JOHNSON_JOHNSON_2022Q4_EARNINGS"
+   ],
+   "evidence_pages": [
+    8,
+    10,
+    14
+   ],
+   "top_pages_doc": [
+    3,
+    185,
+    19,
+    145,
+    1
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 12916
+  },
+  {
+   "id": "financebench_id_00464",
+   "kind": "novel-generated",
+   "doc": "BOEING_2022_10K",
+   "bucket": "in_doc_rank",
+   "rank_corpus": null,
+   "rank_doc": null,
+   "rank_doc_deep": 72,
+   "card_rank": 2,
+   "routed_to": [
+    "BOEING_2018_10K",
+    "BOEING_2022_10K",
+    "ULTABEAUTY_2023_10K"
+   ],
+   "evidence_pages": [
+    8
+   ],
+   "top_pages_doc": [
+    3,
+    175,
+    145,
+    185,
+    174
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 4239
+  },
+  {
+   "id": "financebench_id_00494",
+   "kind": "novel-generated",
+   "doc": "BOEING_2022_10K",
+   "bucket": "hit",
+   "rank_corpus": 6,
+   "rank_doc": 1,
+   "rank_doc_deep": 1,
+   "card_rank": 2,
+   "routed_to": [
+    "BOEING_2018_10K",
+    "BOEING_2022_10K",
+    "JPMORGAN_2023Q2_10Q"
+   ],
+   "evidence_pages": [
+    9
+   ],
+   "top_pages_doc": [
+    9,
+    185,
+    35,
+    175,
+    3
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 4600
+  },
+  {
+   "id": "financebench_id_00585",
+   "kind": "novel-generated",
+   "doc": "BOEING_2022_10K",
+   "bucket": "hit",
+   "rank_corpus": 1,
+   "rank_doc": 1,
+   "rank_doc_deep": 1,
+   "card_rank": 1,
+   "routed_to": [
+    "BOEING_2022_10K",
+    "BOEING_2018_10K",
+    "FOOTLOCKER_2022_8K_dated_2022-08-19"
+   ],
+   "evidence_pages": [
+    55
+   ],
+   "top_pages_doc": [
+    55,
+    24,
+    56,
+    77,
+    79
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 1371
+  },
+  {
+   "id": "financebench_id_10130",
+   "kind": "metrics-generated",
+   "doc": "CORNING_2020_10K",
+   "bucket": "hit",
+   "rank_corpus": 2,
+   "rank_doc": 2,
+   "rank_doc_deep": 2,
+   "card_rank": 1,
+   "routed_to": [
+    "CORNING_2020_10K",
+    "CORNING_2022_10K",
+    "CORNING_2021_10K"
+   ],
+   "evidence_pages": [
+    70,
+    72
+   ],
+   "top_pages_doc": [
+    43,
+    70,
+    104,
+    71,
+    26
+   ],
+   "numbers_kept": 0.99,
+   "page_chars": 3614
+  },
+  {
+   "id": "financebench_id_01346",
+   "kind": "domain-relevant",
+   "doc": "CORNING_2022_10K",
+   "bucket": "hit",
+   "rank_corpus": 2,
+   "rank_doc": 2,
+   "rank_doc_deep": 2,
+   "card_rank": 1,
+   "routed_to": [
+    "CORNING_2022_10K",
+    "CORNING_2021_10K",
+    "CORNING_2020_10K"
+   ],
+   "evidence_pages": [
+    24
+   ],
+   "top_pages_doc": [
+    58,
+    24,
+    32,
+    59,
+    26
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 3024
+  },
+  {
+   "id": "financebench_id_00005",
+   "kind": "domain-relevant",
+   "doc": "CORNING_2022_10K",
+   "bucket": "hit",
+   "rank_corpus": 2,
+   "rank_doc": 2,
+   "rank_doc_deep": 2,
+   "card_rank": 1,
+   "routed_to": [
+    "CORNING_2022_10K",
+    "CORNING_2020_10K",
+    "CORNING_2021_10K"
+   ],
+   "evidence_pages": [
+    60
+   ],
+   "top_pages_doc": [
+    34,
+    60,
+    93,
+    61,
+    78
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 2022
+  },
+  {
+   "id": "financebench_id_00839",
+   "kind": "novel-generated",
+   "doc": "FOOTLOCKER_2022_8K_dated_2022-08-19",
+   "bucket": "in_doc_rank",
+   "rank_corpus": null,
+   "rank_doc": null,
+   "rank_doc_deep": 17,
+   "card_rank": 1,
+   "routed_to": [
+    "FOOTLOCKER_2022_8K_dated_2022-08-19",
+    "FOOTLOCKER_2022_8K_dated-2022-05-20",
+    "GENERALMILLS_2020_10K"
+   ],
+   "evidence_pages": [
+    2
+   ],
+   "top_pages_doc": [
+    29,
+    30,
+    5,
+    31,
+    1
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 5501
+  },
+  {
+   "id": "financebench_id_00822",
+   "kind": "novel-generated",
+   "doc": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+   "bucket": "hit",
+   "rank_corpus": 1,
+   "rank_doc": 1,
+   "rank_doc_deep": 1,
+   "card_rank": 1,
+   "routed_to": [
+    "FOOTLOCKER_2022_8K_dated-2022-05-20",
+    "FOOTLOCKER_2022_8K_dated_2022-08-19",
+    "MGMRESORTS_2022Q4_EARNINGS"
+   ],
+   "evidence_pages": [
+    2
+   ],
+   "top_pages_doc": [
+    2,
+    3,
+    1,
+    4
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 3343
+  },
+  {
+   "id": "financebench_id_03471",
+   "kind": "metrics-generated",
+   "doc": "GENERALMILLS_2020_10K",
+   "bucket": "hit",
+   "rank_corpus": 1,
+   "rank_doc": 1,
+   "rank_doc_deep": 1,
+   "card_rank": 1,
+   "routed_to": [
+    "GENERALMILLS_2020_10K",
+    "GENERALMILLS_2019_10K",
+    "LOCKHEEDMARTIN_2020_10K"
+   ],
+   "evidence_pages": [
+    50
+   ],
+   "top_pages_doc": [
+    50,
+    46,
+    30,
+    17,
+    8
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 1766
+  },
+  {
+   "id": "financebench_id_04854",
+   "kind": "metrics-generated",
+   "doc": "GENERALMILLS_2020_10K",
+   "bucket": "hit",
+   "rank_corpus": 1,
+   "rank_doc": 1,
+   "rank_doc_deep": 1,
+   "card_rank": 1,
+   "routed_to": [
+    "GENERALMILLS_2020_10K",
+    "GENERALMILLS_2019_10K",
+    "GENERALMILLS_2022_10K"
+   ],
+   "evidence_pages": [
+    52
+   ],
+   "top_pages_doc": [
+    52,
+    37,
+    93,
+    28,
+    17
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 3337
+  },
+  {
+   "id": "financebench_id_10499",
+   "kind": "metrics-generated",
+   "doc": "KRAFTHEINZ_2019_10K",
+   "bucket": "hit",
+   "rank_corpus": 7,
+   "rank_doc": 7,
+   "rank_doc_deep": 7,
+   "card_rank": 1,
+   "routed_to": [
+    "KRAFTHEINZ_2019_10K",
+    "GENERALMILLS_2019_10K",
+    "NIKE_2019_10K"
+   ],
+   "evidence_pages": [
+    50,
+    52
+   ],
+   "top_pages_doc": [
+    114,
+    115,
+    111,
+    112,
+    113
+   ],
+   "numbers_kept": 0.97,
+   "page_chars": 3275
+  },
+  {
+   "id": "financebench_id_03031",
+   "kind": "metrics-generated",
+   "doc": "LOCKHEEDMARTIN_2021_10K",
+   "bucket": "hit",
+   "rank_corpus": 2,
+   "rank_doc": 2,
+   "rank_doc_deep": 2,
+   "card_rank": 1,
+   "routed_to": [
+    "LOCKHEEDMARTIN_2021_10K",
+    "LOCKHEEDMARTIN_2020_10K",
+    "LOCKHEEDMARTIN_2022_10K"
+   ],
+   "evidence_pages": [
+    68
+   ],
+   "top_pages_doc": [
+    30,
+    68,
+    77,
+    63,
+    111
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 1621
+  },
+  {
+   "id": "financebench_id_03849",
+   "kind": "metrics-generated",
+   "doc": "MGMRESORTS_2020_10K",
+   "bucket": "hit",
+   "rank_corpus": 4,
+   "rank_doc": 4,
+   "rank_doc_deep": 4,
+   "card_rank": 1,
+   "routed_to": [
+    "MGMRESORTS_2020_10K",
+    "MGMRESORTS_2022Q4_EARNINGS",
+    "MGMRESORTS_2023Q2_10Q"
+   ],
+   "evidence_pages": [
+    65,
+    67
+   ],
+   "top_pages_doc": [
+    51,
+    101,
+    42,
+    67,
+    66
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 6805
+  },
+  {
+   "id": "financebench_id_00552",
+   "kind": "domain-relevant",
+   "doc": "MICROSOFT_2023_10K",
+   "bucket": "hit",
+   "rank_corpus": 3,
+   "rank_doc": 3,
+   "rank_doc_deep": 3,
+   "card_rank": 1,
+   "routed_to": [
+    "MICROSOFT_2023_10K",
+    "MICROSOFT_2016_10K",
+    "GENERALMILLS_2020_10K"
+   ],
+   "evidence_pages": [
+    60
+   ],
+   "top_pages_doc": [
+    87,
+    66,
+    60,
+    96,
+    86
+   ],
+   "numbers_kept": 0.99,
+   "page_chars": 2025
+  },
+  {
+   "id": "financebench_id_04458",
+   "kind": "metrics-generated",
+   "doc": "NETFLIX_2015_10K",
+   "bucket": "hit",
+   "rank_corpus": 1,
+   "rank_doc": 1,
+   "rank_doc_deep": 1,
+   "card_rank": 1,
+   "routed_to": [
+    "NETFLIX_2015_10K",
+    "AMD_2015_10K",
+    "ADOBE_2015_10K"
+   ],
+   "evidence_pages": [
+    40,
+    42
+   ],
+   "top_pages_doc": [
+    42,
+    39,
+    40,
+    27,
+    17
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 4398
+  },
+  {
+   "id": "financebench_id_04080",
+   "kind": "metrics-generated",
+   "doc": "NIKE_2021_10K",
+   "bucket": "hit",
+   "rank_corpus": 3,
+   "rank_doc": 3,
+   "rank_doc_deep": 3,
+   "card_rank": 1,
+   "routed_to": [
+    "NIKE_2021_10K",
+    "ULTABEAUTY_2023Q4_EARNINGS",
+    "AES_2022_10K"
+   ],
+   "evidence_pages": [
+    59,
+    61
+   ],
+   "top_pages_doc": [
+    84,
+    71,
+    59,
+    70,
+    87
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 2950
+  },
+  {
+   "id": "financebench_id_01009",
+   "kind": "domain-relevant",
+   "doc": "PEPSICO_2022_10K",
+   "bucket": "in_doc_rank",
+   "rank_corpus": null,
+   "rank_doc": null,
+   "rank_doc_deep": 37,
+   "card_rank": 2,
+   "routed_to": [
+    "PEPSICO_2023_8K_dated-2023-05-30",
+    "PEPSICO_2022_10K",
+    "PEPSICO_2023Q1_EARNINGS"
+   ],
+   "evidence_pages": [
+    4,
+    5
+   ],
+   "top_pages_doc": [
+    44,
+    109,
+    72,
+    43,
+    40
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 7557
+  },
+  {
+   "id": "financebench_id_00735",
+   "kind": "domain-relevant",
+   "doc": "PEPSICO_2022_10K",
+   "bucket": "in_doc_rank",
+   "rank_corpus": null,
+   "rank_doc": null,
+   "rank_doc_deep": 35,
+   "card_rank": 2,
+   "routed_to": [
+    "PEPSICO_2023_8K_dated-2023-05-30",
+    "PEPSICO_2022_10K",
+    "PEPSICO_2023Q1_EARNINGS"
+   ],
+   "evidence_pages": [
+    26
+   ],
+   "top_pages_doc": [
+    37,
+    25,
+    23,
+    24,
+    168
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 2798
+  },
+  {
+   "id": "financebench_id_01328",
+   "kind": "domain-relevant",
+   "doc": "PEPSICO_2022_10K",
+   "bucket": "corpus_rank",
+   "rank_corpus": null,
+   "rank_doc": 1,
+   "rank_doc_deep": 1,
+   "card_rank": 2,
+   "routed_to": [
+    "PEPSICO_2023_8K_dated-2023-05-30",
+    "PEPSICO_2022_10K",
+    "PEPSICO_2023Q1_EARNINGS"
+   ],
+   "evidence_pages": [
+    78
+   ],
+   "top_pages_doc": [
+    78,
+    109,
+    40,
+    63,
+    62
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 2859
+  },
+  {
+   "id": "financebench_id_03620",
+   "kind": "metrics-generated",
+   "doc": "PEPSICO_2022_10K",
+   "bucket": "hit",
+   "rank_corpus": 3,
+   "rank_doc": 3,
+   "rank_doc_deep": 3,
+   "card_rank": 2,
+   "routed_to": [
+    "PEPSICO_2023_8K_dated-2023-05-30",
+    "PEPSICO_2022_10K",
+    "PEPSICO_2023Q1_EARNINGS"
+   ],
+   "evidence_pages": [
+    62,
+    64
+   ],
+   "top_pages_doc": [
+    111,
+    54,
+    64,
+    63,
+    65
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 3702
+  },
+  {
+   "id": "financebench_id_04481",
+   "kind": "metrics-generated",
+   "doc": "PEPSICO_2022_10K",
+   "bucket": "hit",
+   "rank_corpus": 1,
+   "rank_doc": 1,
+   "rank_doc_deep": 1,
+   "card_rank": 2,
+   "routed_to": [
+    "PEPSICO_2023_8K_dated-2023-05-30",
+    "PEPSICO_2022_10K",
+    "PEPSICO_2023Q1_EARNINGS"
+   ],
+   "evidence_pages": [
+    62,
+    64
+   ],
+   "top_pages_doc": [
+    64,
+    54,
+    63,
+    65,
+    111
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 3702
+  },
+  {
+   "id": "financebench_id_00302",
+   "kind": "novel-generated",
+   "doc": "PFIZER_2021_10K",
+   "bucket": "in_doc_rank",
+   "rank_corpus": null,
+   "rank_doc": null,
+   "rank_doc_deep": 19,
+   "card_rank": 2,
+   "routed_to": [
+    "Pfizer_2023Q2_10Q",
+    "PFIZER_2021_10K",
+    "AMCOR_2023Q4_EARNINGS"
+   ],
+   "evidence_pages": [
+    59
+   ],
+   "top_pages_doc": [
+    120,
+    137,
+    117,
+    9,
+    102
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 2477
+  },
+  {
+   "id": "financebench_id_00702",
+   "kind": "novel-generated",
+   "doc": "PFIZER_2021_10K",
+   "bucket": "hit",
+   "rank_corpus": 2,
+   "rank_doc": 1,
+   "rank_doc_deep": 1,
+   "card_rank": 1,
+   "routed_to": [
+    "PFIZER_2021_10K",
+    "Pfizer_2023Q2_10Q",
+    "ACTIVISIONBLIZZARD_2019_10K"
+   ],
+   "evidence_pages": [
+    57
+   ],
+   "top_pages_doc": [
+    57,
+    58,
+    74,
+    112,
+    113
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 2221
+  },
+  {
+   "id": "financebench_id_02416",
+   "kind": "novel-generated",
+   "doc": "PFIZER_2021_10K",
+   "bucket": "in_doc_rank",
+   "rank_corpus": null,
+   "rank_doc": null,
+   "rank_doc_deep": 13,
+   "card_rank": 2,
+   "routed_to": [
+    "Pfizer_2023Q2_10Q",
+    "PFIZER_2021_10K",
+    "LOCKHEEDMARTIN_2022_10K"
+   ],
+   "evidence_pages": [
+    70,
+    71
+   ],
+   "top_pages_doc": [
+    106,
+    119,
+    55,
+    105,
+    102
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 14198
+  },
+  {
+   "id": "financebench_id_00601",
+   "kind": "novel-generated",
+   "doc": "ULTABEAUTY_2023Q4_EARNINGS",
+   "bucket": "routing",
+   "rank_corpus": null,
+   "rank_doc": 3,
+   "rank_doc_deep": 3,
+   "card_rank": 4,
+   "routed_to": [
+    "AMCOR_2023Q4_EARNINGS",
+    "PEPSICO_2023Q1_EARNINGS",
+    "JOHNSON_JOHNSON_2023Q2_EARNINGS"
+   ],
+   "evidence_pages": [
+    2
+   ],
+   "top_pages_doc": [
+    6,
+    1,
+    2,
+    8,
+    9
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 3389
+  },
+  {
+   "id": "financebench_id_00603",
+   "kind": "novel-generated",
+   "doc": "ULTABEAUTY_2023Q4_EARNINGS",
+   "bucket": "hit",
+   "rank_corpus": 2,
+   "rank_doc": 2,
+   "rank_doc_deep": 2,
+   "card_rank": 1,
+   "routed_to": [
+    "ULTABEAUTY_2023Q4_EARNINGS",
+    "ULTABEAUTY_2023_10K",
+    "FOOTLOCKER_2022_8K_dated_2022-08-19"
+   ],
+   "evidence_pages": [
+    3
+   ],
+   "top_pages_doc": [
+    7,
+    3,
+    8,
+    9,
+    6
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 2189
+  },
+  {
+   "id": "financebench_id_00605",
+   "kind": "novel-generated",
+   "doc": "ULTABEAUTY_2023Q4_EARNINGS",
+   "bucket": "hit",
+   "rank_corpus": 7,
+   "rank_doc": 5,
+   "rank_doc_deep": 5,
+   "card_rank": 1,
+   "routed_to": [
+    "ULTABEAUTY_2023Q4_EARNINGS",
+    "ULTABEAUTY_2023_10K",
+    "FOOTLOCKER_2022_8K_dated_2022-08-19"
+   ],
+   "evidence_pages": [
+    3
+   ],
+   "top_pages_doc": [
+    8,
+    7,
+    9,
+    6,
+    3
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 2189
+  },
+  {
+   "id": "financebench_id_00606",
+   "kind": "novel-generated",
+   "doc": "ULTABEAUTY_2023Q4_EARNINGS",
+   "bucket": "hit",
+   "rank_corpus": 7,
+   "rank_doc": 7,
+   "rank_doc_deep": 7,
+   "card_rank": 1,
+   "routed_to": [
+    "ULTABEAUTY_2023Q4_EARNINGS",
+    "ULTABEAUTY_2023_10K",
+    "FOOTLOCKER_2022_8K_dated_2022-08-19"
+   ],
+   "evidence_pages": [
+    2
+   ],
+   "top_pages_doc": [
+    6,
+    8,
+    9,
+    1,
+    3
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 3389
+  },
+  {
+   "id": "financebench_id_00216",
+   "kind": "domain-relevant",
+   "doc": "VERIZON_2022_10K",
+   "bucket": "hit",
+   "rank_corpus": 1,
+   "rank_doc": 1,
+   "rank_doc_deep": 1,
+   "card_rank": 1,
+   "routed_to": [
+    "VERIZON_2022_10K",
+    "VERIZON_2021_10K",
+    "FOOTLOCKER_2022_8K_dated-2022-05-20"
+   ],
+   "evidence_pages": [
+    56
+   ],
+   "top_pages_doc": [
+    56,
+    71,
+    75,
+    69,
+    100
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 2388
+  },
+  {
+   "id": "financebench_id_00215",
+   "kind": "domain-relevant",
+   "doc": "VERIZON_2022_10K",
+   "bucket": "hit",
+   "rank_corpus": 10,
+   "rank_doc": 10,
+   "rank_doc_deep": 10,
+   "card_rank": 1,
+   "routed_to": [
+    "VERIZON_2022_10K",
+    "VERIZON_2021_10K",
+    "MGMRESORTS_2022Q4_EARNINGS"
+   ],
+   "evidence_pages": [
+    23,
+    56
+   ],
+   "top_pages_doc": [
+    12,
+    5,
+    21,
+    54,
+    4
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 7424
+  },
+  {
+   "id": "financebench_id_00566",
+   "kind": "domain-relevant",
+   "doc": "VERIZON_2022_10K",
+   "bucket": "in_doc_rank",
+   "rank_corpus": null,
+   "rank_doc": null,
+   "rank_doc_deep": 15,
+   "card_rank": 1,
+   "routed_to": [
+    "VERIZON_2022_10K",
+    "VERIZON_2021_10K",
+    "ULTABEAUTY_2023Q4_EARNINGS"
+   ],
+   "evidence_pages": [
+    77
+   ],
+   "top_pages_doc": [
+    75,
+    56,
+    105,
+    52,
+    100
+   ],
+   "numbers_kept": 0.98,
+   "page_chars": 3871
+  },
+  {
+   "id": "financebench_id_06247",
+   "kind": "metrics-generated",
+   "doc": "WALMART_2018_10K",
+   "bucket": "hit",
+   "rank_corpus": 1,
+   "rank_doc": 1,
+   "rank_doc_deep": 1,
+   "card_rank": 1,
+   "routed_to": [
+    "WALMART_2018_10K",
+    "WALMART_2020_10K",
+    "WALMART_2019_10K"
+   ],
+   "evidence_pages": [
+    57,
+    59
+   ],
+   "top_pages_doc": [
+    59,
+    67,
+    58,
+    86,
+    87
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 3717
+  },
+  {
+   "id": "financebench_id_04784",
+   "kind": "metrics-generated",
+   "doc": "WALMART_2019_10K",
+   "bucket": "hit",
+   "rank_corpus": 4,
+   "rank_doc": 4,
+   "rank_doc_deep": 4,
+   "card_rank": 1,
+   "routed_to": [
+    "WALMART_2019_10K",
+    "WALMART_2018_10K",
+    "WALMART_2020_10K"
+   ],
+   "evidence_pages": [
+    48
+   ],
+   "top_pages_doc": [
+    29,
+    77,
+    49,
+    48,
+    34
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 1733
+  },
+  {
+   "id": "financebench_id_06741",
+   "kind": "metrics-generated",
+   "doc": "WALMART_2020_10K",
+   "bucket": "hit",
+   "rank_corpus": 3,
+   "rank_doc": 3,
+   "rank_doc_deep": 3,
+   "card_rank": 1,
+   "routed_to": [
+    "WALMART_2020_10K",
+    "CORNING_2020_10K",
+    "BLOCK_2020_10K"
+   ],
+   "evidence_pages": [
+    51,
+    56
+   ],
+   "top_pages_doc": [
+    81,
+    35,
+    56,
+    52,
+    30
+   ],
+   "numbers_kept": 1.0,
+   "page_chars": 4677
+  }
+ ]
+}

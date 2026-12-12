@@ -78,6 +78,9 @@ class PdfctxSystem:
         index_paths(self.store, pdfs, self.options)
 
     def retrieve(self, question: str, doc_name: str | None, k: int) -> list[Passage]:
+        return self.retrieve_traced(question, doc_name, k, None)
+
+    def retrieve_traced(self, question: str, doc_name: str | None, k: int, trace) -> list[Passage]:
         doc_ids = [doc_id_for(self.paths[doc_name])] if doc_name else None
         hits = search(
             self.store,
@@ -87,6 +90,7 @@ class PdfctxSystem:
             config=self.config,
             embedder=self.options.embedder,
             reranker=self.reranker,
+            trace=trace,
         )
         names = {doc_id_for(p): n for n, p in self.paths.items()}
         out = []

@@ -2,7 +2,7 @@
   "manifest_version": "0.4",
   "name": "pdfctx",
   "display_name": "pdfctx",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Read long documents without loading them whole: outline, search, table rows and page-and-box citations.",
   "long_description": "pdfctx indexes a folder of PDFs, Word, PowerPoint, HTML and Markdown files on your machine into a section tree of paragraphs and tables, with the page and bounding box of every block. Claude can then open the outline, search, read whole sections or single table rows, and cite the exact page. Nothing leaves your computer.",
   "author": {

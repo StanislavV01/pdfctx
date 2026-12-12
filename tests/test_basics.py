@@ -4,7 +4,7 @@ from pdfctx import __version__
 
 
 def test_version_constant():
-    assert __version__ == "0.2.0"
+    assert __version__ == "0.3.0"
 
 
 def test_generated_report_contains_sentence(report_pdf):
