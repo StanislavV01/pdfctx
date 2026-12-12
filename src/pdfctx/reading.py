@@ -17,6 +17,8 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
+import urllib.error
 import urllib.request
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
@@ -271,10 +273,35 @@ def llm_from_env(model: str | None = None) -> LLM | None:
     return None
 
 
-def _post(url: str, headers: dict, body: dict) -> dict:
-    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
-    with urllib.request.urlopen(req, timeout=180) as resp:
-        return json.loads(resp.read())
+RETRY_STATUS = {408, 409, 429, 500, 502, 503, 504, 529}
+MAX_ATTEMPTS = 6
+
+
+def _retry_after(err: urllib.error.HTTPError, attempt: int) -> float:
+    """Seconds to wait: the server's Retry-After if it gives one, else exponential backoff."""
+    header = (err.headers or {}).get("retry-after") if err.headers else None
+    try:
+        if header is not None:
+            return min(max(float(header), 0.5), 120.0)
+    except ValueError:
+        pass
+    return min(2.0 * 2**attempt, 60.0)
+
+
+def _post(url: str, headers: dict, body: dict, *, sleep: Callable[[float], None] = time.sleep) -> dict:
+    """POST JSON, retrying rate limits (429), overload and transient server errors."""
+    data = json.dumps(body).encode()
+    for attempt in range(MAX_ATTEMPTS):
+        req = urllib.request.Request(url, data=data, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=180) as resp:
+                return json.loads(resp.read())
+        except urllib.error.HTTPError as err:
+            if err.code not in RETRY_STATUS or attempt == MAX_ATTEMPTS - 1:
+                detail = err.read()[:500].decode("utf-8", "replace") if err.fp else ""
+                raise PdfctxError(f"model API returned HTTP {err.code}: {detail}") from err
+            sleep(_retry_after(err, attempt))
+    raise AssertionError("unreachable")
 
 
 def openai_llm(model: str | None = None) -> LLM | None:
