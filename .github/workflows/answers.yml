@@ -15,6 +15,9 @@ on:
       model:
         description: agent / PageIndex chat model (empty = the default for the provider)
         default: ""
+      agent_flags:
+        description: extra bench.agent flags, e.g. "--anon --max-turns 3"
+        default: ""
       scope:
         description: agent scope, corpus or doc (doc names the filing, as PageIndex is told)
         default: corpus
@@ -133,12 +136,13 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           PDFCTX_AGENT_MODEL: ${{ inputs.model }}
+          AGENT_FLAGS: ${{ inputs.agent_flags }}
         run: |
           set -o pipefail
           [ -z "$PDFCTX_AGENT_MODEL" ] && unset PDFCTX_AGENT_MODEL
           limit=""; [ -n "${{ inputs.limit }}" ] && limit="--limit ${{ inputs.limit }}"
           systems="${{ inputs.systems }}"; case "$systems" in agent-*) ;; *) systems="agent-pdfctx,agent-pages";; esac
-          python -m bench.agent --systems "$systems" --split "${{ inputs.split }}" --scope "${{ inputs.scope }}" $limit | tee agent-table.md
+          python -m bench.agent --systems "$systems" --split "${{ inputs.split }}" --scope "${{ inputs.scope }}" $AGENT_FLAGS $limit | tee agent-table.md
           [ -n "${{ inputs.model }}" ] && for f in bench/results/agent-*.json; do mv "$f" "${f%.json}-${{ inputs.model }}.json"; done || true
       - name: Push results to the bench-results branch
         if: always()

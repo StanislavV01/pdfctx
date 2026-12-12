@@ -65,6 +65,13 @@ GRADE_LENIENT = (
 # --- tools -------------------------------------------------------------------------------------------
 
 
+def opaque(doc_name: str) -> str:
+    """--anon: a file name that says nothing about the document, like an SEC accession number."""
+    import hashlib
+
+    return "doc-" + hashlib.sha256(doc_name.encode()).hexdigest()[:8]
+
+
 def _fn(name: str, description: str, properties: dict, required: list[str]) -> dict:
     return {
         "type": "function",
@@ -79,11 +86,13 @@ def _fn(name: str, description: str, properties: dict, required: list[str]) -> d
 class PdfctxTools:
     """The MCP server's read tools, over the benchmark index, with compact results."""
 
-    def __init__(self, bench_dir: Path):
+    def __init__(self, bench_dir: Path, anon: bool = False):
         from pdfctx.indexer import IndexOptions
         from pdfctx.library import Library
 
-        opts = IndexOptions()
+        self.anon = anon
+        # anonymous file names: the document cards must not contain them either
+        opts = IndexOptions(card_file_name=not anon)
         self.lib = Library(
             bench_dir / "indexes" / f"{opts.digest()}.db", roots=[bench_dir / "pdfs"], options=opts
         )
@@ -132,7 +141,14 @@ class PdfctxTools:
     def call(self, name: str, args: dict) -> object:
         lib = self.lib
         if name == "find_documents":
-            return lib.find_documents(args["query"], k=min(int(args.get("k", 5)), 10))
+            out = lib.find_documents(args["query"], k=min(int(args.get("k", 5)), 10))
+            if self.anon:
+                for d in out["documents"]:
+                    stem = Path(d["file"]).stem
+                    d["file"] = opaque(stem) + ".pdf"
+                    if d["title"] == stem:
+                        d["title"] = ""
+            return out
         if name == "search":
             doc = args.get("doc_id")
             out = lib.search(args["query"], doc_ids=[doc] if doc else None, k=min(int(args.get("k", 8)), 15))
@@ -143,7 +159,13 @@ class PdfctxTools:
         if name == "get_table":
             return lib.get_table(args["table_id"])
         if name == "outline":
-            return lib.outline(args["doc_id"], max_depth=3)
+            out = lib.outline(args["doc_id"], max_depth=3)
+            if self.anon and isinstance(out, dict):
+                out.pop("file", None)
+                path = Path(lib.store.get_document(args["doc_id"]).path)
+                if out.get("title") == path.stem:
+                    out["title"] = ""
+            return out
         if name == "read_section":
             return lib.read_section(args["section_id"])
         raise ValueError(f"unknown tool {name}")
@@ -163,7 +185,7 @@ class PageTools:
         ),
     ]
 
-    def __init__(self, bench_dir: Path):
+    def __init__(self, bench_dir: Path, anon: bool = False):
         import pypdfium2 as pdfium
 
         self.db = sqlite3.connect(":memory:", check_same_thread=False)
@@ -176,22 +198,25 @@ class PageTools:
             self.db.executemany("INSERT INTO pages VALUES (?,?,?)", rows)
             pdf.close()
             self.names.append(path.stem)
+        self.anon = anon
+        self.shown = {opaque(n) if anon else n: n for n in self.names}
 
     def call(self, name: str, args: dict) -> object:
         if name == "list_documents":
-            return self.names
+            return list(self.shown)
         if name == "search_pages":
             q = fts_query(args["query"])
             if q is None:
                 return []
-            doc = args.get("document")
+            doc = self.shown.get(args.get("document") or "", args.get("document"))
             scope, params = (" AND doc = ?", [q, doc]) if doc else ("", [q])
             with self.lock:
                 rows = self.db.execute(
                     f"SELECT doc, page, text FROM pages WHERE pages MATCH ?{scope} ORDER BY rank LIMIT 5",
                     params,
                 ).fetchall()
-            return [{"document": d, "page": p, "text": t[:2400]} for d, p, t in rows]
+            back = {v: k for k, v in self.shown.items()}
+            return [{"document": back[d], "page": p, "text": t[:2400]} for d, p, t in rows]
         raise ValueError(f"unknown tool {name}")
 
 
@@ -210,13 +235,13 @@ def _responses_tools(specs: list[dict]) -> list[dict]:
     return [{"type": "function", **s["function"]} for s in specs]
 
 
-def run_agent(model: str, tools, question: str) -> dict:
+def run_agent(model: str, tools, question: str, max_turns: int = MAX_TURNS) -> dict:
     """OpenAI Responses API loop: the model calls tools until it answers or MAX_TURNS runs out. The whole
     conversation (including the model's reasoning items) is sent each turn, so no server-side state is
     needed (a previous_response_id can expire mid-run)."""
     calls, usage = [], {"prompt": 0, "completion": 0}
     history: list[dict] = [{"role": "user", "content": question}]
-    for turn in range(MAX_TURNS + 1):
+    for turn in range(max_turns + 1):
         body: dict = {
             "model": model,
             "instructions": AGENT_SYSTEM,
@@ -225,7 +250,7 @@ def run_agent(model: str, tools, question: str) -> dict:
             "store": False,
             "include": ["reasoning.encrypted_content"],
         }
-        if turn < MAX_TURNS:
+        if turn < max_turns:
             body["tools"] = _responses_tools(tools.specs)
         else:
             body["input"] = [*history, {"role": "user", "content": "Tool budget used up. Answer now."}]
@@ -256,7 +281,7 @@ def run_agent(model: str, tools, question: str) -> dict:
             history.append(
                 {"type": "function_call_output", "call_id": fc["call_id"], "output": result[:TOOL_CHARS]}
             )
-    return {"answer": "", "calls": calls, "usage": usage, "turns": MAX_TURNS}
+    return {"answer": "", "calls": calls, "usage": usage, "turns": max_turns}
 
 
 def grade(grader, system: str, reference: str, question: str, candidate: str) -> tuple[bool, str]:
@@ -288,6 +313,8 @@ def run(
     model: str,
     grader_model: str,
     scope: str = "corpus",
+    anon: bool = False,
+    max_turns: int = MAX_TURNS,
 ) -> list[dict]:
     from pdfctx.reading import llm_from_env
 
@@ -299,13 +326,13 @@ def run(
         raise SystemExit("set OPENAI_API_KEY to run the agent benchmark")
     reports = []
     for name in systems:
-        tools = {"agent-pdfctx": PdfctxTools, "agent-pages": PageTools}[name](BENCH_DIR)
+        tools = {"agent-pdfctx": PdfctxTools, "agent-pages": PageTools}[name](BENCH_DIR, anon=anon)
 
         def one(q, tools=tools, name=name):
             t = time.perf_counter()
             try:
                 prompt = q.question + (hint(name, q.doc_name) if scope == "doc" else "")
-                out = run_agent(model, tools, prompt)
+                out = run_agent(model, tools, prompt, max_turns)
             except Exception as e:
                 out = {
                     "answer": "",
@@ -353,12 +380,18 @@ def run(
             },
             "model": model,
             "grader_model": grader_model,
-            "max_turns": MAX_TURNS,
+            "max_turns": max_turns,
+            "anon": anon,
             "date": datetime.now(UTC).date().isoformat(),
             "per_question": rows,
         }
         RESULTS.mkdir(exist_ok=True)
-        suffix = ("" if split == "all" else f"-{split}") + ("-doc" if scope == "doc" else "")
+        suffix = (
+            ("" if split == "all" else f"-{split}")
+            + ("-doc" if scope == "doc" else "")
+            + ("-anon" if anon else "")
+            + (f"-t{max_turns}" if max_turns != MAX_TURNS else "")
+        )
         (RESULTS / f"agent-{name.removeprefix('agent-')}{suffix}.json").write_text(
             json.dumps(report, indent=1) + "\n"
         )
@@ -385,12 +418,24 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--systems", default="agent-pdfctx,agent-pages")
     ap.add_argument("--split", default="test", choices=["all", "tune", "test"])
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--anon", action="store_true", help="file names that say nothing about the document")
+    ap.add_argument("--max-turns", type=int, default=MAX_TURNS)
     ap.add_argument("--scope", default="corpus", choices=["corpus", "doc"], help="doc: name the filing")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--model", default=os.environ.get("PDFCTX_AGENT_MODEL", _DEFAULTS["openai"][0]))
     ap.add_argument("--grader", default=os.environ.get("PDFCTX_GRADER_MODEL", _DEFAULTS["openai"][1]))
     args = ap.parse_args(argv)
-    run(args.systems.split(","), args.split, args.limit, args.workers, args.model, args.grader, args.scope)
+    run(
+        args.systems.split(","),
+        args.split,
+        args.limit,
+        args.workers,
+        args.model,
+        args.grader,
+        args.scope,
+        args.anon,
+        args.max_turns,
+    )
     return 0
 
 
