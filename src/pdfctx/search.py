@@ -178,7 +178,9 @@ def _place_key(store: Store, units: dict, blocks: dict) -> dict[int, tuple[str, 
     out: dict[int, tuple[str, object]] = {}
     for r, u in units.items():
         paged = paths.get(u.doc_id, ".pdf").lower().endswith(PAGED)
-        out[r] = (u.doc_id, u.page if paged else blocks[u.block_id].section_id)
+        section = blocks[u.block_id].section_id
+        # No pages and no headings (plain text): every block is its own place.
+        out[r] = (u.doc_id, u.page if paged else (section or u.block_id))
     return out
 
 
