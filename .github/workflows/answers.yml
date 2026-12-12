@@ -20,6 +20,9 @@ on:
       limit:
         description: questions (empty = all in the split)
         default: ""
+      long_tokens:
+        description: token cut for the full-doc baseline (lower it if the key's rate limit is small)
+        default: "150000"
 
 permissions:
   contents: write
@@ -45,9 +48,11 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
+          set -o pipefail
           limit=""; [ -n "${{ inputs.limit }}" ] && limit="--limit ${{ inputs.limit }}"
-          python -m bench.answers --systems "${{ inputs.systems }}" --split "${{ inputs.split }}" $limit | tee answers-table.md
+          python -m bench.answers --systems "${{ inputs.systems }}" --split "${{ inputs.split }}" --long-tokens "${{ inputs.long_tokens }}" $limit | tee answers-table.md
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: answers
           path: |
@@ -72,7 +77,7 @@ jobs:
           cd /tmp/lbr && unzip -q data.zip -x / || true
           src=$(dirname "$(find /tmp/lbr -type d -name benchmarks | head -1)")
           cp -r "$src/benchmarks" "$src/corpus" ~/.cache/pdfctx-bench/legalbenchrag/
-      - run: python -m bench.legalbench | tee legal-table.json
+      - run: set -o pipefail; python -m bench.legalbench | tee legal-table.json
       - uses: actions/upload-artifact@v4
         with:
           name: legal
