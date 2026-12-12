@@ -1,7 +1,8 @@
 name: Answer and legal benchmarks
 
 # Runs where this repository's sandboxed development cannot: it needs a model key for answers and
-# the LegalBench-RAG download. Results are pushed to the bench-results branch and uploaded.
+# the LegalBench-RAG download. Results are pushed to the bench-results branch (one folder per run and job)
+# and uploaded as artifacts.
 #
 # Setup: add the repository secret ANTHROPIC_API_KEY or OPENAI_API_KEY (used only by the answers job).
 
@@ -9,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       run:
-        description: answers, legal or both
+        description: answers, legal, both, or agent
         default: both
       systems:
         description: answer systems
@@ -29,7 +30,7 @@ permissions:
 
 jobs:
   answers:
-    if: inputs.run != 'legal'
+    if: inputs.run == 'answers' || inputs.run == 'both'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -51,6 +52,18 @@ jobs:
           set -o pipefail
           limit=""; [ -n "${{ inputs.limit }}" ] && limit="--limit ${{ inputs.limit }}"
           python -m bench.answers --systems "${{ inputs.systems }}" --split "${{ inputs.split }}" --long-tokens "${{ inputs.long_tokens }}" $limit | tee answers-table.md
+      - name: Push results to the bench-results branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q origin bench-results:bench-results; then :; else
+            git branch bench-results "$(git commit-tree "$(git hash-object -t tree /dev/null)" -m 'bench results')"
+          fi
+          git worktree add -q /tmp/br bench-results
+          dest="/tmp/br/${{ github.run_id }}-${{ github.job }}"; mkdir -p "$dest"
+          cp bench/results/answers-*.json *-table.md "$dest"/ 2>/dev/null || true
+          cd /tmp/br && git add -A && git commit -qm "results: run ${{ github.run_id }} ${{ github.job }}" && git push -q origin bench-results || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -60,7 +73,7 @@ jobs:
             answers-table.md
 
   legal:
-    if: inputs.run != 'answers'
+    if: inputs.run == 'legal' || inputs.run == 'both'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -78,7 +91,62 @@ jobs:
           src=$(dirname "$(find /tmp/lbr -type d -name benchmarks | head -1)")
           cp -r "$src/benchmarks" "$src/corpus" ~/.cache/pdfctx-bench/legalbenchrag/
       - run: set -o pipefail; python -m bench.legalbench | tee legal-table.json
+      - name: Push results to the bench-results branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q origin bench-results:bench-results; then :; else
+            git branch bench-results "$(git commit-tree "$(git hash-object -t tree /dev/null)" -m 'bench results')"
+          fi
+          git worktree add -q /tmp/br bench-results
+          dest="/tmp/br/${{ github.run_id }}-${{ github.job }}"; mkdir -p "$dest"
+          cp bench/results/legalbenchrag-*.json *-table.md "$dest"/ 2>/dev/null || true
+          cd /tmp/br && git add -A && git commit -qm "results: run ${{ github.run_id }} ${{ github.job }}" && git push -q origin bench-results || true
       - uses: actions/upload-artifact@v4
         with:
           name: legal
           path: bench/results/legalbenchrag-*.json
+
+  agent:
+    if: inputs.run == 'agent'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/pdfctx-bench
+          key: financebench-cc39aeb-${{ hashFiles('src/**/*.py') }}
+          restore-keys: financebench-cc39aeb-
+      - run: pip install -e ".[dev]"
+      - name: Agent benchmark (tools, several turns)
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          set -o pipefail
+          limit=""; [ -n "${{ inputs.limit }}" ] && limit="--limit ${{ inputs.limit }}"
+          systems="${{ inputs.systems }}"; case "$systems" in agent-*) ;; *) systems="agent-pdfctx,agent-pages";; esac
+          python -m bench.agent --systems "$systems" --split "${{ inputs.split }}" $limit | tee agent-table.md
+      - name: Push results to the bench-results branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q origin bench-results:bench-results; then :; else
+            git branch bench-results "$(git commit-tree "$(git hash-object -t tree /dev/null)" -m 'bench results')"
+          fi
+          git worktree add -q /tmp/br bench-results
+          dest="/tmp/br/${{ github.run_id }}-${{ github.job }}"; mkdir -p "$dest"
+          cp bench/results/agent-*.json *-table.md "$dest"/ 2>/dev/null || true
+          cd /tmp/br && git add -A && git commit -qm "results: run ${{ github.run_id }} ${{ github.job }}" && git push -q origin bench-results || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent
+          path: |
+            bench/results/agent-*.json
+            agent-table.md
