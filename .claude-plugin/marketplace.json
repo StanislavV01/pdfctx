@@ -1,0 +1,14 @@
+{
+  "name": "pdfctx",
+  "owner": {
+    "name": "Stanislav Verbytskyi",
+    "url": "https://github.com/StanislavV01"
+  },
+  "plugins": [
+    {
+      "name": "pdfctx",
+      "source": "./",
+      "description": "Read long PDFs without loading them whole: outline, search, table rows and page-and-box citations, all local."
+    }
+  ]
+}

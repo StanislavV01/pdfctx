@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from bench.financebench import BENCH_DIR, Passage, Question, load, score
+from bench.financebench import BENCH_DIR, Passage, Question, load, score, select, split_of
 from bench.systems import BaselinePage, PdfctxSystem
 from pdfctx.indexer import IndexOptions
 from tests import pdfgen
@@ -56,3 +56,16 @@ def test_baseline_and_pdfctx_on_generated_pdf(report_pdf, tmp_path):
         (top, *_) = system.retrieve("termination notice period", report_pdf.stem, k=3)
         assert (top.doc_name, top.page) == ("report", 4), system.name
         assert pdfgen.TERMINATION_SENTENCE in top.text
+
+
+def test_split_is_by_document_and_stable():
+    docs = [f"COMPANY{i}_2019_10K" for i in range(300)]
+    splits = [split_of(d) for d in docs]
+    assert splits == [split_of(d) for d in docs]  # same answer every run
+    assert 0.25 < splits.count("test") / len(docs) < 0.42  # about a third held out
+    qs = [_q(str(i), d, [1]) for i, d in enumerate(docs) for _ in range(2)]
+    tune, test = select(qs, "tune"), select(qs, "test")
+    assert len(tune) + len(test) == len(qs) and select(qs, "all") == qs
+    assert not {q.doc_name for q in tune} & {q.doc_name for q in test}  # no filing on both sides
+    with pytest.raises(ValueError):
+        select(qs, "dev")

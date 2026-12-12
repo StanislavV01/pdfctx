@@ -1,0 +1,19 @@
+{
+  "name": "pdfctx",
+  "version": "0.2.0",
+  "description": "Read long PDFs without loading them whole: outline, search, table rows and page-and-box citations, all local.",
+  "author": {
+    "name": "Stanislav Verbytskyi",
+    "url": "https://github.com/StanislavV01"
+  },
+  "homepage": "https://github.com/StanislavV01/pdfctx",
+  "repository": "https://github.com/StanislavV01/pdfctx",
+  "license": "MIT",
+  "keywords": ["pdf", "documents", "retrieval", "citations", "rag", "mcp"],
+  "mcpServers": {
+    "pdfctx": {
+      "command": "uvx",
+      "args": ["--from", "pdfctx>=0.2,<0.3", "pdfctx", "serve", "${CLAUDE_PROJECT_DIR}"]
+    }
+  }
+}

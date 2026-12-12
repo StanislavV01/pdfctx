@@ -1,0 +1,51 @@
+{
+  "manifest_version": "0.4",
+  "name": "pdfctx",
+  "display_name": "pdfctx",
+  "version": "0.2.0",
+  "description": "Read long PDFs without loading them whole: outline, search, table rows and page-and-box citations.",
+  "long_description": "pdfctx indexes a folder of PDFs on your machine into a section tree of paragraphs and tables, with the page and bounding box of every block. Claude can then open the outline, search, read whole sections or single table rows, and cite the exact page. Nothing leaves your computer.",
+  "author": {
+    "name": "Stanislav Verbytskyi",
+    "url": "https://github.com/StanislavV01"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/StanislavV01/pdfctx"
+  },
+  "homepage": "https://github.com/StanislavV01/pdfctx",
+  "license": "MIT",
+  "server": {
+    "type": "uv",
+    "entry_point": "src/server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["run", "--directory", "${__dirname}", "src/server.py", "${user_config.folder}"]
+    }
+  },
+  "user_config": {
+    "folder": {
+      "type": "directory",
+      "title": "Documents folder",
+      "description": "The folder of PDFs Claude may read. It is indexed on start and re-indexed when files change.",
+      "required": true
+    }
+  },
+  "tools": [
+    { "name": "list_documents", "description": "Indexed PDFs and whether each parsed" },
+    { "name": "outline", "description": "A document's section tree with ids and pages" },
+    { "name": "read_section", "description": "A whole section in reading order, within a token limit" },
+    { "name": "search", "description": "Paragraphs, tables or table rows with page, box and section" },
+    { "name": "get_table", "description": "A full table as markdown or CSV with its caption" },
+    { "name": "extract_metrics", "description": "Financial line items by year from statement tables" },
+    { "name": "cite", "description": "File, page, box and verbatim text of a block" },
+    { "name": "context_pack", "description": "The best evidence within a token budget, in document order" }
+  ],
+  "compatibility": {
+    "platforms": ["darwin", "linux", "win32"],
+    "runtimes": {
+      "python": ">=3.11"
+    }
+  },
+  "keywords": ["pdf", "documents", "search", "citations", "rag"]
+}
