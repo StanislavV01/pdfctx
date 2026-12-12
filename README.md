@@ -89,6 +89,38 @@ before the scoring change below). On the held-out `test` questions it went from 
 with `find_documents`
 ([details](https://github.com/StanislavV01/pdfctx/blob/main/bench/results/CHANGELOG.md#kept-document-cards-and-routing-for-corpus-scope-v02)).
 
+### Answer accuracy (end to end)
+
+Retrieval is only half the job, so the answer runner gives each system's context to the same model and
+grades the answer against FinanceBench's reference. Held-out `test` split (67 questions, corpus scope,
+4,000-token budget), answered by `gpt-6.2-sol` and graded by `gpt-6.2-astra`, run 2026-12-12 in
+[Actions](https://github.com/StanislavV01/pdfctx/actions/workflows/answers.yml):
+
+| system | accuracy | context tokens (mean) | latency p50 |
+|---|---|---|---|
+| page-level BM25 | 0.269 (18/67) | 3,345 | 2.0 s |
+| **pdfctx** | **0.313 (21/67)** | 3,711 | 2.1 s |
+| whole filing in context (`full-doc`) | not yet run | up to 150,000 | |
+| whole-document reading (`pdfctx-read`) | not yet run | | |
+
+Three more correct answers out of 67 is a gain in the right direction, not a significant one at this
+sample size. Most misses are retrieval misses in corpus scope (R@10 0.373 on these questions). The
+long-context baseline is pending: it sends up to 150k tokens per question.
+
+## Results: LegalBench-RAG
+
+[LegalBench-RAG](https://github.com/zeroentropy-ai/legalbenchrag) (contracts, NDAs, M&A agreements,
+privacy policies) scores returned character spans against the marked answer spans, on the authors'
+"mini" sample (up to 194 questions per sub-benchmark, equally weighted). No model is involved:
+
+| k | 1 | 2 | 4 | 8 | 16 | 32 |
+|---|---|---|---|---|---|---|
+| recall@k | 0.423 | 0.496 | 0.531 | 0.578 | 0.631 | 0.688 |
+| precision@k | 0.029 | 0.023 | 0.020 | 0.017 | 0.013 | 0.010 |
+
+Search latency p50 is 35 ms. Precision is low by construction: pdfctx returns whole paragraphs and
+sections, while the answer spans are often a sentence. `python -m bench.legalbench` repeats the run.
+
 ## Why it works
 
 - **Structure, not chunks.** PDFium (via pypdfium2) gives every character a box. pdfctx rebuilds words, lines,
