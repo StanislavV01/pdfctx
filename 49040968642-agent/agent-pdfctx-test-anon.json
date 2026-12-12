@@ -1,0 +1,4553 @@
+{
+ "system": "agent-pdfctx",
+ "scope": "corpus",
+ "split": "test",
+ "questions": 67,
+ "metrics": {
+  "accuracy_strict": 0.7761,
+  "accuracy_lenient": 0.8955,
+  "tool_calls_mean": 7.0,
+  "tokens_mean": 36693,
+  "latency_p50_s": 8.5,
+  "errors": 0
+ },
+ "model": "gpt-6-luna",
+ "grader_model": "gpt-6.2-astra",
+ "max_turns": 12,
+ "anon": true,
+ "date": "2026-12-12",
+ "per_question": [
+  {
+   "id": "financebench_id_03029",
+   "kind": "metrics-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate\u2019s $1,577 million matches the reference amount of $1,577.00 million.",
+   "why_lenient": "The candidate correctly identifies the $1,577 million PP&E cash outflow as FY2018 capital expenditure, matching the reference amount.",
+   "answer": "The cash flow statement reports **purchases of property, plant and equipment (PP&E)** of **$(1,577) million** for 2018 (3M Company 10-K, p. 60). This is a cash outflow; expressed as the capital expenditure amount, it was **$1,577 million**.\n\nAnswer: **$1,577 million**.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "3M FY2018 2018 annual report cash flow statement capital expenditures property plant equipment",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Statement of Cash Flows capital expenditures 2018 purchases of property plant equipment",
+      "doc_id": "8a8c8b6f62d3",
+      "k": 6
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "8a8c8b6f62d3:b616"
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 7066,
+    "completion": 205
+   },
+   "seconds": 3.8
+  },
+  {
+   "id": "financebench_id_04672",
+   "kind": "metrics-generated",
+   "strict": false,
+   "lenient": true,
+   "why_strict": "$8.738 billion rounds to $8.74 billion at the reference\u2019s precision, not $8.70 billion.",
+   "why_lenient": "The candidate\u2019s $8.738 billion rounds to $8.7 billion at one decimal place, consistent with the reference answer.",
+   "answer": "3M\u2019s FY2018 year-end net PP&E was **$8.738 billion**. The balance-sheet supplemental detail reports gross PP&E of **$24.873 billion** less accumulated depreciation of **$16.135 billion**, yielding net PP&E of **$8.738 billion** (10-K, p. 81; amounts in millions).\n\nAnswer: **$8.738 billion**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "3M Company FY2018 Form 10-K balance sheet property plant equipment net 2018",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Balance Sheet property plant and equipment net 2018 December 31 2018 3M",
+      "doc_id": "8a8c8b6f62d3",
+      "k": 5
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "8a8c8b6f62d3:b792"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Balance Sheet property plant equipment net 8,738 December 31 2018 total assets",
+      "doc_id": "8a8c8b6f62d3",
+      "k": 5
+     }
+    }
+   ],
+   "turns": 4,
+   "tokens": {
+    "prompt": 9946,
+    "completion": 408
+   },
+   "seconds": 6.5
+  },
+  {
+   "id": "financebench_id_02987",
+   "kind": "metrics-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate\u2019s answer of 24.26 matches the reference exactly.",
+   "why_lenient": "The candidate correctly divides FY2019 revenue of $6,489 million by average net PP&E of $267.5 million, yielding 24.26 after rounding, which matches the reference.",
+   "answer": "FY2019 total net revenues were **$6,489 million** (p. 70). Property and equipment, net, was **$282 million** at December 31, 2018 and **$253 million** at December 31, 2019 (p. 69).\n\nAverage PP&E = ($282 million + $253 million) / 2 = **$267.5 million**  \nFixed asset turnover = $6,489 million / $267.5 million = **24.26**\n\nAnswer: **24.26**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Activision Blizzard FY2019 10-K annual report statement of income statement of financial position 2019 2018 revenue property equipment",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated statements of operations revenue net revenues 2019 2018",
+      "doc_id": "6b13a79e5805",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated balance sheets property and equipment net 2019 2018",
+      "doc_id": "6b13a79e5805",
+      "k": 5
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "6b13a79e5805:b659"
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "6b13a79e5805:b668"
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 7948,
+    "completion": 468
+   },
+   "seconds": 5.9
+  },
+  {
+   "id": "financebench_id_07966",
+   "kind": "metrics-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate\u2019s 1.9% matches the reference at the requested one-decimal precision.",
+   "why_lenient": "The annual capex-to-revenue ratios average to 1.9% when rounded to one decimal place, matching the reference answer.",
+   "answer": "Using total net revenues from the statement of operations (page 70) and capital expenditures from the cash flow statement (page 73), in millions:\n\n- FY2017: $155 \u00f7 $7,017 = **2.2%**\n- FY2018: $131 \u00f7 $7,500 = **1.7%**\n- FY2019: $116 \u00f7 $6,489 = **1.8%**\n\nThree-year average: (2.2% using unrounded yearly ratios) **= 1.9%**.\n\nAnswer: **1.9%**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Activision Blizzard FY2017 FY2018 FY2019 annual report 10-K statement of income cash flow capital expenditures revenue",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Activision Blizzard consolidated statements of operations revenue capital expenditures cash flows FY 2019 2018 2017",
+      "doc_id": "6b13a79e5805",
+      "k": 8
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "6b13a79e5805:b668"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "CONSOLIDATED STATEMENTS OF CASH FLOWS capital expenditures purchases of property equipment 2019 2018 2017",
+      "doc_id": "6b13a79e5805",
+      "k": 6
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "6b13a79e5805:b701"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Cash flows from investing activities 2019 2018 2017 capital expenditures",
+      "doc_id": "6b13a79e5805",
+      "k": 4
+     }
+    }
+   ],
+   "turns": 6,
+   "tokens": {
+    "prompt": 17435,
+    "completion": 702
+   },
+   "seconds": 9.3
+  },
+  {
+   "id": "financebench_id_07507",
+   "kind": "metrics-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate reports a 65.4% increase, matching the reference in direction, units, and precision.",
+   "why_lenient": "The candidate correctly uses FY2015 operating income as the base and calculates a 65.4% increase in FY2016, matching the reference.",
+   "answer": "From Adobe\u2019s income statement, operating income was **$1,493,602 thousand in FY2016** and **$903,095 thousand in FY2015** (Consolidated Statements of Income, p. 62).\n\nYear-over-year change = \\(\\frac{1{,}493{,}602-903{,}095}{903{,}095}\\times100 = 65.4\\%\\).\n\nAnswer: **Operating income increased 65.4% year over year.**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Adobe FY2016 annual report 10-K consolidated statements of income operating income FY2015",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Statements of Income operating income 2016 2015",
+      "doc_id": "50b7e2ffcfb9",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Operating income 2016 2015 Consolidated Statements of Income (in thousands)",
+      "doc_id": "50b7e2ffcfb9",
+      "k": 8
+     }
+    },
+    {
+     "tool": "outline",
+     "args": {
+      "doc_id": "50b7e2ffcfb9"
+     }
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "50b7e2ffcfb9:s36"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Income from operations 2016 2015 operating income 1,",
+      "doc_id": "50b7e2ffcfb9",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Income from operations",
+      "doc_id": "50b7e2ffcfb9",
+      "k": 10
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "50b7e2ffcfb9:b775"
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {}
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Total operating expenses Operating income 2016 2015 $",
+      "doc_id": "50b7e2ffcfb9",
+      "k": 10
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "50b7e2ffcfb9:b773"
+     }
+    }
+   ],
+   "turns": 11,
+   "tokens": {
+    "prompt": 80129,
+    "completion": 801
+   },
+   "seconds": 11.7
+  },
+  {
+   "id": "financebench_id_00799",
+   "kind": "domain-relevant",
+   "strict": false,
+   "lenient": true,
+   "why_strict": "The candidate correctly identifies an improvement, but its ratios of 0.53 and 0.57 do not match the reference values of 0.67 in FY2022 and 0.69 in FY2023.",
+   "why_lenient": "Both answers conclude that Amcor\u2019s quick ratio improved from FY2022 to FY2023. The candidate reports different levels but justifies them with a reasonable cash-and-receivables definition and shows the calculation for each year.",
+   "answer": "**AMCOR\u2019s quick ratio improved** from FY2022 to FY2023 using the standard cash-and-receivables definition: (cash and cash equivalents + trade receivables) \u00f7 current liabilities.\n\nFrom the consolidated balance sheet (USD millions, p. 52):\n\n- **FY2023:** ($689 + $1,875) \u00f7 $4,476 = **0.57**\n- **FY2022:** ($775 + $1,935) \u00f7 $5,103 = **0.53**\n\nThat is an improvement of about **0.04**. The quick ratio is a relevant liquidity measure for a packaging company such as Amcor, though analysts may also consider its working-capital cycle and cash flows.\n\nAnswer: AMCOR\u2019s quick ratio improved, from approximately 0.53 in FY2022 to 0.57 in FY2023.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Amcor FY2023 annual report 10-K balance sheet current assets inventory current liabilities",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated balance sheets current assets inventories accounts receivable current liabilities June 30 2023 2022",
+      "doc_id": "d0e4c581d0c5",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Total current assets Total current liabilities Cash and cash equivalents Trade receivables Inventories June 30 2023 2022 consolidated balance sheets",
+      "doc_id": "d0e4c581d0c5",
+      "k": 10
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "d0e4c581d0c5:b452"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Current liabilities Accounts payable accrued expenses short-term borrowings total current liabilities 2023 2022 consolidated balance sheets",
+      "doc_id": "d0e4c581d0c5",
+      "k": 10
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "d0e4c581d0c5:b457"
+     }
+    }
+   ],
+   "turns": 6,
+   "tokens": {
+    "prompt": 22075,
+    "completion": 1362
+   },
+   "seconds": 12.2
+  },
+  {
+   "id": "financebench_id_01079",
+   "kind": "domain-relevant",
+   "strict": false,
+   "lenient": false,
+   "why_strict": "The candidate identifies the Czech acquisition but omits two FY2023 acquisitions: the medical device packaging site in Shanghai and the New Zealand manufacturer of automated protein packaging machines.",
+   "why_lenient": "The candidate correctly identifies the Czech flexible-packaging acquisition but incorrectly calls it the only FY2023 acquisition. It omits the Shanghai medical-device packaging site and the New Zealand manufacturer of automated protein-packaging machines.",
+   "answer": "Amcor\u2019s FY2023 10-K reports **one acquisition**, and no business-acquisition cash outflows for FY2022 or FY2021:\n\n| Fiscal year | Acquisition activity |\n|---|---|\n| **FY2023** | On **August 1, 2022**, Amcor acquired 100% of an unnamed Czech Republic company operating a flexible-packaging manufacturing plant. Consideration was **$59 million**; Amcor recognized **$36 million** of identifiable net assets and **$23 million** of goodwill. *(10-K, p. 64)* |\n| **FY2022** | No business acquisitions are reported in the cash-flow statement. *(10-K, p. 53)* |\n| **FY2021** | No business acquisitions are reported in the cash-flow statement. *(10-K, p. 53)* |\n\nThe cash-flow statement lists business-acquisition payments of **$121 million in FY2023**, and dashes for FY2022 and FY2021. *(10-K, p. 53; amounts in millions)*\n\n**Answer: The major acquisition reported for these years was Amcor\u2019s FY2023 purchase of the Czech flexible-packaging business for $59 million; the 10-K reports no business acquisitions in FY2022 or FY2021.**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Amcor annual report 2023 acquisitions FY2023 FY2022 FY2021 major acquisitions",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "acquisitions fiscal 2023 fiscal 2022 fiscal 2021 acquisition name business purchase Amcor",
+      "doc_id": "d0e4c581d0c5",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Acquisitions completed fiscal year ended June 30 2022 acquisition business purchase consideration",
+      "doc_id": "d0e4c581d0c5",
+      "k": 10
+     }
+    },
+    {
+     "tool": "outline",
+     "args": {
+      "doc_id": "d0e4c581d0c5"
+     }
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "d0e4c581d0c5:s108"
+     }
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "d0e4c581d0c5:s109"
+     }
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "d0e4c581d0c5:s112"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Amcor acquisitions fiscal 2022 business acquisition fiscal 2021 acquisition of",
+      "doc_id": "d0e4c581d0c5",
+      "k": 20
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Amcor plc annual report 2022 10-K acquisitions",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Amcor acquired acquisition fiscal 2021 packaging company purchase",
+      "doc_id": "a2f5e9f42fcc",
+      "k": 10
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Amcor plc Annual Report fiscal year ended June 30 2022 10-K acquisition note acquisitions and divestitures",
+      "k": 20
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "d0e4c581d0c5:b473"
+     }
+    }
+   ],
+   "turns": 11,
+   "tokens": {
+    "prompt": 128090,
+    "completion": 1714
+   },
+   "seconds": 19.3
+  },
+  {
+   "id": "financebench_id_01148",
+   "kind": "domain-relevant",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate correctly identifies packaging as Amcor\u2019s primary industry.",
+   "why_lenient": "The candidate correctly identifies the packaging industry and gives examples of the uses described in the reference.",
+   "answer": "Amcor primarily operates in the **packaging industry**, developing and producing packaging for food, beverages, pharmaceuticals, medical products, personal care, and other consumer goods. The company describes itself as a global leader in responsible packaging (2023 Form 10-K, p. 5).\n\nAnswer: Packaging industry.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "AMCOR company industry primarily operates in",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "industry packaging company primarily operates packaging products industry business description",
+      "doc_id": "d0e4c581d0c5",
+      "k": 5
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 3765,
+    "completion": 138
+   },
+   "seconds": 2.3
+  },
+  {
+   "id": "financebench_id_00684",
+   "kind": "domain-relevant",
+   "strict": false,
+   "lenient": true,
+   "why_strict": "The candidate correctly says the margin was not improving, but its figures imply a 2.7 percentage-point decline rather than the reference\u2019s 0.8% decline.",
+   "why_lenient": "The candidate correctly concludes that Amcor\u2019s gross margin was not improving. Its FY2022 and FY2023 figures imply a decline of about 0.84 percentage points before rounding, consistent with the reference\u2019s 0.8-point decline.",
+   "answer": "**No. Amcor\u2019s gross margin was declining through FY2023**, rather than improving:\n\n- FY2021: gross profit **$2,732m** \u00f7 net sales **$12,861m** = **21.2%**\n- FY2022: **$2,820m** \u00f7 **$14,544m** = **19.4%**\n- FY2023: **$2,725m** \u00f7 **$14,694m** = **18.5%**\n\nThe FY2021\u20132023 gross profit and net sales figures are from Amcor\u2019s consolidated statements of income (**10-K, p. 50**); FY2022 and FY2023 gross-margin percentages are also presented directly in its results table (**p. 29**). From FY2022 to FY2023, sales rose about **1%**, while gross profit fell about **3%**.\n\nGross margin **is useful for Amcor**, but it should not be read in isolation. Amcor reports gross profit as a percentage of sales, while its FY2023 discussion notes that sales included **$776m of raw-material-cost pass-through** (**10-K, p. 32**). Such pass-through can affect the sales denominator and make margin comparisons less informative on their own; volume and price/mix trends are useful context. They do not change the conclusion that the reported gross-margin profile weakened.\n\nAnswer: **No\u2014Amcor\u2019s gross margin declined from about 21.2% in FY2021 to 18.5% in FY2023; it is a useful metric, but raw-material pass-through means it should be interpreted alongside other operating trends.**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Amcor FY2023 annual report 10-K gross margin revenue cost of sales",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "gross profit net sales cost of sales gross margin 2023 2022 2021",
+      "doc_id": "d0e4c581d0c5",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "gross margin financial results 2023 2022 net sales cost of sales",
+      "doc_id": "c953c301abd8",
+      "k": 8
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "d0e4c581d0c5:b439"
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "d0e4c581d0c5:b264"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Net sales 2023 2022 2021 Consolidated Statements of Income",
+      "doc_id": "d0e4c581d0c5",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "gross profit decreased 95 million lower sales volume pricing costs 2023 versus 2022",
+      "doc_id": "d0e4c581d0c5",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "gross profit decreased by 95 2023 2022 drivers volumes raw material inflation pricing",
+      "doc_id": "d0e4c581d0c5",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Gross Profit gross profit as percentage of net sales gross profit decreased 95 million",
+      "doc_id": "d0e4c581d0c5",
+      "k": 6
+     }
+    }
+   ],
+   "turns": 5,
+   "tokens": {
+    "prompt": 23955,
+    "completion": 1673
+   },
+   "seconds": 14.1
+  },
+  {
+   "id": "financebench_id_00222",
+   "kind": "domain-relevant",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate matches both the reference\u2019s FY22 quick ratio of 1.57\u00d7 and its conclusion that AMD had reasonably healthy liquidity.",
+   "why_lenient": "The candidate reports the same FY22 quick ratio of 1.57\u00d7 and correctly concludes that AMD\u2019s liquidity was reasonably healthy. It does not separately list related-party receivables, but that omission does not change the rounded ratio or the conclusion.",
+   "answer": "AMD\u2019s quick ratio is a relevant, though limited, measure of short-term liquidity. It excludes inventory and prepaid expenses, which may be less readily available to meet near-term obligations.\n\nUsing FY22 figures (in millions) from the consolidated balance sheets on **page 56**:\n\n- Cash and cash equivalents: **$4,835**\n- Short-term investments: **$1,020**\n- Accounts receivable, net: **$4,126**\n- Total current liabilities: **$6,369**\n\n**Quick ratio = ($4,835 + $1,020 + $4,126) \u00f7 $6,369 = 1.57\u00d7.**\n\nA ratio above 1.0 means AMD had more cash, short-term investments, and receivables than current liabilities at year-end, suggesting a reasonably healthy liquidity position. The ratio is a point-in-time measure and does not by itself show how quickly receivables will be collected.\n\nAnswer: **Yes\u2014AMD\u2019s FY22 quick ratio was approximately 1.57\u00d7, indicating reasonably healthy liquidity.**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "AMD 2022 annual report 10-K fiscal year 2022 current assets inventory current liabilities quick ratio liquidity",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Balance Sheets current assets cash cash equivalents short-term investments accounts receivable inventories total current liabilities fiscal year ended December 31 2022",
+      "doc_id": "02a469234311",
+      "k": 6
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "02a469234311:b515"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Total current liabilities accounts payable accrued liabilities current debt 2022 Consolidated Balance Sheets",
+      "doc_id": "02a469234311",
+      "k": 5
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "02a469234311:b518"
+     }
+    }
+   ],
+   "turns": 5,
+   "tokens": {
+    "prompt": 12228,
+    "completion": 819
+   },
+   "seconds": 8.4
+  },
+  {
+   "id": "financebench_id_00995",
+   "kind": "domain-relevant",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate identifies all major product families and development services in the reference. It groups the offerings by product type rather than by market, but that does not change the substance.",
+   "why_lenient": "The candidate includes all products and services in the reference across AMD\u2019s data-center, PC, gaming, and embedded businesses, including semi-custom SoC development services. The additional licensing detail does not conflict with the reference.",
+   "answer": "AMD\u2019s FY2022 10-K describes its main offerings as semiconductor products and related development services:\n\n- **PC products:** x86 CPUs, APUs\u2014which combine a CPU and GPU\u2014and chipsets for desktop and notebook PCs. (p. 4)\n- **Data-center products:** server CPUs, data-center GPUs, DPUs, FPGAs and Adaptive SoC products. (p. 6)\n- **Graphics and gaming products:** discrete GPUs and semi-custom SoCs, including products developed for game consoles; AMD also provides semi-custom product development services. (pp. 4, 8)\n- **Embedded products:** embedded CPUs, GPUs, APUs, FPGAs and Adaptive SoCs for markets including automotive, industrial, communications, medical and aerospace. (p. 9)\n- **Related services and technology:** microprocessor and SoC development services and technology; AMD also sometimes sells or licenses portions of its intellectual property. (p. 60)\n\nThese categories align with the 10-K\u2019s broader product list, which also names standalone CPUs and GPUs, embedded processors and chipsets. (p. 60)\n\n**Answer: AMD\u2019s major FY2022 offerings were CPUs, GPUs, APUs, chipsets, server and data-center processors, semi-custom SoCs, embedded processors, DPUs, FPGAs and Adaptive SoCs, along with microprocessor/SoC development services and occasional IP sales or licensing.**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "AMD FY22 major products and services products markets annual report 2022 10-K",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "major products services AMD sells product portfolio CPUs GPUs data center gaming embedded semi-custom services FY 2022 Item 1 Business",
+      "doc_id": "02a469234311",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "AMD products include CPUs GPUs APUs chipsets data center professional GPUs microprocessors embedded processors FPGA services FY 2022 overview",
+      "doc_id": "02a469234311",
+      "k": 8
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 9047,
+    "completion": 680
+   },
+   "seconds": 5.6
+  },
+  {
+   "id": "financebench_id_01198",
+   "kind": "domain-relevant",
+   "strict": false,
+   "lenient": true,
+   "why_strict": "The candidate identifies the Xilinx Embedded contribution but names only segment trends for the other two drivers. It does not specify that higher EPYC server processor sales drove Data Center growth and higher semi-custom product sales drove Gaming growth.",
+   "why_lenient": "The candidate identifies all three drivers: higher EPYC server processor sales, higher semi-custom product sales, and the inclusion of Xilinx embedded product sales. The Client revenue decline provides additional context without contradicting the reference.",
+   "answer": "AMD\u2019s FY22 revenue increased **44%**, from **$16.434 billion in FY21 to $23.601 billion in FY22** (10-K, pp. 43, 48).\n\nThe main drivers were:\n- **Embedded:** revenue rose to **$4.552 billion** from **$246 million**, primarily because the February 2022 Xilinx acquisition brought Xilinx embedded product sales into AMD\u2019s results (pp. 43, 49).\n- **Data Center:** revenue increased **64%**, to **$6.043 billion** from **$3.694 billion**, primarily on higher EPYC server processor sales (pp. 48\u201349).\n- **Gaming:** revenue grew **21%**, to **$6.805 billion** from **$5.607 billion**, mainly on higher semi-custom sales driven by demand for gaming console SoCs (p. 49).\n\nThese gains were **partly offset by Client**, where revenue fell **10%** to **$6.201 billion** from **$6.887 billion**. Lower processor shipments amid a weak PC market and inventory corrections outweighed higher average selling prices (p. 48).\n\nAnswer: FY22 growth was driven by Xilinx-related Embedded revenue, stronger Data Center sales, and Gaming growth, partly offset by a decline in Client revenue.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "AMD FY22 annual report revenue change drivers",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "What drove revenue change in fiscal year 2022 compared to 2021? net revenue increase by segment client gaming data center embedded factors",
+      "doc_id": "02a469234311",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "2022 2021 net revenue Client Data Center Gaming Embedded segment revenue increase decrease",
+      "doc_id": "02a469234311",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Client net revenue of $ billion in 2022 decreased 10% compared to 2021 Data Center net revenue increased 64% Embedded",
+      "doc_id": "02a469234311",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated net revenue 2022 2021 $23,601 $16,434",
+      "doc_id": "02a469234311",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Data Center net revenue of $6.0 billion increased 64% EPYC higher demand 2022 2021",
+      "doc_id": "02a469234311",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Client net revenue 2022 decreased by 10% lower processor shipments weak PC market inventory correction",
+      "doc_id": "02a469234311",
+      "k": 5
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "02a469234311:b439"
+     }
+    }
+   ],
+   "turns": 4,
+   "tokens": {
+    "prompt": 17474,
+    "completion": 833
+   },
+   "seconds": 7.8
+  },
+  {
+   "id": "financebench_id_00917",
+   "kind": "domain-relevant",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate identifies amortization of intangible assets from the Xilinx acquisition as the primary driver of the margin decline, matching the reference.",
+   "why_lenient": "The candidate correctly identifies amortization of intangible assets associated with the Xilinx acquisition as the primary driver of AMD\u2019s FY22 operating margin decline. The margin figures and discussion of other expenses provide context without contradicting the reference.",
+   "answer": "e Xilinx acquisition (**pp. 43, 54, 74**). The Xilinx acquisition closed in February 2022 (**p. 71**).\n- **Other pressures and offsets:** R&D rose from **$2.845 billion to $5.005 billion**, and marketing, general and administrative expense rose from **$1.448 billion to $2.336 billion** (**p. 54**). Revenue increased **44%**, led by Data Center, Gaming and Embedded, but Client revenue fell **10%**, amid weak PC demand and inventory correction (**p. 43**). Segment results show Client operating income fell from **$2.088 billion to $1.190 billion**, while All Other operating loss widened from **$409 million to $4.979 billion**, primarily reflecting acquisition-related amortization and other costs (**pp. 48\u201349**).\n\n**Is operating margin useful here?** Yes, as a measure of reported operating profitability, but it needs context for AMD in FY22: the large, acquisition-related intangible amortization materially depressed the GAAP margin. It\u2019s therefore useful to consider the reported figure alongside the acquisition\u2019s effects and AMD\u2019s segment trends, rather than treating the year-over-year margin drop as a straightforward measure of deterioration in the core business.\n\nAnswer: AMD\u2019s FY22 operating margin decreased from about **22.2% to 5.4%**, driven primarily by **$3.548 billion of acquisition-related intangible amortization**, along with higher operating expenses; operating margin remains useful, but the FY22 reported figure should be interpreted in light of the Xilinx acquisition.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "AMD FY22 annual report 2022 operating margin drivers year ended 2022",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "operating margin 2022 2021 reasons change operating income percentage net revenue gross margin operating expenses",
+      "doc_id": "02a469234311",
+      "k": 8
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "02a469234311:b504"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Operating expenses 2022 2021 increased amortization intangible assets Xilinx acquisition research development marketing general administrative expense",
+      "doc_id": "02a469234311",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "operating income decreased 2022 amortization intangible assets Xilinx acquisition operating margin 2022",
+      "doc_id": "02a469234311",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Expenses Research and development increased 2022 compared 2021 driven acquisition Xilinx operating expenses MD&A",
+      "doc_id": "02a469234311",
+      "k": 6
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "2022 Expenses increased research development marketing general administrative primarily driven",
+      "doc_id": "02a469234311",
+      "k": 8
+     }
+    },
+    {
+     "tool": "outline",
+     "args": {
+      "doc_id": "02a469234311"
+     }
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "02a469234311:s76"
+     }
+    }
+   ],
+   "turns": 7,
+   "tokens": {
+    "prompt": 46368,
+    "completion": 1547
+   },
+   "seconds": 13.3
+  },
+  {
+   "id": "financebench_id_01279",
+   "kind": "domain-relevant",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate identifies operating activities, matching the reference answer.",
+   "why_lenient": "The candidate correctly identifies operating activities as AMD\u2019s largest source of cash flow in FY22, matching the reference.",
+   "answer": "AMD\u2019s **operating activities** brought in the most cash in FY22: **$3.565 billion**, compared with **$1.999 billion** from investing activities and **$3.264 billion used** in financing activities (10-K, p. 51; amounts in millions).\n\nAnswer: Operating activities.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "AMD FY22 2022 annual report consolidated statements cash flows operations investing financing",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "FY 2022 net cash provided by operating activities investing activities financing activities cash flows",
+      "doc_id": "02a469234311",
+      "k": 5
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "02a469234311:b540"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Net cash provided by operating activities and net cash provided by used in financing activities 2022",
+      "doc_id": "02a469234311",
+      "k": 8
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "02a469234311:b470"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Net cash provided by operating activities 2022 2021 2020",
+      "doc_id": "02a469234311",
+      "k": 4
+     }
+    }
+   ],
+   "turns": 5,
+   "tokens": {
+    "prompt": 12834,
+    "completion": 502
+   },
+   "seconds": 6.2
+  },
+  {
+   "id": "financebench_id_00563",
+   "kind": "novel-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate identifies Data Center, matching the reference answer.",
+   "why_lenient": "The candidate identifies Data Center as the segment with the largest proportional sales increase, matching the reference answer.",
+   "answer": "Excluding Embedded, **Data Center** had the largest proportional sales increase. Its net revenue rose from **$3,694 million in FY21 to $6,043 million in FY22**, an increase of **about 63.6%**. Gaming rose about 21.4%, while Client declined. (AMD FY22 10-K, p. 68; net revenue table.)\n\n**Answer: Data Center.**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "AMD FY2022 annual report segment net revenue FY2021 FY2022 Embedded sales segment Computing Graphics Enterprise Embedded Semi-Custom",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Net revenue by reportable segment 2022 2021 Computing and Graphics Enterprise Embedded Semi-Custom Embedded acquisition",
+      "doc_id": "02a469234311",
+      "k": 8
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "02a469234311:b651"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "2022 2021 2020 net revenue Data Center Client Gaming Embedded segment net revenue",
+      "doc_id": "02a469234311",
+      "k": 3
+     }
+    }
+   ],
+   "turns": 4,
+   "tokens": {
+    "prompt": 9714,
+    "completion": 583
+   },
+   "seconds": 6.2
+  },
+  {
+   "id": "financebench_id_00757",
+   "kind": "novel-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate correctly states that one customer accounted for 16% of AMD\u2019s FY22 revenue, matching the reference.",
+   "why_lenient": "The candidate matches the reference: AMD reported that one customer accounted for 16% of FY22 consolidated net revenue.",
+   "answer": "Yes. AMD disclosed that **one customer represented 16% of consolidated net revenue in FY22**, and that sales to the customer were from the Gaming segment (10-K, p. 12). AMD\u2019s Note 4 also says it reports customers accounting for at least 10% of consolidated net revenue (p. 69). FY22 total net revenue was **$23.601 billion** (p. 54).\n\nSeparately, one customer represented **about 18% of accounts receivable** at December 31, 2022 (p. 80).\n\nAnswer: Yes\u2014AMD reported a material customer concentration in FY22: one customer was 16% of revenue.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "AMD FY22 annual report 2022 10-K customer concentration",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "customer concentration customers 10% net revenue FY 2022",
+      "doc_id": "02a469234311",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "no customer accounted for 10% or more revenue customer concentration FY 2022 revenue",
+      "doc_id": "02a469234311",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "sales to major customers at least 10% consolidated net revenue respective years 2022",
+      "doc_id": "02a469234311",
+      "k": 4
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "major customers 16% Gaming 2022 2021 2020 net revenue percentage table",
+      "doc_id": "02a469234311",
+      "k": 8
+     }
+    }
+   ],
+   "turns": 5,
+   "tokens": {
+    "prompt": 16310,
+    "completion": 705
+   },
+   "seconds": 8.4
+  },
+  {
+   "id": "financebench_id_00476",
+   "kind": "domain-relevant",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate matches the reference: no American Express debt securities were registered to trade on a national securities exchange as of 2022.",
+   "why_lenient": "The candidate correctly states that no American Express debt securities were registered to trade on a national securities exchange in 2022. The common shares mentioned are equity, not debt.",
+   "answer": "American Express\u2019 2022 Form 10-K lists **one** security registered under Section 12(b): its common shares (par value **$0.20 per share**), trading as **AXP** on the **New York Stock Exchange**. It lists **no debt securities** as registered to trade on a national securities exchange under American Express\u2019 name (Form 10-K, p. 1).\n\nAnswer: None; the only Section 12(b)-registered security listed is American Express common shares.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "American Express 2022 annual report securities registered to trade on a national securities exchange under its name debt securities",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "securities registered pursuant to Section 12(b) title of each class trading symbol exchange debt",
+      "doc_id": "ebdbee871f75",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "registered pursuant to Section 12(b) Debt Securities American Express exchange",
+      "doc_id": "ebdbee871f75",
+      "k": 10
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 7024,
+    "completion": 425
+   },
+   "seconds": 4.5
+  },
+  {
+   "id": "financebench_id_01028",
+   "kind": "domain-relevant",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate lists all four geographies in the reference answer: United States, EMEA, APAC, and LACC.",
+   "why_lenient": "The candidate identifies all four geographies in the reference answer: United States, EMEA, APAC, and LACC.",
+   "answer": "American Express\u2019s 2022 geographic operations were reported across **the United States, EMEA, APAC, and LACC**. The company defines these as:\n\n- **EMEA:** Europe, the Middle East, and Africa  \n- **APAC:** Asia Pacific, Australia, and New Zealand  \n- **LACC:** Latin America, Canada, and the Caribbean  \n\nIn 2022, revenues net of interest expense were **$41,396 million** in the United States, **$4,871 million** in EMEA, **$3,835 million** in APAC, and **$2,917 million** in LACC (2022 Form 10-K, p. 155). The filing also reports **$(157) million** as \u201cOther Unallocated,\u201d not as a named operating geography.\n\nAnswer: United States, EMEA, APAC, and LACC.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "American Express 2022 annual report 10-K geographies primarily operates in geographic regions",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "geographies primarily operates operates primarily in geographies geographic regions",
+      "doc_id": "ebdbee871f75",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "geographic operations regions United States outside United States Americas Europe Asia Pacific 2022 primarily",
+      "doc_id": "ebdbee871f75",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "GEOGRAPHIC OPERATIONS total revenues net of interest expense United States EMEA APAC LACC 2022",
+      "doc_id": "ebdbee871f75",
+      "k": 10
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "ebdbee871f75:b1574"
+     }
+    }
+   ],
+   "turns": 5,
+   "tokens": {
+    "prompt": 15673,
+    "completion": 616
+   },
+   "seconds": 7.6
+  },
+  {
+   "id": "financebench_id_00723",
+   "kind": "domain-relevant",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate recognizes that conventional operating margin is not a useful standalone measure for AMEX. It clearly labels the trend comparison as based on pretax margin, not operating margin.",
+   "why_lenient": "The candidate explains why conventional operating margin is not a useful measure of AMEX\u2019s performance: interest income, interest expense, and credit-loss provisions are central to its business. It clearly labels pretax margin as a proxy rather than treating it as operating margin.",
+   "answer": " standard operating margin can be misleading: interest income and interest expense are central to the business, and credit-loss provisions are a material, variable cost. AMEX reports **total revenues net of interest expense** and then subtracts credit-loss provisions and other expenses to arrive at pretax income.\n\nA useful, clearly labeled proxy is **pretax income \u00f7 total revenues net of interest expense**:\n\n| Year | Net revenue | Credit-loss provision | Total expenses | Pretax income | Pretax margin (calculated) |\n|---|---:|---:|---:|---:|---:|\n| 2020 | $36.087B | $4.730B | $27.061B | $4.296B | **11.9%** |\n| 2021 | $42.380B | **$(1.419)B** | $33.110B | $10.689B | **25.2%** |\n| 2022 | $52.862B | $2.182B | $41.095B | $9.585B | **18.1%** |\n\n*Source: AMEX 2022 Form 10-K, Consolidated Statements of Income, p. 96; amounts in millions in the filing. Margins are calculated as pretax income divided by total revenues net of interest expense.*\n\nSo, the proxy margin **fell 7.1 percentage points in 2022 from 2021**, despite net revenue rising from $42.380B to $52.862B. The comparison is affected by a major swing in credit-loss provisions: a **$1.419B benefit** in 2021 versus a **$2.182B expense** in 2022. The 2022 margin was nevertheless above 2020\u2019s 11.9%.\n\n**Answer: AMEX\u2019s conventional operating margin is not a very useful standalone metric; using pretax margin on revenue net of interest expense as a proxy, its profile weakened in 2022 versus 2021, but remained stronger than in 2020.**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "American Express AMEX 2022 annual report 10-K operating expenses revenue operating income margin",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "consolidated statements of income total revenues total expenses income before taxes 2022 2021 2020",
+      "doc_id": "ebdbee871f75",
+      "k": 6
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "operating expenses revenue net card fees discount revenue provision for credit losses operating margin",
+      "doc_id": "ebdbee871f75",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "operating margin operating income non-GAAP operating margin",
+      "doc_id": "ebdbee871f75",
+      "k": 5
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "ebdbee871f75:b923"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "TABLE 1 SUMMARY OF FINANCIAL PERFORMANCE total revenues net of interest expense provision expenses pretax income 2022 2021 2020",
+      "doc_id": "ebdbee871f75",
+      "k": 3
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "We manage our business through reportable segments revenues net of interest expense operating expenses provision for credit losses pretax income",
+      "doc_id": "ebdbee871f75",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "2021 provision for credit losses benefit reversal release 2022 provision card member receivables loans total operating expenses revenues increased",
+      "doc_id": "ebdbee871f75",
+      "k": 6
+     }
+    }
+   ],
+   "turns": 4,
+   "tokens": {
+    "prompt": 21605,
+    "completion": 2032
+   },
+   "seconds": 13.5
+  },
+  {
+   "id": "financebench_id_00720",
+   "kind": "domain-relevant",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate matches the reference by stating that gross margin is not a meaningful performance metric for American Express. It correctly distinguishes changes in pretax profitability from changes in gross margin.",
+   "why_lenient": "The candidate matches the reference by stating that gross margin is not a meaningful performance measure for American Express and explaining that its card and payments business lacks a distinct cost of goods sold. It correctly distinguishes pretax margin from gross margin.",
+   "answer": "d **$7.985 billion**, to **$41.095 billion** from **$33.110 billion**. The largest increases were Card Member rewards (**+$2.995 billion**) and business development (**+$1.181 billion**); cardmember services, salaries, and other expenses also increased (p. 96). AmEx identified rewards and business development as primary expense drivers in its segment discussion (p. 58).\n- **Credit-loss provisions were the key drag on pretax earnings:** provisions went from a **$1.419 billion release** in 2021 to a **$2.182 billion expense** in 2022\u2014a **$3.601 billion adverse swing**. AmEx attributed the current-year reserve builds to growth in loans and receivables, higher delinquencies, and changes in macroeconomic forecasts, partly offset by COVID-related reserve releases (pp. 48, 96).\n\nAs a more relevant profitability comparison, pretax income fell from **$10.689 billion** to **$9.585 billion**, even as revenue increased. Pretax margin on revenues net of interest expense was therefore about **25.2% in 2021** and **18.1% in 2022** (calculated from the p. 96 statement-of-income figures). The contrast reflects the shift from credit-reserve releases to builds, alongside higher operating costs\u2014not a conventional gross-margin change.\n\nAnswer: Gross margin is not a meaningful metric for American Express; revenue growth was led by discount revenue and net interest income, while higher expenses and, especially, the swing from credit-reserve releases to builds reduced pretax profitability in FY2022.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "American Express FY2022 annual report 10-K gross margin revenue expenses 2022 2021",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "gross margin revenue net revenues expenses 2022 change drivers discount revenue net interest income",
+      "doc_id": "ebdbee871f75",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "2022 consolidated statements of income revenues expenses 2021 total revenues",
+      "doc_id": "ebdbee871f75",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "gross margin is not meaningful financial services company net revenues discount revenue provisions",
+      "doc_id": "ebdbee871f75",
+      "k": 5
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "ebdbee871f75:b414"
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "ebdbee871f75:b923"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "total expenses increased 2022 versus 2021 driven by Card Member rewards business development Card Member services",
+      "doc_id": "ebdbee871f75",
+      "k": 6
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "provision for credit losses increased 2022 compared 2021 reserve releases credit loss 2022 drivers",
+      "doc_id": "ebdbee871f75",
+      "k": 6
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "higher discount revenue 2022 spending growth billed business volumes merchant discount rates",
+      "doc_id": "ebdbee871f75",
+      "k": 6
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Total expenses increased 24 percent primarily driven by Card Member rewards expense business development expense 2022 consolidated",
+      "doc_id": "ebdbee871f75",
+      "k": 8
+     }
+    }
+   ],
+   "turns": 6,
+   "tokens": {
+    "prompt": 37122,
+    "completion": 2530
+   },
+   "seconds": 18.9
+  },
+  {
+   "id": "financebench_id_01351",
+   "kind": "domain-relevant",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The drop from 24.6% in FY2021 to 21.6% in FY2022 is 3.0 percentage points.",
+   "why_lenient": "The candidate matches both reference rates and correctly calculates that the drop from 24.6% to 21.6% was 3.0 percentage points.",
+   "answer": "American Express\u2019s effective tax rate fell from **24.6% in FY2021** to **21.6% in FY2022** (2022 Form 10-K, p. 49)\u2014a decrease of **3.0 percentage points**.\n\nAnswer: Down 3.0 percentage points.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "American Express FY2022 annual report effective tax rate FY2021",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "effective tax rate 2022 2021",
+      "doc_id": "ebdbee871f75",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "effective tax rate was",
+      "doc_id": "ebdbee871f75",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "reconciliation statutory tax rate actual income tax rate 2022 2021 percentage points",
+      "doc_id": "ebdbee871f75",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Actual income tax rate 2022 2021 2020",
+      "doc_id": "ebdbee871f75",
+      "k": 10
+     }
+    },
+    {
+     "tool": "outline",
+     "args": {
+      "doc_id": "ebdbee871f75"
+     }
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "ebdbee871f75:s84"
+     }
+    }
+   ],
+   "turns": 7,
+   "tokens": {
+    "prompt": 33826,
+    "completion": 485
+   },
+   "seconds": 9.2
+  },
+  {
+   "id": "financebench_id_01964",
+   "kind": "novel-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate identifies customer deposits as the largest liability, matching the reference.",
+   "why_lenient": "The candidate identifies customer deposits as the largest liability, matching the reference answer.",
+   "answer": "The largest liability was **customer deposits**, at **$110,239 million ($110.239 billion)** as of December 31, 2022. The consolidated balance sheet lists this above long-term debt ($42,573 million), other liabilities ($37,350 million), accounts payable ($12,133 million), and short-term borrowings ($1,348 million). **Source: American Express 2022 Form 10-K, page 98.**\n\nAnswer: Customer deposits \u2014 $110.239 billion.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "American Express 2022 annual report 10-K balance sheet liabilities",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "2022 consolidated balance sheet liabilities total customer deposits",
+      "doc_id": "ebdbee871f75",
+      "k": 6
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "ebdbee871f75:b932"
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 5986,
+    "completion": 206
+   },
+   "seconds": 2.8
+  },
+  {
+   "id": "financebench_id_01981",
+   "kind": "novel-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate\u2019s answer is yes, matching the reference.",
+   "why_lenient": "The candidate answers yes and supports that conclusion by noting that American Express reported high card member retention in 2022.",
+   "answer": "Yes. American Express said Card Member retention remained high in 2022, while new card acquisitions reached record levels. Net card fees increased **17% year over year**, which the company attributed to those acquisitions and continued retention (2022 Form 10-K, p. 45). The filing describes retention qualitatively and does not give a specific retention rate.\n\nAnswer: Yes\u2014American Express reported that it retained card members at a high level during 2022.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "American Express 2022 annual report card member retention attrition",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "card member retention retained card members 2022 attrition rate",
+      "doc_id": "ebdbee871f75",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "retention rate card members attrition rate cardmember retention",
+      "doc_id": "ebdbee871f75",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "card member attrition decreased 2022 card members spending growth new accounts",
+      "doc_id": "ebdbee871f75",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "retention",
+      "doc_id": "ebdbee871f75",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "net card fees increased 17 percent Card Member retention remained high 2022",
+      "doc_id": "ebdbee871f75",
+      "k": 5
+     }
+    }
+   ],
+   "turns": 6,
+   "tokens": {
+    "prompt": 29402,
+    "completion": 704
+   },
+   "seconds": 9.7
+  },
+  {
+   "id": "financebench_id_05718",
+   "kind": "metrics-generated",
+   "strict": false,
+   "lenient": true,
+   "why_strict": "$0.389 billion rounds to $0.39 billion at the reference\u2019s precision, not $0.40 billion.",
+   "why_lenient": "$389 million equals $0.389 billion, which rounds to $0.4 billion to the nearest tenth. This is consistent with the reference amount.",
+   "answer": "The statement of cash flows reports **dividends paid of $389 million** for 2020. The statement is presented in millions, so that equals **$0.389 billion**. (American Water Works 2020 Form 10-K, p. 86.)\n\nAnswer: **$0.389 billion**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "American Water Works FY2020 annual report 10-K statement of cash flows cash dividends paid",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Statements of Cash Flows dividends paid cash dividends FY2020",
+      "doc_id": "6b13eb1e38c8",
+      "k": 10
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "6b13eb1e38c8:b842"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Statements of Cash Flows For the Years Ended December 31 2020 In millions",
+      "doc_id": "6b13eb1e38c8",
+      "k": 5
+     }
+    }
+   ],
+   "turns": 4,
+   "tokens": {
+    "prompt": 11841,
+    "completion": 294
+   },
+   "seconds": 4.6
+  },
+  {
+   "id": "financebench_id_04254",
+   "kind": "metrics-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate\u2019s $1,832 million equals the reference\u2019s $1,832.00 million.",
+   "why_lenient": "The candidate adds $1,196 million in operating income to $636 million in depreciation and amortization, yielding $1,832 million, which matches the reference.",
+   "answer": "American Water Works reported FY2021 **operating income of $1,196 million** on the income statement (2021 Form 10-K, p. 86) and **depreciation and amortization of $636 million** in the cash flow statement (p. 88).\n\nCalculation: $1,196 million + $636 million = **$1,832 million**.\n\nAnswer: **$1,832 million**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "American Water Works FY2021 annual report 10-K income statement cash flows depreciation amortization operating income",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "2021 operating income depreciation amortization cash flows statement",
+      "doc_id": "6ab3b16f5c84",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "consolidated statements of operations operating income 2021",
+      "doc_id": "6ab3b16f5c84",
+      "k": 5
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "6ab3b16f5c84:b847"
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "6ab3b16f5c84:b863"
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 7671,
+    "completion": 374
+   },
+   "seconds": 5.2
+  },
+  {
+   "id": "financebench_id_00685",
+   "kind": "domain-relevant",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate agrees that Best Buy\u2019s gross margins were consistent and cites a 1.1-percentage-point annual change, below the roughly 2-point threshold.",
+   "why_lenient": "The candidate matches the reference: Best Buy\u2019s gross margins were generally consistent year to year, and the decline from 22.5% in FY2022 to 21.4% in FY2023 was 1.1 percentage points, within the roughly 2-point threshold.",
+   "answer": "**Yes\u2014Best Buy\u2019s gross margin has generally been historically consistent year to year.** Gross margin is relevant for a retailer: it measures gross profit as a share of revenue, before operating expenses. Best Buy itself reports and discusses \u201cgross profit rate\u201d as a key metric.\n\n| Fiscal year | Gross margin |\n|---|---:|\n| 2015 | 22.4% |\n| 2016 | 23.3% |\n| 2017 | 24.0% |\n| 2018 | 23.4% |\n| 2019 | 23.2% |\n| 2021 | 22.4% |\n| 2022 | 22.5% |\n| 2023 | 21.4% |\n\nThe 2015\u20132019 figures are from Best Buy\u2019s 2019 Form 10-K, p. 26; the 2021\u20132023 figures are from its 2023 Form 10-K, p. 25. Among the consecutive years shown, the largest change is **1.1 percentage points**, from 22.5% in 2022 to 21.4% in 2023. The reported 2015\u20132019 year-to-year changes are also less than 1 percentage point. The documents cited here do not provide FY2020\u2019s rate, so that particular year-to-year change cannot be checked.\n\nThe observed range is 21.4%\u201324.0%, a 2.6-point spread across the full period, but the annual changes shown are modest. Best Buy\u2019s 2023 Form 10-K, p. 26, attributes its FY2023 gross-profit-rate decline mainly to product and services margins, promotions, and supply-chain costs.\n\n**Answer: Best Buy\u2019s gross margins appear generally consistent year to year, with the largest observed annual change about 1.1 percentage points; gross margin is a relevant metric for this retailer.**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Best Buy annual report 10-K historical gross margin years",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "gross profit revenue gross profit rate percentage fiscal 2023 2022 2021",
+      "doc_id": "886c817f0f5e",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Performance Summary Gross profit as a % of revenue 2023 2022 2021",
+      "doc_id": "886c817f0f5e",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Performance Summary gross profit as a % of revenue historical",
+      "doc_id": "394b09f967fd",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "gross profit rate as a percentage revenue 2017 2016 2015",
+      "doc_id": "48c82aa5afe0",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Gross profit as a % of revenue 2017 2016 2015 consolidated performance summary",
+      "doc_id": "48c82aa5afe0",
+      "k": 8
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "48c82aa5afe0:b289"
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Best Buy fiscal 2021 10-K annual gross profit rate 2020",
+      "k": 5
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Best Buy 2021 annual report 10-K gross profit rate",
+      "k": 10
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "886c817f0f5e:b86"
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "394b09f967fd:b277"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "fiscal 2020 gross profit as a percentage revenue gross profit rate",
+      "doc_id": "394b09f967fd",
+      "k": 5
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "394b09f967fd:b239"
+     }
+    }
+   ],
+   "turns": 10,
+   "tokens": {
+    "prompt": 58910,
+    "completion": 2434
+   },
+   "seconds": 20.7
+  },
+  {
+   "id": "financebench_id_01077",
+   "kind": "domain-relevant",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate names both FY2022 acquisitions: Current Health and Yardbird (Two Peaks, LLC). The reference identifies no major acquisitions in FY2023 or FY2021.",
+   "why_lenient": "The candidate identifies both major acquisitions\u2014Current Health Ltd. and Two Peaks, LLC (Yardbird Furniture)\u2014and correctly places both in FY2022. Omitting Best Buy\u2019s prior partial ownership does not change the answer to which companies it acquired.",
+   "answer": "Best Buy\u2019s FY2023 10-K identifies **two acquisitions, both in FY2022**:\n\n- **Current Health Ltd.** \u2014 a care-at-home technology platform; acquired November 2, 2021, for **$389 million net cash consideration**. The acquired assets included **$351 million of goodwill**. *(FY2023 10-K, p. 51)*\n- **Two Peaks, LLC (Yardbird Furniture)** \u2014 a direct-to-consumer outdoor-furniture company; acquired November 4, 2021, for **$79 million net cash consideration**. The acquired assets included **$47 million of goodwill**. *(FY2023 10-K, p. 51)*\n\nThe 10-K\u2019s acquisition disclosures do not identify a major acquisition in **FY2023** or **FY2021**; it says the two acquisitions were made in FY2022. *(FY2023 10-K, pp. 44, 51)*\n\n**Answer: FY2022 \u2014 Current Health and Yardbird; no major acquisitions are identified for FY2023 or FY2021 in the FY2023 10-K.**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Best Buy annual report 10-K fiscal 2023 acquisitions major acquisitions FY2023 FY2022 FY2021",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "acquisitions acquired acquisition fiscal 2023 2022 2021 Best Buy",
+      "doc_id": "886c817f0f5e",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Note 2 Acquisitions fiscal 2023 Current Health Yardbird acquisition date purchase consideration",
+      "doc_id": "886c817f0f5e",
+      "k": 8
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Best Buy fiscal 2022 form 10-K acquisitions Current Health Yardbird",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Acquisitions In fiscal 2022 Current Health Yardbird fiscal 2021 acquisition",
+      "doc_id": "1811d1db0fbf",
+      "k": 10
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Best Buy Co Inc fiscal 2022 10-K January 29 2022",
+      "k": 10
+     }
+    }
+   ],
+   "turns": 6,
+   "tokens": {
+    "prompt": 35175,
+    "completion": 1170
+   },
+   "seconds": 10.9
+  },
+  {
+   "id": "financebench_id_01275",
+   "kind": "domain-relevant",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate correctly identifies operating activities. The question asks which activity brought in the most cash, not the amount.",
+   "why_lenient": "The candidate correctly identifies operating activities as the largest source of cash flow. Its $1,824 million rounds to the reference\u2019s $1.8 billion.",
+   "answer": "**Operating activities** brought in the most cash for Best Buy in FY2023: **$1,824 million**. The cash flow statement also reports **$962 million used in investing activities** and **$1,806 million used in financing activities**. These figures are for the fiscal year ended January 28, 2023, in millions (10-K, p. 42).\n\nAnswer: **Operating activities**.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Best Buy FY2023 annual report cash flow statement operating investing financing activities",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "consolidated statements of cash flows year ended January 28 2023 operating investing financing net cash provided",
+      "doc_id": "886c817f0f5e",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Statements of Cash Flows operating activities investing activities financing activities FY2023",
+      "doc_id": "886c817f0f5e",
+      "k": 10
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "886c817f0f5e:b201"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Cash Flows Fiscal Years Ended January 28 2023 January 29 2022 January 30 2021 operating activities",
+      "doc_id": "886c817f0f5e",
+      "k": 5
+     }
+    }
+   ],
+   "turns": 5,
+   "tokens": {
+    "prompt": 15509,
+    "completion": 515
+   },
+   "seconds": 6.7
+  },
+  {
+   "id": "financebench_id_04660",
+   "kind": "metrics-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate\u2019s answer of 1.73 exactly matches the reference.",
+   "why_lenient": "The candidate divides total current assets by total current liabilities and obtains 1.73 after rounding to two decimal places, matching the reference answer.",
+   "answer": "Block\u2019s FY2016 balance sheet reports total current assets of **$1,001,425 thousand** and total current liabilities of **$577,464 thousand** (December 31, 2016; page 68).\n\nWorking capital ratio = $1,001,425 \u00f7 $577,464 = **1.73**.\n\nAnswer: **1.73**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Block formerly Square FY2016 annual report 10-K balance sheet current assets current liabilities",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "2016 balance sheet total current assets total current liabilities December 31 2016",
+      "doc_id": "d2993dfb4d9d",
+      "k": 5
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "d2993dfb4d9d:b647"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Balance Sheets Cash and cash equivalents total current assets total current liabilities 2016",
+      "doc_id": "d2993dfb4d9d",
+      "k": 10
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "d2993dfb4d9d:b643"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Total current liabilities accounts payable accrued liabilities current portion balance sheet 2016 December 31",
+      "doc_id": "d2993dfb4d9d",
+      "k": 10
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "d2993dfb4d9d:b645"
+     }
+    }
+   ],
+   "turns": 7,
+   "tokens": {
+    "prompt": 26625,
+    "completion": 536
+   },
+   "seconds": 7.5
+  },
+  {
+   "id": "financebench_id_00517",
+   "kind": "domain-relevant",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate correctly identifies all three categories above 20%. The question does not require their exact revenue shares.",
+   "why_lenient": "The candidate identifies the same three categories: Commercial Airplanes, Defense, Space & Security, and Global Services. Their shares of 38.8%, 34.8%, and 26.4% round to the reference values of 39%, 35%, and 26%, respectively.",
+   "answer": "Yes. Using Boeing\u2019s reported revenue categories and FY2022 total revenue of **$66,608 million**, three categories exceeded 20%:\n\n- **Commercial Airplanes:** $25,867 million, about **38.8%**\n- **Defense, Space & Security:** $23,162 million, about **34.8%**\n- **Global Services:** $17,611 million, about **26.4%**\n\nBoeing Capital was $199 million, about 0.3%. The revenue figures are from the FY2022 revenue table on **page 24**.\n\nAnswer: **Yes\u2014Commercial Airplanes, Defense, Space & Security, and Global Services each represented more than 20% of Boeing\u2019s FY2022 revenue.**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Boeing FY2022 annual report 10-K revenue by product category services commercial airplanes defense services",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "FY 2022 revenue disaggregated by product type category services revenue percentage consolidated revenue",
+      "doc_id": "d0b5debcd845",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "revenue by product and service category 2022 commercial airplanes military aircraft satellites services 2022",
+      "doc_id": "d0b5debcd845",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Total revenues by segment Commercial Airplanes Defense Space Security Global Services 2022 table",
+      "doc_id": "d0b5debcd845",
+      "k": 5
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "d0b5debcd845:b994"
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "d0b5debcd845:b215"
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "d0b5debcd845:b493"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "disaggregation of revenue product or service categories 2022 revenues by product",
+      "doc_id": "d0b5debcd845",
+      "k": 10
+     }
+    }
+   ],
+   "turns": 6,
+   "tokens": {
+    "prompt": 26605,
+    "completion": 847
+   },
+   "seconds": 8.5
+  },
+  {
+   "id": "financebench_id_01091",
+   "kind": "domain-relevant",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate answers yes and identifies the ongoing crash-related litigation. Its qualification about financial impact does not contradict the reference.",
+   "why_lenient": "The candidate identifies ongoing litigation arising from both the 2018 Lion Air crash and the 2019 Ethiopian Airlines crash. Its caveat about expected financial effects does not contradict the reference.",
+   "answer": "**Yes\u2014Boeing disclosed ongoing legal proceedings, including litigation related to the two 737 MAX crashes.** Its FY2022 Form 10-K says various legal proceedings, claims and investigations were pending (Note 21, p. 112), and points to proceedings arising from the **October 29, 2018 Lion Air Flight 610** and **March 10, 2019 Ethiopian Airlines Flight 302** accidents (Risk Factors, p. 19).\n\nHowever, Boeing did **not** say those matters were expected to have a material financial effect: based on information then available, it said it did not expect the outcome of the proceedings and related matters to materially affect its financial position, results of operations or cash flows (Note 21, p. 113). It also cautioned that insurance might be inadequate to cover the claims (p. 19). The filing does not give a specific dollar estimate for these legal claims in the cited discussion.\n\n**Answer: Yes, Boeing reported ongoing crash-related legal proceedings, but its FY2022 filing did not forecast a material financial effect from their outcomes.**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Boeing FY2022 10-K ongoing legal proceedings materially important legal battles",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Item 3 Legal Proceedings ongoing material legal proceedings litigation FY2022 Boeing",
+      "doc_id": "d0b5debcd845",
+      "k": 8
+     }
+    },
+    {
+     "tool": "outline",
+     "args": {
+      "doc_id": "d0b5debcd845"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "737 MAX litigation families crash legal cases consolidated litigation derivative securities shareholder settlement material",
+      "doc_id": "d0b5debcd845",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Legal Proceedings Boeing 2022 pending litigation cases named legal matters 737 MAX",
+      "doc_id": "d0b5debcd845",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Note 21 Legal Proceedings Boeing Lion Air Ethiopian Air 737 MAX crash litigation securities derivative lawsuits",
+      "doc_id": "d0b5debcd845",
+      "k": 15
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Lion Air Flight 610 Ethiopian Airlines Flight 302 accident settlements plaintiffs litigation claims 2022 legal proceedings",
+      "doc_id": "d0b5debcd845",
+      "k": 10
+     }
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "d0b5debcd845:s36"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Note 21 \u2013 Legal Proceedings Lion Air Ethiopian 737 MAX families claims settlement legal proceedings $",
+      "doc_id": "d0b5debcd845",
+      "k": 20
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "legal proceedings crash cases 737 MAX claims insurance recorded liability reasonably possible loss estimated",
+      "doc_id": "d0b5debcd845",
+      "k": 15
+     }
+    }
+   ],
+   "turns": 9,
+   "tokens": {
+    "prompt": 94411,
+    "completion": 1537
+   },
+   "seconds": 17.1
+  },
+  {
+   "id": "financebench_id_00678",
+   "kind": "domain-relevant",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate correctly states that Boeing\u2019s gross margin improved modestly in FY2022, consistent with the rise from 4.8% to 5.3%. Its caveat about overall profitability does not contradict that conclusion.",
+   "why_lenient": "The candidate matches the reference: Boeing\u2019s gross profit rose from $3.017 billion in FY2021 to $3.502 billion in FY2022, and gross margin improved from 4.8% to 5.3%. The distinction between gross margin and operating profitability does not contradict that conclusion.",
+   "answer": "res are from Boeing\u2019s consolidated statements of operations (FY2022 10-K, p. 55). So the margin improved sharply from 2020 and edged up about **0.4 percentage points** from 2021 to 2022. Boeing itself said cost of sales as a share of revenue was \u201clargely consistent\u201d year over year: **94.7% in 2022 versus 95.2% in 2021** (p. 28).\n\n**That does not mean Boeing\u2019s overall profitability was improving.** Operating margin worsened to **(5.3%) in 2022 from (4.7%) in 2021** (p. 24), and operating loss increased by **$645 million**. Boeing attributed this largely to losses in its Defense, Space & Security business, including development-program charges; improved Commercial Airplanes results were partly offset by those costs (p. 25).\n\nGross margin is a useful high-level indicator, but it is **limited for Boeing**. The company\u2019s long-term contracts and commercial-aircraft program accounting require estimates of program quantities, sales prices, and costs; Boeing says these estimates affect recognized margins and can lead to material \u201creach-forward\u201d losses (pp. 50\u201351). A consolidated gross-margin trend can therefore reflect major program estimates and charges, as well as the mix of commercial aircraft, defense, and services\u2014not just a steady change in underlying efficiency.\n\n**Answer: Boeing\u2019s gross-margin proxy improved modestly in FY2022, but the overall profitability profile was not improving; gross margin is useful as a starting point, not a sufficient stand-alone measure for Boeing.**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Boeing FY2022 annual report 10-K gross margin revenues cost of sales 2022 2021 2020",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "gross margin revenues cost of sales 2022 2021 2020 consolidated statements of operations Boeing",
+      "doc_id": "d0b5debcd845",
+      "k": 8
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "d0b5debcd845:b248"
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "d0b5debcd845:b460"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "commercial airplane deliveries production rates 737 MAX costs losses 2022 gross margin improving 2021",
+      "doc_id": "d0b5debcd845",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Accounting for Long-term Contracts program accounting estimated sales costs profit commercial airplanes accounting quantity reach-forward loss",
+      "doc_id": "d0b5debcd845",
+      "k": 6
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Cost of sales as a percentage revenues 2022 2021 2020 reasons 737 787 reach-forward loss segment operating margins",
+      "doc_id": "d0b5debcd845",
+      "k": 8
+     }
+    }
+   ],
+   "turns": 4,
+   "tokens": {
+    "prompt": 16923,
+    "completion": 1596
+   },
+   "seconds": 12.1
+  },
+  {
+   "id": "financebench_id_01290",
+   "kind": "domain-relevant",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate identifies commercial airlines and the U.S. government as Boeing\u2019s primary customers. It omits the limited number of airline customers and the government\u2019s 40% revenue share, but the question asks who the customers were.",
+   "why_lenient": "The candidate identifies commercial airlines and the U.S. government as Boeing\u2019s primary customers and correctly gives the government\u2019s 40% revenue share. It omits the concentration among a limited number of airlines, but that does not change the answer to who the primary customers were.",
+   "answer": "As of FY2022, Boeing\u2019s primary customer groups were:\n\n- **Commercial airlines worldwide** buying commercial aircraft and related services. Boeing described itself as a major supplier to the worldwide commercial airline industry (2022 Form 10-K, p. 22). Commercial Airplanes generated **$25.867 billion** in 2022 revenue (p. 24).\n- **Government customers, especially the U.S. government and military**. Boeing said **40% of 2022 revenue** came from U.S. government contracts (p. 14); it also identifies U.S. military branches, NASA and other agencies among the government entities it works with (p. 6). Defense-related revenue was **$23.162 billion** in 2022 (p. 37).\n\nBoeing also serves government customers outside the U.S. **Answer: Global commercial airlines and government customers\u2014particularly the U.S. government and military\u2014were Boeing\u2019s primary customer groups in FY2022.**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Boeing FY2022 10-K primary customers customers FY2022",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "primary customers customer concentration major customers commercial airplanes defense government customers",
+      "doc_id": "d0b5debcd845",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "customers include airlines leasing companies U.S. government international governments Boeing customer base",
+      "doc_id": "d0b5debcd845",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "customers of Boeing include commercial airlines U.S. government defense customers international customers largest customer revenue",
+      "doc_id": "d0b5debcd845",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "no single customer accounted for 10% revenues primary customers customer concentration 2022",
+      "doc_id": "d0b5debcd845",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "airline customers government customers Boeing business customer sales commercial airplanes defense international",
+      "doc_id": "d0b5debcd845",
+      "k": 10
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "d0b5debcd845:b1006"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "U.S. government largest customer Boeing customer",
+      "doc_id": "d0b5debcd845",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "commercial customers airlines cargo operators government military agencies Boeing services customers",
+      "doc_id": "d0b5debcd845",
+      "k": 8
+     }
+    }
+   ],
+   "turns": 9,
+   "tokens": {
+    "prompt": 50181,
+    "completion": 1268
+   },
+   "seconds": 13.8
+  },
+  {
+   "id": "financebench_id_00464",
+   "kind": "novel-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate answers yes and identifies commercial-aircraft demand as the link to airline-industry cycles.",
+   "why_lenient": "The candidate correctly identifies Boeing\u2019s exposure to the cyclical airline industry and explains how weaker airline finances can reduce demand for commercial aircraft.",
+   "answer": "Yes. Boeing\u2019s commercial-aircraft business is exposed to cyclicality: its 2022 Form 10-K says the airline industry has historically been cyclical, with significant swings in profitability. Boeing notes that economic deterioration or weaker airline finances can lead customers to reduce, postpone, or cancel aircraft orders\u2014potentially lowering Boeing\u2019s revenue, profitability, cash flow, and backlog. **(2022 Form 10-K, p. 8.)**\n\nSo, Boeing is subject to cyclical demand, especially in commercial aircraft, though the timing and effects can be spread across years because deliveries are scheduled from a multi-year backlog.\n\nAnswer: Yes\u2014Boeing\u2019s business is subject to cyclicality, particularly through commercial-aircraft demand.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Boeing annual report cyclicality cyclical nature of business",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "cyclicality cyclical economic cycles demand commercial aviation defense business",
+      "doc_id": "d0b5debcd845",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "government defense spending acquisition priorities negatively impact cyclical commercial aircraft demand",
+      "doc_id": "d0b5debcd845",
+      "k": 5
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 7370,
+    "completion": 370
+   },
+   "seconds": 4.1
+  },
+  {
+   "id": "financebench_id_00494",
+   "kind": "novel-generated",
+   "strict": false,
+   "lenient": false,
+   "why_strict": "The candidate correctly identifies a 737 production increase but contradicts the forecast increase for the 777X and omits the forecast increase for the 787.",
+   "why_lenient": "The candidate matches the forecast increase for the 737, but omits the forecast increase for the 787 and describes a continued 777X production pause rather than the increase stated in the reference.",
+   "answer": "Boeing\u2019s FY2023 forecast in its 2022 Form 10-K was for **further gradual increases in 737 production**. It said it had raised the rate to **31 aircraft per month in 2022**, with future increases dependent on market demand and supply-chain capacity; it did **not specify a FY2023 monthly target** (p. 33).\n\nFor the **777X**, Boeing said it had paused 777X-9 production and expected the pause to continue through **2023** (p. 34). The filing also reported current combined rates of **3 aircraft per month** for the 767 commercial/KC-46 line and **3 per month** for the 777/777X programs (p. 34).\n\nAnswer: Boeing forecast gradual, unquantified increases in 737 production during FY2023, while keeping 777X-9 production paused through 2023.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Boeing FY2023 production rate forecast production rate changes 2023 earnings release 10-K 10-Q",
+      "k": 5
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "The Boeing Company FY 2023 production rate changes 737 787 777 forecast",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "production rate increases 2023 737 787 production rate forecast FY2023",
+      "doc_id": "d0b5debcd845",
+      "k": 8
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Boeing Q1 2023 earnings release 737 production rate 2023 31 per month 38",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "production rate 2023 expected rate increase 737 787 monthly",
+      "doc_id": "d0b5debcd845",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "737 production rate",
+      "doc_id": "d0b5debcd845",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Boeing production rate 2023 737 monthly production",
+      "doc_id": "c74760f2992e",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "per month rate 2023 production 737 787 767 777",
+      "doc_id": "d0b5debcd845",
+      "k": 10
+     }
+    },
+    {
+     "tool": "outline",
+     "args": {
+      "doc_id": "d0b5debcd845"
+     }
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "d0b5debcd845:s60"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "787 production rate gradually increase 2023 per month",
+      "doc_id": "d0b5debcd845",
+      "k": 10
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Boeing production rates forecast FY2023 737 787 rate increase 2023",
+      "k": 20
+     }
+    }
+   ],
+   "turns": 12,
+   "tokens": {
+    "prompt": 135821,
+    "completion": 1845
+   },
+   "seconds": 17.9
+  },
+  {
+   "id": "financebench_id_00585",
+   "kind": "novel-generated",
+   "strict": false,
+   "lenient": false,
+   "why_strict": "The direction is reversed: Boeing\u2019s effective tax rate rose from -14.76% in FY2021 to 0.62% in FY2022, an increase of 15.38 percentage points.",
+   "why_lenient": "The candidate reverses both signs. Boeing\u2019s effective tax rate rose from \u221214.76% in FY2021 to 0.62% in FY2022, an increase of about 15.4 percentage points, not a decrease.",
+   "answer": "Boeing\u2019s effective income tax rate **fell from 14.8% in FY2021 to (0.6)% in FY2022**\u2014a decrease of **15.4 percentage points**. *(Boeing FY2022 Form 10-K, p. 24.)*\n\nAnswer: Boeing\u2019s FY2022 effective tax rate was 15.4 percentage points lower than FY2021\u2019s.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Boeing FY2022 10-K effective tax rate 2021",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "effective income tax rate 2022 2021 tax rate",
+      "doc_id": "d0b5debcd845",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "statutory tax rate effective tax rate reconciliation income tax expense loss 2022 2021",
+      "doc_id": "d0b5debcd845",
+      "k": 10
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 7492,
+    "completion": 300
+   },
+   "seconds": 4.0
+  },
+  {
+   "id": "financebench_id_10130",
+   "kind": "metrics-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate\u2019s 63.86 days matches the reference to two decimal places.",
+   "why_lenient": "The candidate applies the specified formula and obtains 63.86 days, exactly matching the reference answer.",
+   "answer": "Corning\u2019s FY2020 balance sheet reports accounts payable of **$1,174 million** and inventory of **$2,438 million**; FY2019 reports accounts payable of **$1,587 million** and inventory of **$2,320 million** (2020 Form 10-K, p. 72). FY2020 cost of sales was **$7,772 million** (p. 70).\n\nAverage accounts payable = ($1,174 + $1,587) / 2 = **$1,380.5 million**.  \nChange in inventory = $2,438 \u2212 $2,320 = **$118 million**.  \nDPO = 365 \u00d7 $1,380.5 / ($7,772 + $118) = **63.86 days**.\n\nAnswer: **63.86 days**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Corning Incorporated FY2020 annual report 10-K balance sheet statement of income accounts payable inventory cost of sales",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Balance Sheets accounts payable inventory 2020 2019",
+      "doc_id": "7745c35bf8a8",
+      "k": 6
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Statement of Income cost of sales FY2020",
+      "doc_id": "7745c35bf8a8",
+      "k": 6
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Accounts payable Inventories Consolidated Balance Sheets 2020 2019",
+      "doc_id": "7745c35bf8a8",
+      "k": 10
+     }
+    },
+    {
+     "tool": "outline",
+     "args": {
+      "doc_id": "7745c35bf8a8"
+     }
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "7745c35bf8a8:s40"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Accounts payable 2020 2019 balance sheet",
+      "doc_id": "7745c35bf8a8",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "trade accounts payable current liabilities",
+      "doc_id": "7745c35bf8a8",
+      "k": 10
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "7745c35bf8a8:b307"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Trade accounts payable",
+      "doc_id": "7745c35bf8a8",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Accounts payable accrued liabilities liabilities 2020 2019",
+      "doc_id": "7745c35bf8a8",
+      "k": 8
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "7745c35bf8a8:b310"
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "7745c35bf8a8:b292"
+     }
+    }
+   ],
+   "turns": 12,
+   "tokens": {
+    "prompt": 118307,
+    "completion": 1240
+   },
+   "seconds": 14.4
+  },
+  {
+   "id": "financebench_id_01346",
+   "kind": "domain-relevant",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The increase from 20% in FY2021 to 23% in FY2022 is 3 percentage points.",
+   "why_lenient": "The candidate matches the reference rates and correctly calculates the increase from 20% to 23% as 3 percentage points.",
+   "answer": "Corning\u2019s effective tax rate increased from **20% in FY2021 to 23% in FY2022**, a change of **3 percentage points** (10-K, p. 24).\n\nAnswer: Increased by 3 percentage points.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Corning FY2022 10-K effective tax rate FY2021",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "effective tax rate 2022 2021 income tax rate",
+      "doc_id": "b22be4ea8e80",
+      "k": 8
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "b22be4ea8e80:b261"
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 6437,
+    "completion": 294
+   },
+   "seconds": 4.7
+  },
+  {
+   "id": "financebench_id_00005",
+   "kind": "domain-relevant",
+   "strict": false,
+   "lenient": true,
+   "why_strict": "The candidate correctly identifies working capital as positive, but its $2,278 million figure does not match the reference\u2019s $831 million of operating working capital.",
+   "why_lenient": "Both answers conclude that Corning had positive working capital at FY2022 close. The candidate uses the standard definition\u2014total current assets less total current liabilities\u2014which yields $2,278 million. The reference\u2019s $831 million reflects a narrower operating-only calculation.",
+   "answer": "Yes. Corning had **positive working capital of $2,278 million** at December 31, 2022:\n\n- Total current assets: **$7,453 million**\n- Total current liabilities: **$5,175 million**\n- Working capital: **$7,453 million \u2212 $5,175 million = $2,278 million**\n\nThe figures are from Corning\u2019s consolidated balance sheet (FY2022 Form 10-K, p. 60). Working capital is a relevant measure here: Corning discusses how it funds working capital through operating cash and short-term borrowings (p. 34). It is one liquidity indicator, though not a complete assessment of liquidity on its own.\n\nAnswer: Corning had positive working capital of $2,278 million based on FY2022 data.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Corning Incorporated FY 2022 Form 10-K annual report working capital current assets current liabilities",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated balance sheets current assets total current liabilities December 31 2022",
+      "doc_id": "b22be4ea8e80",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Balance Sheets Current assets Cash and cash equivalents Accounts receivable inventories total current liabilities",
+      "doc_id": "b22be4ea8e80",
+      "k": 10
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "b22be4ea8e80:b613"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Current liabilities Accounts payable accrued liabilities short-term borrowings total current liabilities 2022",
+      "doc_id": "b22be4ea8e80",
+      "k": 5
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "b22be4ea8e80:b616"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "We fund our working capital with cash from operations and short-term borrowings including commercial paper when necessary",
+      "doc_id": "b22be4ea8e80",
+      "k": 3
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "fund our working capital with cash from operations and short-term borrowings",
+      "doc_id": "b22be4ea8e80",
+      "k": 2
+     }
+    }
+   ],
+   "turns": 8,
+   "tokens": {
+    "prompt": 30074,
+    "completion": 928
+   },
+   "seconds": 12.3
+  },
+  {
+   "id": "financebench_id_00839",
+   "kind": "novel-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate correctly identifies Dillon\u2019s previous CEO role at Ulta Beauty and explains that it is comparable to Foot Locker as a specialty retailer despite selling different products.",
+   "why_lenient": "The candidate identifies Mary Dillon\u2019s prior CEO role at Ulta Beauty and explains that Ulta\u2019s omnichannel retail business is comparable to Foot Locker\u2019s despite the different products they sell.",
+   "answer": "Yes. Foot Locker appointed Mary Dillon as CEO effective September 1, 2022. Before that, she was CEO of **Ulta Beauty for eight years**. Ulta is not an athletic-footwear retailer, but it is a consumer-focused specialty retailer; the appointment release describes her experience building Ulta into a leading beauty destination and successful omnichannel retailer. During her tenure, Ulta\u2019s revenue grew at a **16% CAGR** and its market capitalization tripled (Foot Locker 8-K press release, p. 30). Foot Locker itself describes its business as specialty athletic retail (p. 29).\n\n**Answer: Yes\u2014Dillon had prior CEO experience at Ulta Beauty, a comparable consumer-facing specialty retailer, though in a different retail category.**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Foot Locker new CEO appointment previous CEO experience similar company CEO background",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "new CEO appointed chief executive officer prior CEO experience company retail footwear apparel specialty retailer background president CEO",
+      "doc_id": "b5bb074ee389",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Mary Dillon CEO Ulta Beauty CEO prior experience chief executive officer U.S. Cellular retail apparel consumer company biography",
+      "doc_id": "b5bb074ee389",
+      "k": 10
+     }
+    },
+    {
+     "tool": "outline",
+     "args": {
+      "doc_id": "b5bb074ee389"
+     }
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "b5bb074ee389:s5"
+     }
+    }
+   ],
+   "turns": 5,
+   "tokens": {
+    "prompt": 20141,
+    "completion": 505
+   },
+   "seconds": 7.9
+  },
+  {
+   "id": "financebench_id_00822",
+   "kind": "novel-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate correctly identifies Richard A. Johnson as the nominee who received substantially more votes against his election.",
+   "why_lenient": "The candidate identifies Richard A. Johnson, matching the reference. The additional vote comparison supports the answer.",
+   "answer": "Yes. **Richard A. Johnson** received **16,105,005 votes against** his election\u2014substantially more than any other nominee. The next-highest was **Dona D. Young**, with **6,074,467** against, a difference of **10,030,538** votes. (Foot Locker 8-K, p. 2.)\n\nAnswer: Yes\u2014Richard A. Johnson had substantially more votes against his election than the other nominees.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "proxy statement board nominees votes against joining directors",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "votes against nominees election directors joining board",
+      "doc_id": "b34788f58210",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "For Against Abstain broker non-votes director nominees",
+      "doc_id": "b34788f58210",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Mary Dillon voting table votes for votes against 2022 Foot Locker",
+      "doc_id": "b34788f58210",
+      "k": 10
+     }
+    },
+    {
+     "tool": "outline",
+     "args": {
+      "doc_id": "b34788f58210"
+     }
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "b34788f58210:s5"
+     }
+    }
+   ],
+   "turns": 6,
+   "tokens": {
+    "prompt": 19107,
+    "completion": 569
+   },
+   "seconds": 7.3
+  },
+  {
+   "id": "financebench_id_03471",
+   "kind": "metrics-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate\u2019s answer of 0.68 exactly matches the reference to two decimal places.",
+   "why_lenient": "The candidate divides total current assets by total current liabilities and obtains 0.68 to two decimal places, matching the reference.",
+   "answer": "General Mills\u2019 FY2020 statement of financial position reports total current assets of **$5,121.3 million** and total current liabilities of **$7,491.5 million** (page 50).\n\nWorking capital ratio = $5,121.3 million \u00f7 $7,491.5 million = **0.68**.\n\nAnswer: **0.68**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "General Mills FY2020 annual report 10-K statement of financial position current assets current liabilities",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated balance sheets total current assets total current liabilities May 31 2020",
+      "doc_id": "92bb6491645a",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Total current assets current liabilities cash receivables inventories Consolidated Balance Sheets May 31 2020",
+      "doc_id": "92bb6491645a",
+      "k": 8
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "92bb6491645a:b542"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Balance Sheets Assets Cash and cash equivalents Receivables Inventories total current assets",
+      "doc_id": "92bb6491645a",
+      "k": 5
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "92bb6491645a:b540"
+     }
+    }
+   ],
+   "turns": 6,
+   "tokens": {
+    "prompt": 17700,
+    "completion": 494
+   },
+   "seconds": 8.3
+  },
+  {
+   "id": "financebench_id_04854",
+   "kind": "metrics-generated",
+   "strict": false,
+   "lenient": true,
+   "why_strict": "At the reference\u2019s two-decimal precision, the candidate\u2019s $3,215.40 million does not match $3,215.00 million.",
+   "why_lenient": "The candidate correctly subtracts capex from operating cash flow. Its result of $3,215.4 million rounds to the reference answer of $3,215 million.",
+   "answer": "General Mills reported FY2020 cash from operations of **$3,676.2 million** and capital expenditures of **$460.8 million** (cash flow data, p. 17). Thus:\n\n**FCF = $3,676.2 million \u2212 $460.8 million = $3,215.4 million.**\n\nThe statement of cash flows also lists those amounts on p. 52.\n\nAnswer: **$3,215.4 million**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "General Mills FY2020 statement of cash flows 2020 annual report",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "consolidated statements of cash flows fiscal 2020 cash provided by operating activities capital expenditures",
+      "doc_id": "92bb6491645a",
+      "k": 5
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "92bb6491645a:b564"
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "92bb6491645a:b425"
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "92bb6491645a:b177"
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 6941,
+    "completion": 375
+   },
+   "seconds": 3.7
+  },
+  {
+   "id": "financebench_id_10499",
+   "kind": "metrics-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate's answer of 6.25 matches the reference to two decimal places.",
+   "why_lenient": "The candidate divides FY2019 cost of products sold by average FY2018\u2013FY2019 inventory: 16,830 \u00f7 2,694 rounds to 6.25, matching the reference.",
+   "answer": "Kraft Heinz reported FY2019 cost of products sold of **$16,830 million** (P&L, p. 50). Inventories were **$2,721 million** at December 28, 2019 and **$2,667 million** at December 29, 2018 (balance sheet, p. 52).\n\nAverage inventory = ($2,721m + $2,667m) \u00f7 2 = **$2,694m**  \nInventory turnover = $16,830m \u00f7 $2,694m = **6.25 times**\n\nAnswer: **6.25**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Kraft Heinz FY2019 10-K annual report consolidated balance sheet statements of income cost of products sold inventories 2018 2019",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "FY2019 cost of products sold consolidated statements of income inventories balance sheet 2019 2018",
+      "doc_id": "0b0018dc4adc",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Inventories December 28 2019 December 29 2018 balance sheet",
+      "doc_id": "0b0018dc4adc",
+      "k": 5
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "0b0018dc4adc:b518"
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "0b0018dc4adc:b528"
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 11710,
+    "completion": 508
+   },
+   "seconds": 4.9
+  },
+  {
+   "id": "financebench_id_03031",
+   "kind": "metrics-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate\u2019s $5,818 million matches the reference value of $5,818.00 million.",
+   "why_lenient": "The candidate correctly subtracts total current liabilities of $13,997 million from total current assets of $19,815 million, yielding FY2021 net working capital of $5,818 million, exactly matching the reference.",
+   "answer": "Lockheed Martin\u2019s consolidated balance sheet reports **total current assets of $19,815 million** and **total current liabilities of $13,997 million** at December 31, 2021 (FY2021; page 68).\n\nNet working capital = $19,815 million \u2212 $13,997 million = **$5,818 million**.\n\nAnswer: **$5,818 million**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Lockheed Martin 2021 10-K annual report balance sheet total current assets total current liabilities",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "balance sheets total current assets total current liabilities December 31 2021",
+      "doc_id": "a105c0513494",
+      "k": 5
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "a105c0513494:b551"
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 5790,
+    "completion": 248
+   },
+   "seconds": 3.2
+  },
+  {
+   "id": "financebench_id_03849",
+   "kind": "metrics-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate\u2019s 7.9% matches the reference exactly.",
+   "why_lenient": "The candidate averages the three annual capex-to-revenue ratios and reports 7.9%, matching the reference answer to one decimal place.",
+   "answer": "Using capital expenditures as the magnitude of the cash outflow (\u201cCapital expenditures, net of construction payable\u201d) divided by total revenues:\n\n| Fiscal year | Capex ($000s) | Revenue ($000s) | Capex / revenue |\n|---|---:|---:|---:|\n| 2018 | 1,486,843 | 11,763,096 | 12.6% |\n| 2019 | 739,006 | 12,899,672 | 5.7% |\n| 2020 | 270,579 | 5,162,082 | 5.2% |\n\nCapex is from the consolidated statement of cash flows (page 67); revenue is from the consolidated statement of operations (page 65). The arithmetic average of the three annual percentages is **7.9%**.\n\nAnswer: **7.9%**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "MGM Resorts FY2018 FY2019 FY2020 10-K statement of cash flows statement of income",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "consolidated statements of cash flows capital expenditures additions to property and equipment 2020 2019 2018 revenue net revenues",
+      "doc_id": "eb88c4f94347",
+      "k": 10
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "eb88c4f94347:b555"
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "eb88c4f94347:b540"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Statements of Cash Flows capital expenditures net of construction payable statement income total revenues FY2020 2019 2018",
+      "doc_id": "eb88c4f94347",
+      "k": 4
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "CONSOLIDATED STATEMENTS OF CASH FLOWS Year Ended December 31 2020 2019 2018 capital expenditures",
+      "doc_id": "eb88c4f94347",
+      "k": 2
+     }
+    }
+   ],
+   "turns": 5,
+   "tokens": {
+    "prompt": 20401,
+    "completion": 829
+   },
+   "seconds": 8.3
+  },
+  {
+   "id": "financebench_id_00552",
+   "kind": "domain-relevant",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate matches the reference: Microsoft\u2019s on-balance-sheet debt decreased by approximately $2.5 billion from FY2022 to FY2023.",
+   "why_lenient": "The candidate\u2019s $2.544 billion decrease rounds to the reference answer\u2019s $2.5 billion decrease from FY2022 to FY2023.",
+   "answer": "No. Microsoft\u2019s balance-sheet debt **decreased** from FY2022 to FY2023. Its FY2023 10-K lists (in millions):\n\n- **FY2023:** current portion of long-term debt **$5,247** + long-term debt **$41,990** = **$47,237 million**\n- **FY2022:** current portion **$2,749** + long-term debt **$47,032** = **$49,781 million**\n\nThat is a decrease of **$2,544 million** (about **5.1%**). The figures are from the consolidated balance sheet, **page 60**.\n\nAnswer: Microsoft did not increase its on-balance-sheet debt; it decreased by about **$2.5 billion** from FY2022 to FY2023.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Microsoft FY2023 10-K consolidated balance sheets debt FY2023 FY2022",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "current portion of long-term debt long-term debt July 30 2023 June 30 2022 consolidated balance sheets",
+      "doc_id": "3aaecad67d62",
+      "k": 8
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "3aaecad67d62:b651"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Balance Sheets (In millions, except per share amounts) June 30 2023 2022",
+      "doc_id": "3aaecad67d62",
+      "k": 3
+     }
+    }
+   ],
+   "turns": 4,
+   "tokens": {
+    "prompt": 10258,
+    "completion": 593
+   },
+   "seconds": 6.7
+  },
+  {
+   "id": "financebench_id_04458",
+   "kind": "metrics-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate\u2019s 5.43% rounds to the reference answer of 5.4%.",
+   "why_lenient": "The candidate adds operating income and D&A, then divides by revenue. The resulting 5.43% margin rounds to the reference answer of 5.4%.",
+   "answer": "Netflix reported FY2015 revenues of **$6,779,511 thousand** and operating income of **$305,826 thousand** in its consolidated statements of operations (p. 40). The cash flow statement reports **$62,283 thousand** of depreciation and amortization of property, equipment and intangibles (p. 42).\n\n- Unadjusted EBITDA = $305,826k + $62,283k = **$368,109k**\n- Unadjusted EBITDA margin = $368,109k \u00f7 $6,779,511k = **5.43%**\n\nThis uses the cash-flow statement\u2019s specifically labeled depreciation and amortization line; Netflix presents amortization of streaming and DVD content separately.\n\nAnswer: **FY2015 unadjusted EBITDA margin was 5.43%.**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Netflix FY 2015 annual report 10-K statement of income operating income revenue cash flows depreciation amortization",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "2015 statement of income total revenues operating income",
+      "doc_id": "8973bf0921be",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "2015 statement of cash flows depreciation and amortization",
+      "doc_id": "8973bf0921be",
+      "k": 5
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "8973bf0921be:b394"
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "8973bf0921be:b415"
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 7629,
+    "completion": 1461
+   },
+   "seconds": 10.7
+  },
+  {
+   "id": "financebench_id_04080",
+   "kind": "metrics-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate\u2019s 3.46 times matches the reference ratio to two decimal places.",
+   "why_lenient": "The candidate correctly divides FY2021 cost of sales by average inventory and rounds the result to 3.46 times, matching the reference.",
+   "answer": "NIKE reported FY2021 cost of sales of **$24,576 million** (10-K, p. 59). Inventory was **$6,854 million** in FY2021 and **$7,367 million** in FY2020 (consolidated balance sheets, p. 61).\n\nAverage inventory = ($6,854 + $7,367) \u00f7 2 = **$7,110.5 million**  \nInventory turnover = $24,576 \u00f7 $7,110.5 = **3.46 times**\n\nAnswer: **3.46 times**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Nike FY2021 10-K annual report income statement balance sheet inventory cost of sales fiscal 2021",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "FY2021 cost of sales inventory balance sheets 2021 2020",
+      "doc_id": "51fac958a236",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "CONSOLIDATED BALANCE SHEETS inventories 2021 2020 (In millions)",
+      "doc_id": "51fac958a236",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Inventories | 2021 | 2020 consolidated balance sheets",
+      "doc_id": "51fac958a236",
+      "k": 8
+     }
+    },
+    {
+     "tool": "outline",
+     "args": {
+      "doc_id": "51fac958a236"
+     }
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "51fac958a236:s121"
+     }
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "51fac958a236:s120"
+     }
+    }
+   ],
+   "turns": 7,
+   "tokens": {
+    "prompt": 44683,
+    "completion": 721
+   },
+   "seconds": 10.1
+  },
+  {
+   "id": "financebench_id_01009",
+   "kind": "domain-relevant",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate lists all the geographies in the reference. Grouping some regions with slashes does not change the substance.",
+   "why_lenient": "The candidate includes every geography in the reference answer. Grouping them by operating division does not change their coverage.",
+   "answer": "PepsiCo reported **seven operating divisions** for FY2022, grouped geographically as follows:\n\n- **North America:** Frito-Lay, Quaker Foods and PepsiCo Beverages\u2014each covering the United States and Canada.\n- **Latin America**\n- **Europe**\n- **Africa, Middle East and South Asia (AMESA)**\n- **Asia Pacific, Australia and New Zealand, and China (APAC)**\n\nThe 10-K also says PepsiCo served customers in **more than 200 countries and territories**, with its largest operations in the **United States, Mexico, Russia, Canada, China, the United Kingdom and South Africa** (FY2022 Form 10-K, pp. 4\u20135 and 69).\n\n**Answer: PepsiCo\u2019s primary operating geographies were North America, Latin America, Europe, Africa/Middle East/South Asia, and Asia Pacific/Australia/New Zealand/China.**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "PepsiCo FY2022 10-K geographies primarily operates in geographic areas",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "geographies primarily operate geographic areas countries regions as of fiscal 2022",
+      "doc_id": "d7a50b3a054c",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "PepsiCo operates primarily in geographic regions North America Latin America Europe Africa Asia Pacific divisions",
+      "doc_id": "d7a50b3a054c",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Our Operations divisions 1) Frito-Lay North America 2) Quaker Foods North America 3) PBNA list",
+      "doc_id": "d7a50b3a054c",
+      "k": 8
+     }
+    },
+    {
+     "tool": "outline",
+     "args": {
+      "doc_id": "d7a50b3a054c"
+     }
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "d7a50b3a054c:s7"
+     }
+    }
+   ],
+   "turns": 6,
+   "tokens": {
+    "prompt": 38671,
+    "completion": 793
+   },
+   "seconds": 8.9
+  },
+  {
+   "id": "financebench_id_00735",
+   "kind": "domain-relevant",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate matches the reference: PepsiCo disclosed ongoing litigation in both fiscal years but did not report any of it as material.",
+   "why_lenient": "The candidate matches the reference: PepsiCo disclosed ongoing legal proceedings in FY2022 and FY2021 but did not identify any as materially significant.",
+   "answer": "**No materially significant ongoing legal battle is identified in either filing.** PepsiCo did report that it and its subsidiaries were involved in \u201ca variety\u201d of litigation, claims, regulatory proceedings, inquiries, and investigations. But for both years, management said the expected final outcomes would **not have a material adverse effect** on the company\u2019s financial condition, results of operations, or cash flows.\n\n- **FY2022:** Form 10-K, Item 3, p. 24 (PDF p. 26).\n- **FY2021:** Form 10-K, Item 3, p. 24 (PDF p. 26).\n\nThe Item 3 disclosures do not name a specific major case or give a separate dollar estimate for these proceedings. **Answer: PepsiCo disclosed ongoing litigation in FY2022 and FY2021, but did not report any as expected to have a material adverse effect.**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "PepsiCo FY2022 10-K annual report legal proceedings ongoing litigation and PepsiCo FY2021",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Item 3 Legal Proceedings material ongoing legal proceedings lawsuits litigation",
+      "doc_id": "d7a50b3a054c",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "PepsiCo FY2021 Form 10-K Item 3 Legal Proceedings lawsuits ongoing material legal proceedings",
+      "doc_id": "723f3f394e9b",
+      "k": 10
+     }
+    },
+    {
+     "tool": "outline",
+     "args": {
+      "doc_id": "d7a50b3a054c"
+     }
+    },
+    {
+     "tool": "outline",
+     "args": {
+      "doc_id": "723f3f394e9b"
+     }
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "d7a50b3a054c:s37"
+     }
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "723f3f394e9b:s36"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "ongoing litigation class action lawsuit legal proceeding claims investigation material adverse PepsiCo environmental lawsuit PFAS",
+      "doc_id": "d7a50b3a054c",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "ongoing litigation class action lawsuit legal proceeding claims investigation material adverse PepsiCo environmental lawsuit PFAS",
+      "doc_id": "723f3f394e9b",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Commitments and Contingencies lawsuits litigation environmental matters 2022 PepsiCo outcome loss probable estimable",
+      "doc_id": "d7a50b3a054c",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Commitments and Contingencies lawsuits litigation environmental matters 2021 PepsiCo outcome loss probable estimable",
+      "doc_id": "723f3f394e9b",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "litigation settlement class action lawsuit court environmental claims proceedings",
+      "doc_id": "d7a50b3a054c",
+      "k": 20
+     }
+    }
+   ],
+   "turns": 7,
+   "tokens": {
+    "prompt": 93598,
+    "completion": 1734
+   },
+   "seconds": 15.1
+  },
+  {
+   "id": "financebench_id_01328",
+   "kind": "domain-relevant",
+   "strict": false,
+   "lenient": false,
+   "why_strict": "The candidate reports 0, but the reference answer is $411 million for FY2022.",
+   "why_lenient": "The candidate reports 0 based on the absence of a separate line item, while the reference gives FY2022 restructuring costs of $411 million.",
+   "answer": "PepsiCo\u2019s FY2022 consolidated income statement does not explicitly list restructuring costs as a line item (Form 10-K, p. 62). Under the question\u2019s instruction, the quantity is **0**.\n\nAnswer: 0",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "PepsiCo FY2022 10-K income statement restructuring costs",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "consolidated income statement restructuring costs line item FY 2022",
+      "doc_id": "d7a50b3a054c",
+      "k": 6
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "d7a50b3a054c:b600"
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 6251,
+    "completion": 249
+   },
+   "seconds": 2.7
+  },
+  {
+   "id": "financebench_id_03620",
+   "kind": "metrics-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate\u2019s $9,068 million matches the reference amount of $9,068.00 million.",
+   "why_lenient": "The candidate adds depreciation and amortization to operating income and subtracts capex, yielding $9,068 million, exactly matching the reference.",
+   "answer": "Using only the income statement and statement of cash flows:\n\n- **Operating profit (operating income):** $11,512 million (FY2022, income statement, p. 62).\n- **Depreciation and amortization:** $2,763 million (FY2022, cash flow statement, p. 64).\n- **Capital spending (capex):** $5,207 million (FY2022, cash flow statement, p. 64).\n\nCalculation: **$11,512 + $2,763 \u2212 $5,207 = $9,068 million**.\n\nAnswer: **$9,068 million**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "PepsiCo FY2022 10-K income statement statement of cash flows 2022 operating income depreciation amortization capital expenditures purchases property plant equipment",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "2022 operating income depreciation and amortization purchases of property, plant and equipment statement of income cash flows",
+      "doc_id": "d7a50b3a054c",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Statement of Income operating profit 2022 net revenue cost of sales",
+      "doc_id": "d7a50b3a054c",
+      "k": 6
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Statement of Cash Flows additions to property plant equipment capital expenditures depreciation and amortization",
+      "doc_id": "d7a50b3a054c",
+      "k": 5
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "d7a50b3a054c:b611"
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "d7a50b3a054c:b613"
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "d7a50b3a054c:b600"
+     }
+    }
+   ],
+   "turns": 5,
+   "tokens": {
+    "prompt": 15523,
+    "completion": 691
+   },
+   "seconds": 6.9
+  },
+  {
+   "id": "financebench_id_04481",
+   "kind": "metrics-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate\u2019s FY2022 unadjusted EBITDA margin of 16.5% matches the reference exactly.",
+   "why_lenient": "The candidate correctly adds operating profit and D&A to obtain EBITDA of $14,275 million, then divides by net revenue of $86,392 million. The resulting margin rounds to 16.5%, matching the reference.",
+   "answer": "PepsiCo\u2019s FY2022 **unadjusted EBITDA** is calculated using GAAP operating profit (unadjusted operating income) plus depreciation and amortization:\n\n- **Operating profit:** $11,512 million (P&L, p. 62)\n- **Depreciation and amortization:** $2,763 million (statement of cash flows, p. 64)\n- **Net revenue:** $86,392 million (P&L, p. 62)\n\nUnadjusted EBITDA = $11,512 million + $2,763 million = **$14,275 million**.  \nUnadjusted EBITDA margin = $14,275 million \u00f7 $86,392 million = **16.5%**.\n\nAnswer: PepsiCo\u2019s FY2022 unadjusted EBITDA margin was **16.5%**.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "PepsiCo FY 2022 annual report 10-K statement of cash flows operating income depreciation amortization",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "2022 consolidated statement of income operating income net revenue",
+      "doc_id": "d7a50b3a054c",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "2022 consolidated statement of cash flows depreciation and amortization",
+      "doc_id": "d7a50b3a054c",
+      "k": 5
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "d7a50b3a054c:b600"
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "d7a50b3a054c:b611"
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 7750,
+    "completion": 571
+   },
+   "seconds": 4.6
+  },
+  {
+   "id": "financebench_id_00302",
+   "kind": "novel-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate correctly states that Pfizer\u2019s PP&E increased from FY20 to FY21.",
+   "why_lenient": "The candidate reports a $1,137 million increase in PP&E from FY20 to FY21, matching the reference\u2019s conclusion that the year-over-year change was positive.",
+   "answer": "Yes. Pfizer\u2019s PP&E increased from **$13,745 million at FY20 year-end** to **$14,882 million at FY21 year-end** (consolidated balance sheets, p. 59)\u2014up **$1,137 million, or about 8.3%**.\n\nAnswer: Yes, Pfizer grew its PP&E between FY20 and FY21.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Pfizer FY2020 FY2021 10-K PPNE property plant and equipment net",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "property plant and equipment net FY2021 FY2020 balance sheet",
+      "doc_id": "9bd602db06ef",
+      "k": 5
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "9bd602db06ef:b902"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Property, plant and equipment net 2021 2020 depreciation accumulated",
+      "doc_id": "9bd602db06ef",
+      "k": 5
+     }
+    }
+   ],
+   "turns": 4,
+   "tokens": {
+    "prompt": 9448,
+    "completion": 447
+   },
+   "seconds": 5.3
+  },
+  {
+   "id": "financebench_id_00702",
+   "kind": "novel-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate identifies the same nonrecurring event: the gain on completion of the Consumer Healthcare joint venture with GSK.",
+   "why_lenient": "The candidate identifies the same event as the reference: the one-time gain on completion of the Consumer Healthcare joint venture. It also explains why the gain substantially increased Pfizer\u2019s 2019 net income.",
+   "answer": "Yes. Pfizer recorded a substantial, nonrecurring gain from its 2019 Consumer Healthcare joint venture transaction with GSK. When the transaction closed on July 31, Pfizer received a 32% stake in the JV and recognized an **$8.1 billion pretax gain, or $5.4 billion after tax** (2019 Form 10-K, p. 73). The filing says the gain reflected the difference between the fair value of Pfizer\u2019s stake and the carrying value of its Consumer Healthcare business.\n\nFor scale, Pfizer reported **$16.025 billion** of net income attributable to common shareholders in 2019 (p. 99); the transaction\u2019s after-tax gain was about **34%** of that amount. So this unusual transaction materially increased reported net income beyond ordinary operating results.\n\nAnswer: Yes\u2014the GSK Consumer Healthcare JV transaction generated a one-time $5.4 billion after-tax gain that substantially increased Pfizer\u2019s 2019 net income.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Pfizer 2019 10-K annual report net income unusual events nonrecurring gains substantially increased net income",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "2019 net income increased unusual nonrecurring gains divestiture income tax benefit business operations",
+      "doc_id": "6b13a79e5805",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "2019 net income significant items gain sale assets litigation tax benefit non-core events",
+      "doc_id": "6b13a79e5805",
+      "k": 10
+     }
+    },
+    {
+     "tool": "outline",
+     "args": {
+      "doc_id": "6b13a79e5805"
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Pfizer Inc annual report 2019 10-K Pfizer Pharmaceuticals 2019",
+      "k": 10
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Pfizer Inc 2019 Form 10-K filed 2020 CIK 78003 annual report",
+      "k": 20
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Pfizer 2019 revenue net income 2019 annual report income statement Pfizer Inc",
+      "k": 30
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Pfizer Inc. 2019 net income reported net income 2019 unusual items income tax benefit",
+      "doc_id": "9bd602db06ef",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "2019 unusual significant one-time gain tax benefit income net income increase divestiture Pfizer",
+      "doc_id": "9bd602db06ef",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "2019 discontinued operations income from operations net income Upjohn GSK consumer healthcare gain Pfizer",
+      "doc_id": "9bd602db06ef",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "2019 income from continuing operations tax benefit gain sale Pfizer net income increase",
+      "doc_id": "9bd602db06ef",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "2019 gain completion Consumer Healthcare JV transaction income from discontinued operations net income 2019 Pfizer",
+      "doc_id": "9bd602db06ef",
+      "k": 10
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "9bd602db06ef:b888"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Statements of Income Year Ended December 31 2019 (MILLIONS) net income attributable",
+      "doc_id": "9bd602db06ef",
+      "k": 10
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "9bd602db06ef:b1572"
+     }
+    }
+   ],
+   "turns": 11,
+   "tokens": {
+    "prompt": 170127,
+    "completion": 1549
+   },
+   "seconds": 16.1
+  },
+  {
+   "id": "financebench_id_02416",
+   "kind": "novel-generated",
+   "strict": false,
+   "lenient": false,
+   "why_strict": "Only Trillium matches. The other two companies in the reference are Array and Therachon, not Pharmacia and King Pharmaceuticals.",
+   "why_lenient": "Only Trillium matches. The candidate names Pharmacia and King Pharmaceuticals instead of Array and Therachon.",
+   "answer": "The 2021 Form 10-K explicitly mentions these three Pfizer acquisitions:\n\n- **Trillium** \u2014 Pfizer acquired it in November 2021 (p. 70).\n- **Pharmacia** \u2014 the report says Pfizer acquired Pharmacia in 2003 (p. 104).\n- **King Pharmaceuticals** \u2014 the report refers to Pfizer\u2019s acquisition of King in 2010 (p. 105).\n\nThe report doesn\u2019t label these as its \u201cthree main\u201d acquisitions; these are three it identifies as acquired by Pfizer.\n\nAnswer: Trillium, Pharmacia, and King Pharmaceuticals.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Pfizer annual report 10-K acquisitions major companies acquired",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "companies acquired Pfizer acquisitions Wyeth Pharmacia Hospira",
+      "doc_id": "9bd602db06ef",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Pfizer acquired company acquisition Wyeth Hospira Pharmacia",
+      "doc_id": "9bd602db06ef",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Wyeth acquired by Pfizer 2009 acquisition",
+      "doc_id": "9bd602db06ef",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Hospira acquired by Pfizer 2015 acquisition",
+      "doc_id": "9bd602db06ef",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "King Pharmaceuticals acquired Pfizer 2010 acquisition",
+      "doc_id": "9bd602db06ef",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "acquired Pharmacia by Pfizer 2003",
+      "doc_id": "9bd602db06ef",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Pfizer acquisition Wyeth merger 2009",
+      "doc_id": "9bd602db06ef",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Warner-Lambert acquired Pfizer",
+      "doc_id": "9bd602db06ef",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "During 2021 acquired acquisition company Pfizer",
+      "doc_id": "9bd602db06ef",
+      "k": 10
+     }
+    },
+    {
+     "tool": "outline",
+     "args": {
+      "doc_id": "9bd602db06ef"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Pfizer acquired in 2019 acquisition Array Hospira",
+      "doc_id": "9bd602db06ef",
+      "k": 10
+     }
+    }
+   ],
+   "turns": 9,
+   "tokens": {
+    "prompt": 75387,
+    "completion": 1719
+   },
+   "seconds": 15.0
+  },
+  {
+   "id": "financebench_id_00601",
+   "kind": "novel-generated",
+   "strict": false,
+   "lenient": true,
+   "why_strict": "The candidate identifies sales leverage on incentive compensation, but attributes the marketing contribution to sales leverage as well. The reference says marketing expenses fell, which is distinct from those expenses growing more slowly than sales.",
+   "why_lenient": "The candidate identifies the same drivers: marketing expense and incentive compensation accounted for a smaller share of sales. It also correctly clarifies the fiscal-year label, and the additional offsetting costs do not contradict the reference.",
+   "answer": "Ulta\u2019s filing reports that SG&A rose in dollars\u2014$2.4 billion, up 16.2%\u2014but fell as a share of net sales by 40 basis points, to 23.5% from 23.9% (10-K, p. 38). The related results release attributes the leverage mainly to marketing expense and incentive compensation growing more slowly than sales; higher store payroll and benefits from wage investments, and strategic corporate overhead investments, partly offset the improvement (release, p. 2). **The filing labels this period fiscal 2022, not FY2023.**\n\nAnswer: The lower SG&A ratio was primarily driven by sales leverage on marketing and incentive compensation, partly offset by wage-related store costs and strategic corporate investments.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "FY2023 reduction in SG&A expense as a percent of net sales what drove it",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "SG&A expense as a percent of net sales FY2023 reduction drivers",
+      "doc_id": "c953c301abd8",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "SG&A expense as a percent of net sales decreased fiscal 2023",
+      "doc_id": "d1ae87a08601",
+      "k": 8
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "FY2023 SG&A as a percentage of net sales decrease fiscal year 2023 annual report",
+      "k": 10
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "\"SG&A\" \"as a percentage of net sales\" \"fiscal 2023\" decreased",
+      "k": 10
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Ulta Beauty Announces Fourth Quarter Fiscal 2023 Results SG&A net sales",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "SG&A as a percentage of net sales fiscal 2023 decreased reduction driven",
+      "doc_id": "3d10a98efce1",
+      "k": 10
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "\"SG&A\" \"net sales\" \"FY2023\" \"leverage\" reduced expense",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "SG&A as a percent of net sales decrease FY2023 drivers",
+      "doc_id": "c953c301abd8",
+      "k": 8
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "annual report FY2023 SG&A expense percentage of net sales decreased primarily due to leverage marketing compensation",
+      "k": 10
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "FY2023 \"Selling, general and administrative\" expenses \"net sales\" decreased driver annual results",
+      "k": 15
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "administration expenses as percentage of sales lower costs FY2023 explanation",
+      "doc_id": "c953c301abd8",
+      "k": 10
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "\"As a percentage of net sales\" \"SG&A expenses decreased\" FY2023",
+      "k": 15
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "The leverage of SG&A expenses was primarily due to",
+      "doc_id": "3d10a98efce1",
+      "k": 5
+     }
+    }
+   ],
+   "turns": 12,
+   "tokens": {
+    "prompt": 143808,
+    "completion": 2509
+   },
+   "seconds": 20.9
+  },
+  {
+   "id": "financebench_id_00603",
+   "kind": "novel-generated",
+   "strict": false,
+   "lenient": false,
+   "why_strict": "For the year ended January 28, 2023, the inventory increase was driven by the opening of 47 new stores. The candidate notes the fiscal-year naming difference but incorrectly says no cause was specified.",
+   "why_lenient": "For the year ended January 28, 2023, the reference attributes the inventory increase to the opening of 47 new stores. The candidate identifies the same period but says no driver was established.",
+   "answer": "I couldn\u2019t verify the **FY2023** driver from the available Ulta documents: the latest Ulta 10-K in the library reports **FY2022**, ended January 28, 2023.\n\nFor that year, merchandise inventories rose from **$1,499.2 million** to **$1,603.5 million**\u2014up **$104.2 million, or about 7%** (10-K, p. 54). The filing says the inventory increase was smaller than in FY2021, but does not identify a specific cause for the FY2022 balance increase (10-K, p. 41). It separately reports sales growth of **18.3%**, citing beauty-category resilience, price increases, new brands and product innovation, and increased social occasions with fewer COVID-19 limitations\u2014but does not explicitly link those factors to the inventory increase (10-K, p. 38).\n\n**Answer: The available documents don\u2019t establish what drove Ulta\u2019s FY2023 merchandise-inventory increase; they cover FY2022, and don\u2019t specify a cause even for that year\u2019s increase.**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Ulta Beauty FY2023 10-K inventory merchandise inventories increase drivers year ended February 3 2024",
+      "k": 5
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Ulta Beauty Inc annual report fiscal 2023 ended February 3 2024 Form 10-K",
+      "k": 10
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Ulta Beauty fiscal 2023 fourth quarter results merchandise inventories February 3 2024 10-K",
+      "k": 20
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "merchandise inventories increased at end of fiscal 2023 compared to prior year reasons inventory balance",
+      "doc_id": "3d10a98efce1",
+      "k": 5
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Ulta Beauty Announces Fourth Quarter Fiscal 2023 Results March 2024 inventories",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "inventory balance increased merchandise inventory fiscal year end 2022 reasons product availability inflation sales growth",
+      "doc_id": "3d10a98efce1",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "increase in merchandise inventories $104 million fiscal 2022 compared to 2021",
+      "doc_id": "3d10a98efce1",
+      "k": 8
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "3d10a98efce1:b522"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "inventory higher balance inventory levels at end of fiscal year reasons 2022 2023 merchandise inventory",
+      "doc_id": "d1ae87a08601",
+      "k": 8
+     }
+    }
+   ],
+   "turns": 9,
+   "tokens": {
+    "prompt": 62713,
+    "completion": 1820
+   },
+   "seconds": 15.6
+  },
+  {
+   "id": "financebench_id_00605",
+   "kind": "novel-generated",
+   "strict": false,
+   "lenient": false,
+   "why_strict": "The candidate gives no percentage. The reference answer is 36% for the fiscal year ended January 28, 2023.",
+   "why_lenient": "The candidate correctly notes the fiscal-year naming difference but does not give the 36% Q4 share for the year ended January 28, 2023, which is the period used in the reference.",
+   "answer": "I can\u2019t calculate the requested percentage from the available documents. The Ulta 10-K in the library reports repurchases of **$900.0 million** for the fiscal year ended **January 28, 2023** (10-K, p. 43)\u2014FY2022, not FY2023. The library does not provide Ulta\u2019s FY2023 total repurchase spend and Q4 FY2023 spend.\n\nAnswer: Not determinable from the available documents.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Ulta Beauty FY2023 10-K stock repurchases fourth quarter repurchase amount total fiscal year 2023",
+      "k": 5
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Ulta Beauty 2023 fiscal year 10-K March 2024 February 3 2024 stock repurchases",
+      "k": 10
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Ulta Beauty Announces Fourth Quarter Fiscal 2023 Results stock repurchases",
+      "k": 20
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Ulta Beauty repurchased shares fourth quarter 2023 February 3 2024 share repurchases 2023 amount",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "stock repurchases dollar amount repurchased during fiscal year 2023 fourth quarter",
+      "doc_id": "3d10a98efce1",
+      "k": 10
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Ulta Beauty fiscal year ended February 3 2024 10-K",
+      "k": 20
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "share repurchases stock repurchased total repurchase amount fiscal year fourth quarter 2022",
+      "doc_id": "d1ae87a08601",
+      "k": 10
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Ulta Beauty 10-K 2024 repurchase common shares",
+      "k": 15
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "fourth quarter 2022 repurchases common stock monthly total shares average price total value",
+      "doc_id": "3d10a98efce1",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Repurchases of common stock during fourth quarter of 2022 monthly total cost shares",
+      "doc_id": "3d10a98efce1",
+      "k": 5
+     }
+    }
+   ],
+   "turns": 10,
+   "tokens": {
+    "prompt": 87379,
+    "completion": 2142
+   },
+   "seconds": 17.9
+  },
+  {
+   "id": "financebench_id_00606",
+   "kind": "novel-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate reports an increase for Ulta\u2019s fiscal 2022, the year ended January 28, 2023. That is the period the reference treats as FY2023.",
+   "why_lenient": "Both answers say wages expense increased as a percentage of net sales for the year ended January 28, 2023. The candidate calls that period FY2022, consistent with Ulta\u2019s fiscal-year label and the reference\u2019s caveat.",
+   "answer": "The available Ulta filing does **not** report FY2023 (the fiscal year ended February 3, 2024). It reports FY2022 versus FY2021: Ulta said store payroll and benefits caused **20 basis points of deleverage** due to wage investments\u2014meaning that expense rose as a percentage of net sales (10-K, p. 38).\n\n**Answer: The documents don\u2019t contain the FY2023 result; for FY2022, wages/store payroll expense as a percent of net sales increased.**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Ulta Beauty FY2023 10-K wages expense net sales wages as a percent",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "wages expense as percent of net sales FY2023 wages salaries payroll expense percent change",
+      "doc_id": "3d10a98efce1",
+      "k": 8
+     }
+    },
+    {
+     "tool": "read_section",
+     "args": {}
+    },
+    {
+     "tool": "outline",
+     "args": {
+      "doc_id": "3d10a98efce1"
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Ulta Beauty 10-K fiscal 2023 year ended February 3 2024 store payroll wages percent net sales",
+      "k": 5
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Ulta Beauty Announces Fourth Quarter Fiscal 2023 Results",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "store payroll and benefits as percentage of net sales wages expense fiscal year 2023 increase decrease",
+      "doc_id": "d1ae87a08601",
+      "k": 8
+     }
+    },
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Ulta Beauty fiscal year ended February 3 2024 10-K FY2023 annual report wages payroll benefits",
+      "k": 10
+     }
+    }
+   ],
+   "turns": 8,
+   "tokens": {
+    "prompt": 57605,
+    "completion": 1704
+   },
+   "seconds": 14.7
+  },
+  {
+   "id": "financebench_id_00216",
+   "kind": "domain-relevant",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate reports the same quick ratio of 0.54 and describes it as indicating weak liquidity, matching the reference. The caveat does not change that conclusion.",
+   "why_lenient": "The candidate matches the reference: Verizon\u2019s FY 2022 quick ratio was approximately 0.54, indicating weak short-term liquidity coverage. The operating cash flow context does not change that conclusion.",
+   "answer": "Verizon\u2019s quick ratio for FY 2022 was approximately **0.54**:\n\n- **Quick assets:** cash and cash equivalents of **$2,605 million** + net accounts receivable of **$24,506 million** = **$27,111 million**\n- **Current liabilities:** **$50,171 million**\n- **Calculation:** $27,111 million \u00f7 $50,171 million = **0.54**\n\nThese figures are from Verizon\u2019s consolidated balance sheet (**2022 Form 10-K, p. 56**). In other words, Verizon had about **54 cents of quick assets for each dollar of current liabilities**. By this measure, its short-term liquidity coverage was weak, so the quick ratio alone does **not** indicate a reasonably healthy liquidity profile.\n\nThe quick ratio is relevant, but it is only a snapshot: it excludes inventories and prepaid expenses, and does not show cash generated during the year or when obligations come due. As context, Verizon reported **$37,141 million in operating cash flow for 2022** (**2022 Form 10-K, p. 38**). That cash generation may help support liquidity, but it does not change the conclusion from the quick ratio itself.\n\n**Answer: Verizon\u2019s FY 2022 quick ratio was about 0.54, indicating weak coverage of current liabilities by quick assets; the ratio is relevant but should be considered alongside operating cash flow and payment timing.**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Verizon FY 2022 annual report 10-K quick ratio current assets inventory cash receivables liquidity",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Verizon consolidated balance sheets December 31 2022 cash accounts receivable inventory current assets current liabilities",
+      "doc_id": "13f98018b6a4",
+      "k": 8
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "13f98018b6a4:b800"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "2022 net cash provided by operating activities Verizon 2022 recurring cash flows",
+      "doc_id": "13f98018b6a4",
+      "k": 4
+     }
+    }
+   ],
+   "turns": 4,
+   "tokens": {
+    "prompt": 11560,
+    "completion": 961
+   },
+   "seconds": 9.6
+  },
+  {
+   "id": "financebench_id_00215",
+   "kind": "domain-relevant",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate gives the same yes-or-no conclusion as the reference. The question does not explicitly ask for the supporting ratio.",
+   "why_lenient": "Both answers conclude that Verizon was capital intensive in FY 2022. The candidate supports that judgment with capex equal to 16.9% of revenue, a reasonable alternative to the reference\u2019s assets-to-revenue ratio.",
+   "answer": "Yes. Verizon\u2019s FY 2022 figures point to a capital-intensive business:\n\n- It spent **$23.1 billion on capital expenditures** in 2022, including about **$6.2 billion on C-Band**, primarily investing in wireless networks, fiber and other technologies (2022 Form 10-K, **p. 23**).\n- Against **$136.8 billion of operating revenue**, capex was about **16.9% of revenue** (2022 Form 10-K, **p. 54**).\n- **Depreciation and amortization was $17.1 billion**\u2014about **12.5% of revenue**\u2014also reflecting a substantial asset base (2022 Form 10-K, **p. 54**).\n\nThe scale of recurring network investment relative to revenue supports the conclusion that Verizon is capital intensive.\n\nAnswer: Yes\u2014FY 2022 data indicate Verizon is a capital-intensive business.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Verizon FY 2022 annual report 10-K capital expenditures property plant equipment operating cash flow capital intensity",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "FY 2022 capital expenditures cash purchases of property plant equipment, operating revenues, depreciation and amortization",
+      "doc_id": "13f98018b6a4",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "capital intensive business network investment capital expenditures wireless wireline",
+      "doc_id": "13f98018b6a4",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Capital expenditures 2022 2021 Verizon cash flows capital expenditures purchases",
+      "doc_id": "13f98018b6a4",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Operating revenues total 2022 2021 depreciation amortization capital expenditures",
+      "doc_id": "13f98018b6a4",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated statements of cash flows purchases of property plant and equipment 2022",
+      "doc_id": "13f98018b6a4",
+      "k": 5
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "13f98018b6a4:b807"
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "13f98018b6a4:b798"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Capital expenditures amounted to 2022 2021",
+      "doc_id": "13f98018b6a4",
+      "k": 5
+     }
+    },
+    {
+     "tool": "read_section",
+     "args": {}
+    },
+    {
+     "tool": "outline",
+     "args": {
+      "doc_id": "13f98018b6a4"
+     }
+    },
+    {
+     "tool": "read_section",
+     "args": {
+      "section_id": "13f98018b6a4:s72"
+     }
+    }
+   ],
+   "turns": 7,
+   "tokens": {
+    "prompt": 49702,
+    "completion": 1058
+   },
+   "seconds": 10.3
+  },
+  {
+   "id": "financebench_id_00566",
+   "kind": "domain-relevant",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate matches the reference: Verizon\u2019s debt decreased by $229 million from fiscal 2021 to fiscal 2022.",
+   "why_lenient": "The candidate matches the reference: Verizon\u2019s on-balance-sheet debt decreased by $229 million from fiscal 2021 to fiscal 2022.",
+   "answer": "No. Verizon\u2019s total on-balance-sheet debt **decreased** from **$150.868 billion in 2021** to **$150.639 billion in 2022**, a reduction of **$229 million**. The 2022 10-K\u2019s debt table reports these totals on **page 77**; the balance sheet shows debt maturing within one year and long-term debt on **page 56** (dollars in millions).\n\n**Answer: No\u2014Verizon\u2019s on-balance-sheet debt decreased by $229 million from fiscal 2021 to fiscal 2022.**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Verizon 2022 annual report 10-K debt balance sheet fiscal year 2021",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated balance sheets long-term debt current maturities debt December 31 2022 2021",
+      "doc_id": "13f98018b6a4",
+      "k": 8
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "13f98018b6a4:b800"
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "13f98018b6a4:b1125"
+     }
+    }
+   ],
+   "turns": 4,
+   "tokens": {
+    "prompt": 10808,
+    "completion": 673
+   },
+   "seconds": 6.7
+  },
+  {
+   "id": "financebench_id_06247",
+   "kind": "metrics-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate\u2019s 42.69 days matches the reference answer to two decimal places.",
+   "why_lenient": "The candidate applies the specified formula and obtains 42.69 days, exactly matching the reference answer.",
+   "answer": "Walmart\u2019s FY2018 figures (amounts in millions) are:\n\n- **Accounts payable:** FY2018 $46,092 and FY2017 $41,433 (Consolidated Balance Sheets, p. 59). Average = **$43,762.5**.\n- **Inventory:** FY2018 $43,783 and FY2017 $43,046 (Consolidated Balance Sheets, p. 59). Change = **+$737**.\n- **FY2018 cost of sales:** **$373,396** (Consolidated Statement of Income, p. 57).\n\n\\[\n\\text{DPO}=\\frac{365 \\times 43{,}762.5}{373{,}396+737}\n=42.69\\text{ days}\n\\]\n\nAnswer: **42.69 days**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Walmart FY2018 annual report Form 10-K balance sheets accounts payable inventories cost of sales FY2017 FY2018",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "consolidated statements of income cost of sales FY2018 FY2017 accounts payable inventories balance sheets",
+      "doc_id": "cacd018c0799",
+      "k": 10
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "cacd018c0799:b572"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Balance Sheets inventories accounts payable January 31 2018 2017",
+      "doc_id": "cacd018c0799",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "inventories January 31 2018 2017 balance sheet",
+      "doc_id": "cacd018c0799",
+      "k": 5
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "cacd018c0799:b355"
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "cacd018c0799:b403"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Walmart Inc. Consolidated Balance Sheets Inventories 43,783 Accounts payable 46,092 41,433 January 31 2018 2017",
+      "doc_id": "cacd018c0799",
+      "k": 8
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "cacd018c0799:b592"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "43,783 43,046 Inventories Walmart consolidated balance sheets page 59",
+      "doc_id": "cacd018c0799",
+      "k": 5
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "cacd018c0799:b586"
+     }
+    }
+   ],
+   "turns": 9,
+   "tokens": {
+    "prompt": 50174,
+    "completion": 1025
+   },
+   "seconds": 12.8
+  },
+  {
+   "id": "financebench_id_04784",
+   "kind": "metrics-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate\u2019s +0.2% matches the reference answer to one decimal place.",
+   "why_lenient": "The candidate\u2019s reported increase of 0.2 percentage points matches the reference answer at the requested precision.",
+   "answer": "Walmart\u2019s unadjusted operating income margin was:\n\n- FY2019: $21,957 million operating income \u00f7 $510,329 million net sales = **4.3%**\n- FY2018: $20,437 million \u00f7 $495,761 million = **4.1%**\n\nThe statement of income figures are on page 48. The FY2018\u2013FY2019 change was **+0.2 percentage points** (rounded to one decimal place).\n\nAnswer: **+0.2%**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Walmart FY2019 annual report statement of income operating income net sales 2018 2019",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Statements of Income net sales operating income fiscal 2019 2018",
+      "doc_id": "2b80308de9fc",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Statements of Income net sales operating income fiscal years ended January 31 2019 2018",
+      "doc_id": "2b80308de9fc",
+      "k": 8
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "2b80308de9fc:b340"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Statements of Income 510,329 21,957 495,761 20,437",
+      "doc_id": "2b80308de9fc",
+      "k": 5
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "2b80308de9fc:b479"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Operating income 21,957 20,437 consolidated statements income",
+      "doc_id": "2b80308de9fc",
+      "k": 5
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "2b80308de9fc:b481"
+     }
+    }
+   ],
+   "turns": 8,
+   "tokens": {
+    "prompt": 31342,
+    "completion": 856
+   },
+   "seconds": 11.4
+  },
+  {
+   "id": "financebench_id_06741",
+   "kind": "metrics-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate\u2019s 6.2% matches the reference at the requested one-decimal precision.",
+   "why_lenient": "The candidate adds operating income and cash-flow depreciation and amortization for each year, then averages the annual margins. The result rounds to 6.2%, matching the reference.",
+   "answer": "Using net sales as the margin denominator, unadjusted EBITDA = operating income + cash-flow-statement depreciation and amortization. All amounts are in millions.\n\n| Fiscal year | Net sales | Operating income | Depreciation & amortization | Unadjusted EBITDA | Margin |\n|---|---:|---:|---:|---:|---:|\n| 2018 | $495,761 | $20,437 | $10,529 | $30,966 | 6.25% |\n| 2019 | $510,329 | $21,957 | $10,678 | $32,635 | 6.39% |\n| 2020 | $519,926 | $20,568 | $10,987 | $31,555 | 6.07% |\n\nNet sales are from the Consolidated Results of Operations table (2020 10-K, p. 36); operating income is shown in the P&L (p. 51); depreciation and amortization is shown in the cash flow statement (p. 56).\n\nThree-year average annual margin = (6.25% + 6.39% + 6.07%) \u00f7 3 = **6.2%**.\n\nAnswer: **6.2%**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Walmart FY 2020 annual report 10-K income statement operating income cash flows depreciation amortization 2018 2019 2020",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated statements of income operating income net sales fiscal 2020 2019 2018",
+      "doc_id": "0c3efd022f2b",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated statements of cash flows depreciation and amortization fiscal 2020 2019 2018",
+      "doc_id": "0c3efd022f2b",
+      "k": 5
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated statements of income operating income net sales fiscal 2019 2018 2017",
+      "doc_id": "2b80308de9fc",
+      "k": 4
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated statements of cash flows depreciation and amortization fiscal 2019 2018 2017",
+      "doc_id": "2b80308de9fc",
+      "k": 4
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Operating income Depreciation and amortization cash flows net sales 2020 2019 2018 income statement",
+      "doc_id": "0c3efd022f2b",
+      "k": 10
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated statements of income operating income 2019 2018 2017 net sales",
+      "doc_id": "2b80308de9fc",
+      "k": 8
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Depreciation and amortization 2019 2018 2017 cash flows from operating activities",
+      "doc_id": "2b80308de9fc",
+      "k": 6
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Depreciation and amortization cash flows from operating activities",
+      "doc_id": "0c3efd022f2b",
+      "k": 15
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Depreciation and amortization cash flows from operating activities",
+      "doc_id": "2b80308de9fc",
+      "k": 15
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Operating income | 2020: $",
+      "doc_id": "0c3efd022f2b",
+      "k": 6
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Operating income | 2018: $20,437",
+      "doc_id": "2b80308de9fc",
+      "k": 4
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "0c3efd022f2b:b504"
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "0c3efd022f2b:b533"
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "0c3efd022f2b:b336"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated statements of cash flows depreciation and amortization 2020 2019 2018",
+      "doc_id": "0c3efd022f2b",
+      "k": 3
+     }
+    }
+   ],
+   "turns": 8,
+   "tokens": {
+    "prompt": 83716,
+    "completion": 1644
+   },
+   "seconds": 15.1
+  }
+ ]
+}
