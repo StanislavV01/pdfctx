@@ -43,6 +43,24 @@ Defaults were rounded (`page_boost=1.0`, not the best grid value 0.35), so they 
   0.193 to 0.120 / 0.153 / 0.153 for N = 1 / 2 / 3.
 - **Sum-of-page boost**: see Kept 2.
 
+## Kept: BM25-strength scoring (v0.2 hardening)
+
+End-to-end testing on a mixed folder found that a Markdown file whose one paragraph matched every
+word of the query ranked below 10-K pages with two partial matches each. Rank-based fusion (RRF) keeps
+only positions, and the page boost then nearly doubles any page with two hits. With a single ranking
+(no dense vectors), units are now scored by BM25 strength relative to the best match; RRF stays for
+hybrid search. Chosen on `tune` with the page boost left at 1.0 (0.5 and 0.25 were tried and not
+taken), then run once on `test`.
+
+| R@10 | tune doc | tune corpus | test doc | test corpus | all doc | all corpus |
+|---|---|---|---|---|---|---|
+| rank fusion (before) | 0.759 | 0.626 | 0.567 | 0.298 | 0.673 | 0.480 |
+| **BM25 strength (default)** | **0.759** | **0.602** | **0.567** | **0.373** | **0.673** | **0.500** |
+
+All 150 questions, doc scope: R@1 0.200 → 0.207, R@5 0.500 → 0.520, MRR 0.332 → 0.334. Tune corpus
+R@10 fell slightly (0.626 → 0.602) while held-out test rose (0.298 → 0.373); the change was taken for
+the mixed-folder fix, not for these numbers.
+
 ## Kept: document cards and routing for corpus scope (v0.2)
 
 Most corpus-scope misses were the wrong filing, not the wrong passage: 84 filings share the same

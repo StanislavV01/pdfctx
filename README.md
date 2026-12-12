@@ -84,8 +84,8 @@ metric questions and from 0.40 to 0.56 on domain questions. Novel questions stay
 Corpus scope (search all 84 filings at once) is where v0.2 moved most. Each document gets a **card**
 (title, file name, cover page, top-level sections, the years it covers), and a question is first routed to
 the documents its card matches, so "3M's FY2018 capex" lands in 3M's 2018 10-K and not in Boeing's. R@10
-across all 150 questions went from 0.213 to 0.480, and to 0.433 with file names left out of the cards.
-On the held-out `test` questions it went from 0.104 to 0.298. Agents can call the same ranking directly
+across all 150 questions went from 0.213 to 0.500 (0.433 with file names left out of the cards and
+before the scoring change below). On the held-out `test` questions it went from 0.104 to 0.373. Agents can call the same ranking directly
 with `find_documents`
 ([details](https://github.com/StanislavV01/pdfctx/blob/main/bench/results/CHANGELOG.md#kept-document-cards-and-routing-for-corpus-scope-v02)).
 

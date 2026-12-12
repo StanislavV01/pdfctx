@@ -10,7 +10,7 @@
   "page_recall@10": 0.6265,
   "mrr@10": 0.3292,
   "tokens@5": 398.9036,
-  "latency_p50_ms": 125.4598
+  "latency_p50_ms": 124.6517
  },
  "prepare_s": 0.1,
  "version": "0.2.0",
