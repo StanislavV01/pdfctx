@@ -11,10 +11,10 @@ on:
     inputs:
       run:
         description: answers, legal, both, agent, or pageindex
+        default: both
       scope:
         description: agent scope, corpus or doc (doc names the filing, as PageIndex is told)
         default: corpus
-        default: both
       systems:
         description: answer systems
         default: page-bm25,pdfctx,full-doc,pdfctx-read
