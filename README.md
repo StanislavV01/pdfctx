@@ -124,7 +124,7 @@ with `find_documents`
 | `context_pack(query, budget_tokens)` | the best evidence within a token budget, deduplicated and in document order |
 | `plan_read(doc_id, question, chunk_tokens)` | a whole document as section-aligned chunks, with relevance to a question, for "list every…" and "summarise" questions |
 | `read_chunk(chunk_id)` | one chunk, block by block, for the agent or a sub-agent to read |
-| `ask_document(doc_id, question)` | only when `ANTHROPIC_API_KEY` is set: the server reads every chunk with a model and merges a cited answer |
+| `ask_document(doc_id, question)` | only when `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` is set: the server reads every chunk with a model and merges a cited answer |
 
 Search answers questions about specific facts. Questions about a whole document ("list every risk
 factor", "how did guidance change through the report") need every part read, and one long context loses

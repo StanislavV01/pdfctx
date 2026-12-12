@@ -8,7 +8,8 @@ sub-agents) with `read_chunk`, keeps what matters with block ids, and merges. No
 model key.
 
 `ask_document` runs the same map-and-merge on the server when a model is configured
-(ANTHROPIC_API_KEY, optional PDFCTX_LLM_MODEL), for clients that cannot run sub-agents.
+(ANTHROPIC_API_KEY or OPENAI_API_KEY, optional PDFCTX_LLM_MODEL), for clients that cannot run
+sub-agents.
 """
 
 from __future__ import annotations
@@ -248,29 +249,71 @@ def ask_document(
     return {"answer": answer, "citations": cited, "chunks_read": len(chunks), "chunks_with_notes": len(kept)}
 
 
+DEFAULT_MODELS = {"anthropic": "claude-haiku-5-5", "openai": "gpt-6.2-sol"}
+
+
+def provider() -> str | None:
+    """Which model provider a key is set for: Anthropic first, then OpenAI."""
+    if os.environ.get("ANTHROPIC_API_KEY", "").strip():
+        return "anthropic"
+    if os.environ.get("OPENAI_API_KEY", "").strip():
+        return "openai"
+    return None
+
+
+def llm_from_env(model: str | None = None) -> LLM | None:
+    """The configured model: ANTHROPIC_API_KEY or OPENAI_API_KEY, else None."""
+    which = provider()
+    if which == "anthropic":
+        return anthropic_llm(model)
+    if which == "openai":
+        return openai_llm(model)
+    return None
+
+
+def _post(url: str, headers: dict, body: dict) -> dict:
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
+    with urllib.request.urlopen(req, timeout=180) as resp:
+        return json.loads(resp.read())
+
+
+def openai_llm(model: str | None = None) -> LLM | None:
+    """A model for ask_document from OPENAI_API_KEY (Chat Completions), else None."""
+    key = os.environ.get("OPENAI_API_KEY", "").strip()
+    if not key:
+        return None
+    model = model or os.environ.get("PDFCTX_LLM_MODEL", DEFAULT_MODELS["openai"])
+
+    def call(system: str, user: str, max_tokens: int) -> str:
+        body = {
+            "model": model,
+            # reasoning models spend part of the allowance thinking, so leave room for the answer
+            "max_completion_tokens": max_tokens * 4,
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+        }
+        headers = {"authorization": f"Bearer {key}", "content-type": "application/json"}
+        data = _post("https://api.openai.com/v1/chat/completions", headers, body)
+        return (data.get("choices") or [{}])[0].get("message", {}).get("content") or ""
+
+    return call
+
+
 def anthropic_llm(model: str | None = None) -> LLM | None:
     """A model for ask_document from ANTHROPIC_API_KEY (model: argument, else PDFCTX_LLM_MODEL), else None."""
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     if not key:
         return None
-    model = model or os.environ.get("PDFCTX_LLM_MODEL", "claude-haiku-5-5")
+    model = model or os.environ.get("PDFCTX_LLM_MODEL", DEFAULT_MODELS["anthropic"])
 
     def call(system: str, user: str, max_tokens: int) -> str:
-        body = json.dumps(
-            {
-                "model": model,
-                "max_tokens": max_tokens,
-                "system": system,
-                "messages": [{"role": "user", "content": user}],
-            }
-        ).encode()
-        req = urllib.request.Request(
-            "https://api.anthropic.com/v1/messages",
-            data=body,
-            headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
-        )
-        with urllib.request.urlopen(req, timeout=120) as resp:
-            data = json.loads(resp.read())
+        body = {
+            "model": model,
+            "max_tokens": max_tokens,
+            "system": system,
+            "messages": [{"role": "user", "content": user}],
+        }
+        headers = {"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"}
+        data = _post("https://api.anthropic.com/v1/messages", headers, body)
         return "".join(part.get("text", "") for part in data.get("content", []) if part.get("type") == "text")
 
     return call

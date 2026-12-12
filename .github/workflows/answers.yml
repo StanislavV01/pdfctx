@@ -3,7 +3,7 @@ name: Answer and legal benchmarks
 # Runs where this repository's sandboxed development cannot: it needs a model key for answers and
 # the LegalBench-RAG download. Results are pushed to the bench-results branch and uploaded.
 #
-# Setup: add the repository secret ANTHROPIC_API_KEY (used only by the answers job).
+# Setup: add the repository secret ANTHROPIC_API_KEY or OPENAI_API_KEY (used only by the answers job).
 
 on:
   workflow_dispatch:
@@ -43,6 +43,7 @@ jobs:
       - name: FinanceBench answers
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           limit=""; [ -n "${{ inputs.limit }}" ] && limit="--limit ${{ inputs.limit }}"
           python -m bench.answers --systems "${{ inputs.systems }}" --split "${{ inputs.split }}" $limit | tee answers-table.md
