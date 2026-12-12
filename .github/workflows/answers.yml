@@ -10,7 +10,10 @@ on:
   workflow_dispatch:
     inputs:
       run:
-        description: answers, legal, both, or agent
+        description: answers, legal, both, agent, or pageindex
+      scope:
+        description: agent scope, corpus or doc (doc names the filing, as PageIndex is told)
+        default: corpus
         default: both
       systems:
         description: answer systems
@@ -130,7 +133,7 @@ jobs:
           set -o pipefail
           limit=""; [ -n "${{ inputs.limit }}" ] && limit="--limit ${{ inputs.limit }}"
           systems="${{ inputs.systems }}"; case "$systems" in agent-*) ;; *) systems="agent-pdfctx,agent-pages";; esac
-          python -m bench.agent --systems "$systems" --split "${{ inputs.split }}" $limit | tee agent-table.md
+          python -m bench.agent --systems "$systems" --split "${{ inputs.split }}" --scope "${{ inputs.scope }}" $limit | tee agent-table.md
       - name: Push results to the bench-results branch
         if: always()
         run: |
@@ -150,3 +153,50 @@ jobs:
           path: |
             bench/results/agent-*.json
             agent-table.md
+
+  pageindex:
+    if: inputs.run == 'pageindex'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/pdfctx-bench
+          key: financebench-cc39aeb-${{ hashFiles('src/**/*.py') }}
+          restore-keys: financebench-cc39aeb-
+      - run: pip install -e ".[dev]" pageindex
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/pdfctx-bench/pageindex
+          key: pageindex-index-${{ github.run_id }}
+          restore-keys: pageindex-index-
+      - name: PageIndex (open source), same questions and graders
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          set -o pipefail
+          limit=""; [ -n "${{ inputs.limit }}" ] && limit="--limit ${{ inputs.limit }}"
+          python -m bench.pageindex_bench --split "${{ inputs.split }}" $limit 2>&1 | tee pageindex-table.md
+      - name: Push results to the bench-results branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch -q origin bench-results:bench-results; then :; else
+            git branch bench-results "$(git commit-tree "$(git hash-object -t tree /dev/null)" -m 'bench results')"
+          fi
+          git worktree add -q /tmp/br bench-results
+          dest="/tmp/br/${{ github.run_id }}-${{ github.job }}"; mkdir -p "$dest"
+          cp bench/results/pageindex*.json *-table.md "$dest"/ 2>/dev/null || true
+          cd /tmp/br && git add -A && git commit -qm "results: run ${{ github.run_id }} ${{ github.job }}" && git push -q origin bench-results || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pageindex
+          path: |
+            bench/results/pageindex*.json
+            pageindex-table.md

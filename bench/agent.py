@@ -271,8 +271,24 @@ def grade(grader, system: str, reference: str, question: str, candidate: str) ->
     return bool(data.get("correct")), str(data.get("why", raw))[:300]
 
 
+def hint(name: str, doc_name: str) -> str:
+    """Doc scope: tell the agent which filing the question is about, as PageIndex is told with doc_id."""
+    if name == "agent-pdfctx":
+        from pdfctx.indexer import doc_id_for
+
+        doc_id = doc_id_for(BENCH_DIR / "pdfs" / f"{doc_name}.pdf")
+        return f"\n\n(The question is about the document {doc_name}.pdf, doc_id {doc_id}.)"
+    return f"\n\n(The question is about the document {doc_name}.)"
+
+
 def run(
-    systems: list[str], split: str, limit: int | None, workers: int, model: str, grader_model: str
+    systems: list[str],
+    split: str,
+    limit: int | None,
+    workers: int,
+    model: str,
+    grader_model: str,
+    scope: str = "corpus",
 ) -> list[dict]:
     from pdfctx.reading import llm_from_env
 
@@ -286,10 +302,11 @@ def run(
     for name in systems:
         tools = {"agent-pdfctx": PdfctxTools, "agent-pages": PageTools}[name](BENCH_DIR)
 
-        def one(q, tools=tools):
+        def one(q, tools=tools, name=name):
             t = time.perf_counter()
             try:
-                out = run_agent(model, tools, q.question)
+                prompt = q.question + (hint(name, q.doc_name) if scope == "doc" else "")
+                out = run_agent(model, tools, prompt)
             except Exception as e:
                 out = {
                     "answer": "",
@@ -322,6 +339,7 @@ def run(
         n = len(rows) or 1
         report = {
             "system": name,
+            "scope": scope,
             "split": split,
             "questions": len(rows),
             "metrics": {
@@ -341,7 +359,7 @@ def run(
             "per_question": rows,
         }
         RESULTS.mkdir(exist_ok=True)
-        suffix = "" if split == "all" else f"-{split}"
+        suffix = ("" if split == "all" else f"-{split}") + ("-doc" if scope == "doc" else "")
         (RESULTS / f"agent-{name.removeprefix('agent-')}{suffix}.json").write_text(
             json.dumps(report, indent=1) + "\n"
         )
@@ -368,11 +386,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--systems", default="agent-pdfctx,agent-pages")
     ap.add_argument("--split", default="test", choices=["all", "tune", "test"])
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--scope", default="corpus", choices=["corpus", "doc"], help="doc: name the filing")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--model", default=os.environ.get("PDFCTX_AGENT_MODEL", _DEFAULTS["openai"][0]))
     ap.add_argument("--grader", default=os.environ.get("PDFCTX_GRADER_MODEL", _DEFAULTS["openai"][1]))
     args = ap.parse_args(argv)
-    run(args.systems.split(","), args.split, args.limit, args.workers, args.model, args.grader)
+    run(args.systems.split(","), args.split, args.limit, args.workers, args.model, args.grader, args.scope)
     return 0
 
 
