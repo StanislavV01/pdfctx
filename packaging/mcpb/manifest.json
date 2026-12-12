@@ -40,7 +40,9 @@
     { "name": "get_table", "description": "A full table as markdown or CSV with its caption" },
     { "name": "extract_metrics", "description": "Financial line items by year from statement tables" },
     { "name": "cite", "description": "File, page, box and verbatim text of a block" },
-    { "name": "context_pack", "description": "The best evidence within a token budget, in document order" }
+    { "name": "context_pack", "description": "The best evidence within a token budget, in document order" },
+    { "name": "plan_read", "description": "Section-aligned chunks for reading a whole document" },
+    { "name": "read_chunk", "description": "One chunk of a document, block by block" }
   ],
   "compatibility": {
     "platforms": ["darwin", "linux", "win32"],
