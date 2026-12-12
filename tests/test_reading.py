@@ -115,3 +115,32 @@ def test_ask_document_without_a_model_explains_the_alternative(lib):
 def test_tool_lists():
     assert {"plan_read", "read_chunk"} <= set(TOOLS)
     assert OPTIONAL_TOOLS == ["ask_document"] and "ask_document" not in TOOLS
+
+
+def test_openai_and_anthropic_requests(monkeypatch):
+    from pdfctx import reading
+
+    sent = []
+
+    def fake_post(url, headers, body):
+        sent.append((url, headers, body))
+        if "openai" in url:
+            return {"choices": [{"message": {"content": "from openai"}}]}
+        return {"content": [{"type": "text", "text": "from anthropic"}]}
+
+    monkeypatch.setattr(reading, "_post", fake_post)
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    assert reading.provider() is None and reading.llm_from_env() is None
+
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    assert reading.provider() == "openai"
+    assert reading.llm_from_env()("sys", "user", 100) == "from openai"
+    url, headers, body = sent[-1]
+    assert url.endswith("/v1/chat/completions") and headers["authorization"] == "Bearer sk-test"
+    assert body["model"] == "gpt-6.2-sol" and body["messages"][0] == {"role": "system", "content": "sys"}
+
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "ak-test")  # Anthropic wins when both are set
+    assert reading.llm_from_env("claude-x")("sys", "user", 100) == "from anthropic"
+    url, headers, body = sent[-1]
+    assert url.endswith("/v1/messages") and body["model"] == "claude-x" and body["system"] == "sys"

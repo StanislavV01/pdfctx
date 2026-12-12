@@ -190,7 +190,7 @@ class Library:
         """Read a whole document with the configured model, chunk by chunk, and merge an answer."""
         if self.llm is None:
             raise PdfctxError(
-                "ask_document needs a model (set ANTHROPIC_API_KEY); "
+                "ask_document needs a model (set ANTHROPIC_API_KEY or OPENAI_API_KEY); "
                 "without one, use plan_read and read_chunk"
             )
         self.refresh()

@@ -13,7 +13,8 @@ same answering model and, except full-doc, the same token budget:
 
 The grader sees the question, the reference answer and the candidate, and returns correct or not;
 numbers that match after rounding count as correct. Models: PDFCTX_ANSWER_MODEL and
-PDFCTX_GRADER_MODEL (default claude-haiku-5-5 and claude-sonnet-5-5). Results go to
+PDFCTX_GRADER_MODEL. With ANTHROPIC_API_KEY the defaults are claude-haiku-5-5 and claude-sonnet-5-5;
+with only OPENAI_API_KEY, gpt-6.2-sol and gpt-6.2-astra. Results go to
 bench/results/answers-<scope>-<system>[-split].json with every answer and verdict.
 """
 
@@ -46,16 +47,28 @@ GRADE_SYSTEM = (
 )
 
 
-ANSWER_MODEL = os.environ.get("PDFCTX_ANSWER_MODEL", "claude-haiku-5-5")
-GRADER_MODEL = os.environ.get("PDFCTX_GRADER_MODEL", "claude-sonnet-5-5")
+_DEFAULTS = {
+    "anthropic": ("claude-haiku-5-5", "claude-sonnet-5-5"),
+    "openai": ("gpt-6.2-sol", "gpt-6.2-astra"),
+}
+
+
+def _models() -> tuple[str, str]:
+    from pdfctx.reading import provider
+
+    answer, grader = _DEFAULTS.get(provider() or "anthropic", _DEFAULTS["anthropic"])
+    return os.environ.get("PDFCTX_ANSWER_MODEL", answer), os.environ.get("PDFCTX_GRADER_MODEL", grader)
+
+
+ANSWER_MODEL, GRADER_MODEL = _models()
 
 
 def llm_for(model: str) -> LLM:
-    from pdfctx.reading import anthropic_llm
+    from pdfctx.reading import llm_from_env
 
-    llm = anthropic_llm(model)
+    llm = llm_from_env(model)
     if llm is None:
-        raise SystemExit("set ANTHROPIC_API_KEY to run the answer benchmark")
+        raise SystemExit("set ANTHROPIC_API_KEY or OPENAI_API_KEY to run the answer benchmark")
     return llm
 
 

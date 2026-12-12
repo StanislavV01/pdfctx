@@ -18,7 +18,7 @@ The work arrives as stacked pull requests; merge them in order into `main`:
 
 Numbers in the announcement must come from runs anyone can repeat.
 
-- [ ] **(you)** Add the repository secret `ANTHROPIC_API_KEY`.
+- [ ] **(you)** Add the repository secret `ANTHROPIC_API_KEY` or `OPENAI_API_KEY`.
 - [ ] Run **Actions → Answer and legal benchmarks** with `run=both`, `split=test`.
 - [ ] Copy the answer table and the LegalBench-RAG recall@k into the README results section, with the
       date and the models used. Report losses as plainly as wins.

@@ -13,7 +13,7 @@ from mcp.types import ToolAnnotations
 from . import __version__
 from .errors import PdfctxError
 from .library import Library
-from .reading import anthropic_llm
+from .reading import llm_from_env
 
 INSTRUCTIONS = """pdfctx gives you structured, citable access to the user's documents
 (PDF, Word, PowerPoint, HTML, Markdown, text).
@@ -61,7 +61,7 @@ TOOLS = [
     "plan_read",
     "read_chunk",
 ]
-OPTIONAL_TOOLS = ["ask_document"]  # registered only when a model is configured (ANTHROPIC_API_KEY)
+OPTIONAL_TOOLS = ["ask_document"]  # registered only with a model key (ANTHROPIC_API_KEY or OPENAI_API_KEY)
 
 
 LibraryResolver = Callable[[Context], Library]
@@ -168,7 +168,7 @@ def build_server(lib: Library | LibraryResolver) -> MCPServer:
         return resolve(ctx).read_chunk(chunk_id)
 
     if isinstance(lib, Library) and lib.llm is None:
-        lib.llm = anthropic_llm()
+        lib.llm = llm_from_env()
     if isinstance(lib, Library) and lib.llm is not None:
 
         @tool
