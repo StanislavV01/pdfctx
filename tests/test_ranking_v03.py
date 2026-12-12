@@ -200,12 +200,15 @@ def test_open_ended_question_lands_in_the_section_that_answers_it(tmp_path):
     folder.mkdir()
     (folder / "k.md").write_text(
         "# Annual report\n\n## Item 1A. Risk Factors\n\n"
-        "Material ongoing battles with competitors could reduce our market share; ongoing pricing battles "
-        "remain a material risk.\n\n"
+        "The company is involved in price competition.\n\n"
         "## Item 3. Legal Proceedings\n\n"
-        "The Company is a defendant in several class actions alleging product defects.\n"
+        "The company is involved in several class actions alleging defects in products sold in several "
+        "states between 2019 and 2022, and in related claims by distributors.\n"
     )
     lib = Library(tmp_path / "i.db", roots=[folder])
     lib.refresh(force=True)
-    hit = search(lib.store, "Are there material ongoing legal battles?", k=1, config=SearchConfig())[0]
-    assert "class actions" in lib.cite(hit.block_id)["text"]
+    q = "Is the company involved in any lawsuits?"  # no word of the answer, only its intent
+    on = search(lib.store, q, k=1, config=SearchConfig(section_boost=1.0))[0]
+    off = search(lib.store, q, k=1, config=SearchConfig(section_boost=0.0))[0]
+    assert "class actions" in lib.cite(on.block_id)["text"]
+    assert "class actions" not in lib.cite(off.block_id)["text"]
