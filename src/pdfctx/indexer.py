@@ -1,4 +1,4 @@
-"""Incremental indexing of PDF files and folders."""
+"""Incremental indexing of document files and folders (PDF, DOCX, PPTX, HTML, Markdown, text)."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .embed import Embedder
 from .outline import build_outline
-from .parse import ocr, parse_pdf
+from .parse import SUPPORTED_SUFFIXES, docling_backend, ocr, parse_document
 from .store import BlockRow, DocumentRow, SectionRow, Store
 from .units import make_units
 
@@ -38,6 +38,8 @@ class IndexOptions:
             "ocr": ocr.available(),
             "v": INDEX_VERSION,
         }
+        if docling_backend.wanted():  # only then, so default indexes keep their hash
+            key["parser"] = "docling"
         return hashlib.sha256(json.dumps(key, sort_keys=True).encode()).hexdigest()[:16]
 
 
@@ -63,7 +65,8 @@ def _sha256(path: Path) -> str:
 
 
 def expand(paths: list[Path]) -> list[Path]:
-    """PDF files under the given paths (recursively), skipping hidden folders and .pdfctx."""
+    """Supported files under the given paths (recursively), skipping hidden folders, .pdfctx and the
+    lock files Office leaves next to open documents (~$name.docx)."""
     out: list[Path] = []
     for p in map(Path, paths):
         if p.is_dir():
@@ -71,7 +74,8 @@ def expand(paths: list[Path]) -> list[Path]:
                 rel = f.relative_to(p).parts
                 if (
                     f.is_file()
-                    and f.suffix.lower() == ".pdf"
+                    and f.suffix.lower() in SUPPORTED_SUFFIXES
+                    and not f.name.startswith("~$")
                     and not any(x.startswith(".") for x in rel[:-1])
                 ):
                     out.append(f)
@@ -83,7 +87,7 @@ def expand(paths: list[Path]) -> list[Path]:
 def index_file(store: Store, path: Path, options: IndexOptions, sha: str | None = None) -> DocumentRow:
     path = Path(path)
     doc_id = doc_id_for(path)
-    parsed = parse_pdf(path)
+    parsed = parse_document(path)
     now = datetime.now(UTC).isoformat(timespec="seconds")
     row = DocumentRow(
         id=doc_id,

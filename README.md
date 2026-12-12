@@ -3,9 +3,9 @@
 
 # 📑 pdfctx
 
-**PDF retrieval for AI agents. On FinanceBench it finds the evidence page in the top 10 for 67% of questions, against 51% for page-level search, and returns 11× fewer tokens.**
+**Document retrieval for AI agents: PDF, Word, PowerPoint, HTML and Markdown. On FinanceBench it finds the evidence page in the top 10 for 67% of questions, against 51% for page-level search, and returns 11× fewer tokens.**
 
-pdfctx turns PDFs into a section tree of paragraphs and tables with page + bounding box on every block, and
+pdfctx turns documents into a section tree of paragraphs and tables with page + bounding box on every block, and
 gives agents (Claude, Cursor, any MCP client) tools to navigate, search, cite and pack context. It reads
 borderless SEC-style tables row by row, and it logs every read.
 
@@ -98,6 +98,11 @@ is the open problem
 - **Page-aware ranking.** One result per page, a bounded boost for pages with several matches, and the most
   specific match (a row rather than the whole table). This is how small units beat whole pages on recall while
   staying cheap.
+- **Every format, one structure.** Word, PowerPoint, HTML and Markdown are read from their own markup
+  (Word heading styles and page breaks, one page per slide with shape boxes and speaker notes, `<h1>`–`<h6>`
+  and `<table>`, `#` headings and pipe tables), so the same tools, table rows and citations work on all of
+  them. For scans, charts and unusual PDF layouts, `pip install "pdfctx[docling]"` and set
+  `PDFCTX_PARSER=docling` to parse PDFs with [Docling](https://github.com/docling-project/docling) instead.
 - **Everything local by default.** BM25 lives in SQLite FTS5 and the whole index is one file. Dense vectors
   and reranking are optional, either local (fastembed, ONNX on CPU) or through OpenAI / Voyage / Cohere keys.
 
@@ -105,7 +110,7 @@ is the open problem
 
 | Tool | What it returns |
 |---|---|
-| `list_documents` | indexed PDFs with status (`ok`, `no_text`, `encrypted`, `failed`) |
+| `list_documents` | indexed documents with status (`ok`, `no_text`, `encrypted`, `failed`) |
 | `outline(doc_id)` | the section tree with ids and pages |
 | `read_section(section_id, max_tokens)` | a whole section, sub-sections included, in reading order |
 | `search(query, doc_ids, k)` | paragraphs, tables or single table rows, with page, bbox and section path |
@@ -204,7 +209,10 @@ pdfctx serve ~/Documents/contracts --embed fastembed --rerank fastembed
 - Scanned pages are read with OCR when the `tesseract` binary is installed (`PDFCTX_OCR_LANG`,
   default `eng`; at most `PDFCTX_OCR_MAX_PAGES` pages per document, default 300). Without tesseract
   they are reported as `no_text`.
-- Tables are detected from alignment. Unusual layouts can split or merge rows, and `get_table` always
+- Word, HTML, Markdown and text files have no fixed layout: their blocks carry page numbers (Word: from
+  the page breaks Word recorded; the others: page 1) but zero bounding boxes. PowerPoint keeps shape boxes.
+- Uploads over HTTP accept PDFs only; the other formats are indexed from folders.
+- Tables in PDFs are detected from alignment. Unusual layouts can split or merge rows, and `get_table` always
   returns what was parsed, so it can be checked.
 - Token counts are estimates (`len / 4`).
 - Some HTML-to-PDF converters letter-space words in the text layer itself (`Busines s`). pdfctx keeps what
