@@ -159,3 +159,21 @@ def test_trace_records_stages_and_logs_one_line(tmp_path, caplog):
         search(lib.store, "termination notice", k=3, trace=tr)
     assert "bm25" in tr.stages and tr.total_ms > 0 and tr.facts["hits"] >= 1
     assert any(r.getMessage().startswith("search total=") for r in caplog.records)
+
+
+def test_route_caches_belong_to_their_store(tmp_path):
+    """Two indexes with the same number of cards must not share cached names (id() is reused)."""
+    for n, company in enumerate(("Globex", "Initech")):
+        folder = tmp_path / f"f{n}"
+        folder.mkdir()
+        _filing(folder, "a.md", f"{company} Corporation", 2021, "Net sales were 10.")
+        _filing(folder, "b.md", "Umbrella Corporation", 2021, "Net sales were 20.")
+        _filing(folder, "c.md", "Hooli Corporation", 2021, "Net sales were 30.")
+        _filing(folder, "d.md", "Vandelay Corporation", 2021, "Net sales were 40.")
+        lib = Library(tmp_path / f"i{n}.db", roots=[folder])
+        lib.refresh(force=True)
+        top = route(lib.store, f"{company} net sales", 3)
+        assert lib.store.get_document(top[0].doc_id).path.endswith("a.md")
+        assert top[0].named == 1.0
+        lib.store.close()
+        del lib

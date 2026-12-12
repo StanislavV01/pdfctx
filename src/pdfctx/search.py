@@ -214,29 +214,28 @@ class DocMatch:
     named: float = 0.0  # 0..1: share of the query's name words on the card
 
 
-_NAMES: dict[int, tuple[tuple[int, int], NameIndex]] = {}
-_KINDS: dict[tuple[int, str], tuple[str, dict[int, set[str]]]] = {}
-
-
 def _statement_pages(store: Store, doc_ids: set[str]) -> dict[str, dict[int, set[str]]]:
-    """{doc_id: {page: statements}}, computed once per indexed version of each document."""
+    """{doc_id: {page: statements}}, computed once per indexed version of each document.
+
+    Cached on the Store object itself (not by id(store), which Python reuses once a store is freed)."""
+    cache: dict[str, tuple[str, dict[int, set[str]]]] = store.__dict__.setdefault("_statement_cache", {})
     out = {}
     for d in doc_ids:
         stamp = store.get_document(d).indexed_at
-        cached = _KINDS.get((id(store), d))
+        cached = cache.get(d)
         if cached is None or cached[0] != stamp:
             cached = (stamp, page_kinds(store.blocks_for(d)))
-            _KINDS[(id(store), d)] = cached
+            cache[d] = cached
         out[d] = cached[1]
     return out
 
 
 def _name_index(store: Store) -> NameIndex:
-    key, version = id(store), store.cards_version()
-    cached = _NAMES.get(key)
+    version = store.cards_version()
+    cached = store.__dict__.get("_name_cache")
     if cached is None or cached[0] != version:
         cached = (version, NameIndex.build([(d, t) for d, t, _ in store.all_cards()]))
-        _NAMES[key] = cached
+        store.__dict__["_name_cache"] = cached
     return cached[1]
 
 
