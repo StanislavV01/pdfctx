@@ -122,6 +122,16 @@ with `find_documents`
 | `extract_metrics(metrics, years, doc_ids)` | financial line items by year from the statement tables, each with its citation |
 | `cite(block_id)` | file, page, bounding box and the verbatim text, so the user can verify |
 | `context_pack(query, budget_tokens)` | the best evidence within a token budget, deduplicated and in document order |
+| `plan_read(doc_id, question, chunk_tokens)` | a whole document as section-aligned chunks, with relevance to a question, for "list every…" and "summarise" questions |
+| `read_chunk(chunk_id)` | one chunk, block by block, for the agent or a sub-agent to read |
+| `ask_document(doc_id, question)` | only when `ANTHROPIC_API_KEY` is set: the server reads every chunk with a model and merges a cited answer |
+
+Search answers questions about specific facts. Questions about a whole document ("list every risk
+factor", "how did guidance change through the report") need every part read, and one long context loses
+the middle. `plan_read` splits the document into chunks along its sections; the agent reads each chunk,
+or hands chunks to sub-agents in parallel, keeps facts with their block ids, and merges. This is the
+[Recursive Language Model](https://arxiv.org/abs/2512.24601) pattern, run by the agent and needing no
+model key in pdfctx.
 
 All tools are read-only (`readOnlyHint`). Errors come back as readable tool errors. Every call is appended to an
 audit log: which client, which tool, which blocks it received.

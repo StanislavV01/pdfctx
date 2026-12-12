@@ -25,12 +25,16 @@ Never load a whole document into context when these tools can answer.
    year and the units before you use a number.
 5. **Pack context under a budget.** `context_pack(query, budget_tokens)` returns the best evidence,
    deduplicated and in document order, within the token budget you give.
-6. **Cite.** For every fact you report, call `cite(block_id)` and give the file and page. The user
+6. **Read whole documents in chunks.** For questions that need everything ("list every…",
+   "summarise", "how did X change across the report"), call `plan_read(doc_id, question)`, then
+   read every chunk with `read_chunk`. If you can run sub-agents, give each a few chunks and ask
+   for facts with block ids; then merge their notes yourself.
+7. **Cite.** For every fact you report, call `cite(block_id)` and give the file and page. The user
    can open the page and see the box.
 
 ## Rules
 
 - Report a number only after reading the table or sentence it comes from, with its units and period.
 - If the evidence is not in the documents, say so; do not fill the gap from memory.
-- For questions that need the whole document (summaries, "list every…", comparisons across
-  sections), walk the outline section by section instead of relying on search alone.
+- For questions that need the whole document, use plan_read and read every chunk; do not answer
+  from search hits alone.

@@ -12,6 +12,7 @@ from pathlib import Path
 
 from . import context as ctx
 from . import metrics as metrics_mod
+from . import reading
 from .embed import Embedder, Reranker
 from .errors import PdfctxError
 from .indexer import IndexOptions, IndexReport, expand, index_paths
@@ -34,6 +35,7 @@ class Library:
         reranker: Reranker | None = None,
         client: str = "local",
         refresh_interval: float = 2.0,
+        llm: reading.LLM | None = None,
     ):
         self.store = Store(db_path)
         self.roots = [Path(r) for r in roots or []]
@@ -44,6 +46,7 @@ class Library:
         self.reranker = reranker
         self.client = client
         self.refresh_interval = refresh_interval
+        self.llm = llm  # for ask_document; None = agent-driven reading only (plan_read + read_chunk)
         self._lock = threading.RLock()
         self._last_refresh = 0.0
         self._fingerprint: tuple | None = None
@@ -155,6 +158,40 @@ class Library:
             {"section_id": section_id, "max_tokens": max_tokens},
             [b["block_id"] for b in out["blocks"]],
             [out["section"]["doc_id"]],
+        )
+        return out
+
+    def plan_read(self, doc_id: str, question: str | None = None, chunk_tokens: int = 6000) -> dict:
+        """Split a document into section-aligned chunks for reading it whole, ranked against a question."""
+        self.refresh()
+        out = reading.plan_read(self.store, doc_id, chunk_tokens, question)
+        self._audit(
+            "plan_read", {"doc_id": doc_id, "question": question, "chunk_tokens": chunk_tokens}, [], [doc_id]
+        )
+        return out
+
+    def read_chunk(self, chunk_id: str) -> dict:
+        self.refresh()
+        out = reading.read_chunk(self.store, chunk_id)
+        self._audit(
+            "read_chunk", {"chunk_id": chunk_id}, [b["block_id"] for b in out["blocks"]], [out["doc_id"]]
+        )
+        return out
+
+    def ask_document(self, doc_id: str, question: str, chunk_tokens: int = 8000) -> dict:
+        """Read a whole document with the configured model, chunk by chunk, and merge an answer."""
+        if self.llm is None:
+            raise PdfctxError(
+                "ask_document needs a model (set ANTHROPIC_API_KEY); "
+                "without one, use plan_read and read_chunk"
+            )
+        self.refresh()
+        out = reading.ask_document(self.store, doc_id, question, self.llm, chunk_tokens)
+        self._audit(
+            "ask_document",
+            {"doc_id": doc_id, "question": question},
+            [c["block_id"] for c in out["citations"]],
+            [doc_id],
         )
         return out
 
