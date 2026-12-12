@@ -1,0 +1,110 @@
+{
+ "system": "agent-pages",
+ "split": "test",
+ "questions": 3,
+ "metrics": {
+  "accuracy_strict": 0.6667,
+  "accuracy_lenient": 1.0,
+  "tool_calls_mean": 2.3,
+  "tokens_mean": 7127,
+  "latency_p50_s": 5.4,
+  "errors": 0
+ },
+ "model": "gpt-6.2-sol",
+ "grader_model": "gpt-6.2-astra",
+ "max_turns": 12,
+ "date": "2026-12-12",
+ "per_question": [
+  {
+   "id": "financebench_id_03029",
+   "kind": "metrics-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "USD 1,577 million matches the reference amount of USD 1,577.00 million.",
+   "why_lenient": "The candidate reports USD 1,577 million, matching the reference. The parentheses in the cash flow statement indicate a cash outflow.",
+   "answer": "3M\u2019s FY2018 Consolidated Statement of Cash Flows lists purchases of property, plant and equipment of **$(1,577) million** under investing activities, representing a cash outflow (2018 Form 10-K, p. 60).\n\nAnswer: **USD 1,577 million**.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "consolidated statement cash flows purchases of property plant and equipment capital expenditures 2018",
+      "document": "3M_2018_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 5902,
+    "completion": 126
+   },
+   "seconds": 5.1
+  },
+  {
+   "id": "financebench_id_04672",
+   "kind": "metrics-generated",
+   "strict": false,
+   "lenient": true,
+   "why_strict": "USD 8.738 billion rounds to USD 8.74 billion, not the reference value of USD 8.70 billion.",
+   "why_lenient": "The candidate\u2019s $8.738 billion rounds to $8.7 billion, consistent with the reference within the allowed rounding tolerance.",
+   "answer": "3M\u2019s FY2018 consolidated balance sheet (Form 10-K, p. 58) reports gross property, plant, and equipment of $24.873 billion and accumulated depreciation of $16.135 billion as of December 31, 2018. Subtracting depreciation gives net PP&E of $8.738 billion.\n\nAnswer: USD 8.738 billion.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Consolidated Balance Sheet December 31 2018 property plant equipment net accumulated depreciation",
+      "document": "3M_2018_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 5822,
+    "completion": 140
+   },
+   "seconds": 5.4
+  },
+  {
+   "id": "financebench_id_02987",
+   "kind": "metrics-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate\u2019s 24.26\u00d7 matches the reference ratio to two decimal places.",
+   "why_lenient": "The candidate correctly divides FY2019 revenue of $6,489 million by average net PP&E of $267.50 million, yielding 24.26\u00d7, which matches the reference.",
+   "answer": "Activision Blizzard\u2019s 2019 Form 10-K reports FY2019 net revenue of **$6,489 million** (Consolidated Statements of Operations, p. F-5) and net PP&E of **$282 million** at FY2018 year-end and **$253 million** at FY2019 year-end (Consolidated Balance Sheets, p. F-4).\n\nAverage net PP&E was ($282 million + $253 million) \u00f7 2 = $267.50 million. Dividing FY2019 net revenue by average net PP&E gives $6,489 million \u00f7 $267.50 million = **24.26\u00d7**.\n\nAnswer: 24.26\u00d7",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "CONSOLIDATED BALANCE SHEETS property and equipment net December 31 2019 2018",
+      "document": "ACTIVISIONBLIZZARD_2019_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "CONSOLIDATED STATEMENTS OF OPERATIONS total net revenues 2019 2018 2017",
+      "document": "ACTIVISIONBLIZZARD_2019_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 9078,
+    "completion": 312
+   },
+   "seconds": 6.3
+  }
+ ]
+}

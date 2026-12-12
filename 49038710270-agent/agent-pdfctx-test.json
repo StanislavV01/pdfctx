@@ -1,0 +1,141 @@
+{
+ "system": "agent-pdfctx",
+ "split": "test",
+ "questions": 3,
+ "metrics": {
+  "accuracy_strict": 0.6667,
+  "accuracy_lenient": 1.0,
+  "tool_calls_mean": 3.3,
+  "tokens_mean": 6496,
+  "latency_p50_s": 8.0,
+  "errors": 0
+ },
+ "model": "gpt-6.2-sol",
+ "grader_model": "gpt-6.2-astra",
+ "max_turns": 12,
+ "date": "2026-12-12",
+ "per_question": [
+  {
+   "id": "financebench_id_03029",
+   "kind": "metrics-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "USD 1,577 million matches the reference value of USD 1,577.00 million.",
+   "why_lenient": "The candidate correctly identifies purchases of PP&E as a $1,577 million cash outflow, matching the reference capital expenditure amount.",
+   "answer": "3M\u2019s FY2018 Consolidated Statement of Cash Flows (Form 10-K, p. 60) reports **$(1,577) million** under investing activities for \u201cPurchases of property, plant and equipment (PP&E).\u201d The parentheses indicate a cash outflow.\n\nAnswer: USD 1,577 million.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "3M FY2018 annual report 10-K cash flow statement",
+      "k": 4
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Statement of Cash Flows 2018 Purchases of property plant and equipment capital expenditures investing activities",
+      "doc_id": "8a8c8b6f62d3",
+      "k": 6
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "8a8c8b6f62d3:b616"
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 6784,
+    "completion": 194
+   },
+   "seconds": 7.7
+  },
+  {
+   "id": "financebench_id_04672",
+   "kind": "metrics-generated",
+   "strict": false,
+   "lenient": true,
+   "why_strict": "$8.738 billion rounds to $8.74 billion, not the reference value of $8.70 billion.",
+   "why_lenient": "The balance sheet figures yield $8.738 billion in net PP&E, which rounds to $8.7 billion and is equivalent to the reference answer.",
+   "answer": "3M\u2019s FY2018 Form 10-K (consolidated balance sheet, p. 58) shows $24.873 billion in gross property, plant, and equipment less $16.135 billion in accumulated depreciation as of December 31, 2018.\n\nAnswer: $8.738 billion.",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "3M annual report form 10-K fiscal year 2018 December 31 2018",
+      "k": 3
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Balance Sheet Property plant and equipment net accumulated depreciation December 31 2018",
+      "doc_id": "8a8c8b6f62d3",
+      "k": 5
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "8a8c8b6f62d3:b600"
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 5655,
+    "completion": 191
+   },
+   "seconds": 8.0
+  },
+  {
+   "id": "financebench_id_02987",
+   "kind": "metrics-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate\u2019s 24.26\u00d7 matches the reference ratio of 24.26 to two decimal places.",
+   "why_lenient": "The candidate divides FY2019 revenue of $6,489 million by average net PP&E of $267.5 million, yielding 24.26\u00d7 after rounding, which matches the reference.",
+   "answer": "Activision Blizzard reported FY2019 net revenue of **$6,489 million** in its FY2019 Form 10-K (Consolidated Statements of Operations, p. F-5). Net property and equipment was **$282 million** at year-end 2018 and **$253 million** at year-end 2019 (Consolidated Balance Sheets, p. F-4), for an average of **$267.5 million**.\n\nFixed asset turnover = $6,489 million \u00f7 $267.5 million.\n\nAnswer: **24.26\u00d7**",
+   "tool_calls": [
+    {
+     "tool": "find_documents",
+     "args": {
+      "query": "Activision Blizzard FY2019 annual report form 10-K December 31 2019 2018",
+      "k": 3
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Statements of Operations total net revenues 2019 2018",
+      "doc_id": "6b13a79e5805",
+      "k": 4
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "Consolidated Balance Sheets property and equipment net December 31 2019 2018",
+      "doc_id": "6b13a79e5805",
+      "k": 4
+     }
+    },
+    {
+     "tool": "get_table",
+     "args": {
+      "table_id": "6b13a79e5805:b659"
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 6343,
+    "completion": 320
+   },
+   "seconds": 10.1
+  }
+ ]
+}
