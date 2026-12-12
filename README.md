@@ -192,7 +192,8 @@ call.
 ```
 
 `./scripts/cloud-demo.sh` runs pdfctx Cloud the same way, with landing, sign-in, metrics table and API keys.
-The sign-in link is printed in the terminal. Deploying it is described in [docs/DEPLOY.md](https://github.com/StanislavV01/pdfctx/blob/main/docs/DEPLOY.md).
+The sign-in link is printed in the terminal. Plans: Free 1,000 pages, Pro $19/month for 10,000 pages, Team $99/month for
+100,000 pages; searches are unlimited. Releasing and launching are described in [docs/LAUNCH.md](https://github.com/StanislavV01/pdfctx/blob/main/docs/LAUNCH.md). Deploying it is described in [docs/DEPLOY.md](https://github.com/StanislavV01/pdfctx/blob/main/docs/DEPLOY.md).
 
 **HTTP (REST + remote MCP)**
 

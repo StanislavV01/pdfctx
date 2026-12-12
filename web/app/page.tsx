@@ -37,7 +37,7 @@ export default function Landing() {
                 href={MODE === "cloud" ? "/signin" : "/app"}
                 className="rounded-lg bg-zinc-900 px-5 py-2.5 font-medium text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900"
               >
-                {MODE === "cloud" ? "Start free: 50 pages" : "Open the app"}
+                {MODE === "cloud" ? "Start free: 1,000 pages" : "Open the app"}
               </Link>
               {MODE === "cloud" && (
                 <Link href="/pricing" className="rounded-lg border px-5 py-2.5 font-medium dark:border-zinc-700">

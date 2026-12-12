@@ -34,10 +34,12 @@ class Plan:
     price_usd: int
 
 
+# Priced by pages indexed; searches and agent calls on indexed pages are unlimited. Indexing needs no
+# model, so a page costs CPU and storage only (see the launch plan's pricing section).
 PLANS = {
-    "free": Plan("free", "Free", 50, False, 0),
-    "pro": Plan("pro", "Pro", 2_000, True, 29),
-    "team": Plan("team", "Team", 10_000, True, 99),
+    "free": Plan("free", "Free", 1_000, False, 0),
+    "pro": Plan("pro", "Pro", 10_000, True, 19),
+    "team": Plan("team", "Team", 100_000, True, 99),
 }
 
 SCHEMA = """
