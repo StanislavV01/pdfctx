@@ -203,36 +203,60 @@ def _openai(body: dict) -> dict:
 
     key = os.environ["OPENAI_API_KEY"].strip()
     headers = {"authorization": f"Bearer {key}", "content-type": "application/json"}
-    return _post("https://api.openai.com/v1/chat/completions", headers, body)
+    return _post("https://api.openai.com/v1/responses", headers, body)
+
+
+def _responses_tools(specs: list[dict]) -> list[dict]:
+    return [{"type": "function", **s["function"]} for s in specs]
 
 
 def run_agent(model: str, tools, question: str) -> dict:
-    messages = [{"role": "system", "content": AGENT_SYSTEM}, {"role": "user", "content": question}]
+    """OpenAI Responses API loop: the model calls tools until it answers or MAX_TURNS runs out. Earlier
+    turns (with the model's reasoning) are carried by previous_response_id."""
     calls, usage = [], {"prompt": 0, "completion": 0}
+    previous: str | None = None
+    pending: list[dict] = [{"role": "user", "content": question}]
     for turn in range(MAX_TURNS + 1):
-        body = {"model": model, "messages": messages, "max_completion_tokens": 8000}
+        body: dict = {
+            "model": model,
+            "instructions": AGENT_SYSTEM,
+            "input": pending,
+            "max_output_tokens": 12000,
+        }
+        if previous:
+            body["previous_response_id"] = previous
         if turn < MAX_TURNS:
-            body["tools"] = tools.specs
+            body["tools"] = _responses_tools(tools.specs)
         else:
-            messages.append({"role": "user", "content": "Tool budget used up. Give your final answer now."})
+            body["input"] = [*pending, {"role": "user", "content": "Tool budget used up. Answer now."}]
         data = _openai(body)
+        previous = data.get("id")
         u = data.get("usage") or {}
-        usage["prompt"] += u.get("prompt_tokens", 0)
-        usage["completion"] += u.get("completion_tokens", 0)
-        msg = (data.get("choices") or [{}])[0].get("message", {})
-        tool_calls = msg.get("tool_calls") or []
-        if not tool_calls:
-            return {"answer": msg.get("content") or "", "calls": calls, "usage": usage, "turns": turn}
-        messages.append({"role": "assistant", "content": msg.get("content"), "tool_calls": tool_calls})
-        for tc in tool_calls:
-            name = tc["function"]["name"]
+        usage["prompt"] += u.get("input_tokens", 0)
+        usage["completion"] += u.get("output_tokens", 0)
+        items = data.get("output") or []
+        fcalls = [i for i in items if i.get("type") == "function_call"]
+        if not fcalls:
+            text = "".join(
+                c.get("text", "")
+                for i in items
+                if i.get("type") == "message"
+                for c in i.get("content") or []
+                if c.get("type") in ("output_text", "text")
+            )
+            return {"answer": text, "calls": calls, "usage": usage, "turns": turn}
+        pending = []
+        for fc in fcalls:
+            name = fc.get("name", "")
             try:
-                args = json.loads(tc["function"].get("arguments") or "{}")
+                args = json.loads(fc.get("arguments") or "{}")
                 result = json.dumps(tools.call(name, args), ensure_ascii=False, default=str)
             except Exception as e:  # a bad id or argument is the agent's problem to fix, as in real use
                 args, result = {}, json.dumps({"error": str(e)[:300]})
             calls.append({"tool": name, "args": args})
-            messages.append({"role": "tool", "tool_call_id": tc["id"], "content": result[:TOOL_CHARS]})
+            pending.append(
+                {"type": "function_call_output", "call_id": fc["call_id"], "output": result[:TOOL_CHARS]}
+            )
     return {"answer": "", "calls": calls, "usage": usage, "turns": MAX_TURNS}
 
 
