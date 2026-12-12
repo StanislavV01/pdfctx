@@ -33,6 +33,7 @@
   },
   "tools": [
     { "name": "list_documents", "description": "Indexed documents and whether each parsed" },
+    { "name": "find_documents", "description": "Which documents a question is about, from their cover and years" },
     { "name": "outline", "description": "A document's section tree with ids and pages" },
     { "name": "read_section", "description": "A whole section in reading order, within a token limit" },
     { "name": "search", "description": "Paragraphs, tables or table rows with page, box and section" },

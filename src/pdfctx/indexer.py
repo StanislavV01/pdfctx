@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 
+from .cards import build_card
 from .embed import Embedder
 from .outline import build_outline
 from .parse import SUPPORTED_SUFFIXES, docling_backend, ocr, parse_document
@@ -16,7 +17,7 @@ from .store import BlockRow, DocumentRow, SectionRow, Store
 from .units import make_units
 
 # Bump whenever parsing, outline or unit building changes, so existing indexes are rebuilt.
-INDEX_VERSION = 2
+INDEX_VERSION = 3  # 3: document cards
 
 
 def tokens(text: str) -> int:
@@ -28,6 +29,7 @@ class IndexOptions:
     contextual: bool = True
     table_rows: bool = True
     embedder: Embedder | None = None
+    card_file_name: bool = True  # document cards include the file name's words
 
     def digest(self) -> str:
         key = {
@@ -40,6 +42,8 @@ class IndexOptions:
         }
         if docling_backend.wanted():  # only then, so default indexes keep their hash
             key["parser"] = "docling"
+        if not self.card_file_name:
+            key["card_file_name"] = False
         return hashlib.sha256(json.dumps(key, sort_keys=True).encode()).hexdigest()[:16]
 
 
@@ -139,8 +143,13 @@ def index_file(store: Store, path: Path, options: IndexOptions, sha: str | None 
     vectors = None
     if options.embedder is not None and unit_rows:
         vectors = options.embedder.embed([f"{u[4]}\n{u[3]}".strip() for u in unit_rows])
+    card = (
+        build_card(parsed, sections, use_file_name=options.card_file_name) if parsed.status == "ok" else None
+    )
     store.upsert_document(row)
-    store.replace_contents(doc_id, section_rows, block_rows, unit_rows, vectors)
+    store.replace_contents(
+        doc_id, section_rows, block_rows, unit_rows, vectors, (card.text, card.years) if card else None
+    )
     return row
 
 

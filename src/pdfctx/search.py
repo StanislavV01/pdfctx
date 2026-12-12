@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
+from .cards import query_years
 from .embed import Embedder, Reranker
 from .errors import PdfctxError
 from .glossary import expand
@@ -111,6 +112,11 @@ class SearchConfig:
     page_boost: float = 1.0  # add this share of the best other match on the same page
     per_page_cap: int | None = 1  # at most this many results from one page
     glossary: bool = True  # expand finance terms into line-item words (glossary.py) for BM25
+    # Corpus scope (no doc_ids, more documents than route_docs): rank documents by their cards first.
+    route_docs: int = 3  # 0 = off
+    route_mode: str = "boost"  # "filter": search only the routed documents; "boost": favour them
+    route_weight: float = 1.0  # boost mode: a routed document's units score up to (1 + weight) ×
+    year_bonus: float = 1.0  # card score added when the document is about a year the query names
 
 
 @dataclass
@@ -162,6 +168,32 @@ def _dense(
         return [r[0] for r in scored[: cfg.k_candidates]]
 
 
+@dataclass
+class DocMatch:
+    doc_id: str
+    score: float  # 0..1, best first
+    years: list[int]
+    year_match: bool
+
+
+def route(store: Store, query: str, n: int, year_bonus: float = 1.0) -> list[DocMatch]:
+    """Documents most likely meant by a query, from their cards (title, file name, cover, years)."""
+    years = query_years(query)
+    q = fts_query(" ".join([query, *map(str, years)]))
+    if q is None:
+        return []
+    target = max(years) if years else None
+    out = []
+    for rank, (doc_id, _bm, doc_years) in enumerate(store.card_matches(q)):
+        hit = target is not None and target in doc_years
+        out.append(DocMatch(doc_id, 1.0 / (1 + rank) + (year_bonus if hit else 0.0), doc_years, hit))
+    out.sort(key=lambda m: -m.score)
+    top = out[0].score if out else 1.0
+    for m in out:
+        m.score = round(m.score / top, 4)
+    return out[:n]
+
+
 def search(
     store: Store,
     query: str,
@@ -177,9 +209,20 @@ def search(
     if cfg.rerank and reranker is None:
         raise PdfctxError("rerank needs a reranker")
 
+    prior: dict[str, float] = {}
+    if doc_ids is None and cfg.route_docs and store.count_documents() > cfg.route_docs:
+        routed = route(store, query, cfg.route_docs, cfg.year_bonus)
+        if routed and cfg.route_mode == "filter":
+            inner = replace(cfg, route_docs=0)
+            return search(store, query, [m.doc_id for m in routed], k, inner, embedder, reranker)
+        prior = {m.doc_id: m.score for m in routed}
+
     rankings: list[list[int]] = []
+    bm25_query = expand(query) if cfg.glossary else query
     if cfg.bm25:
-        rankings.append(_bm25(store, expand(query) if cfg.glossary else query, doc_ids, cfg))
+        rankings.append(_bm25(store, bm25_query, doc_ids, cfg))
+        if prior:  # the routed documents' own best units, which a corpus-wide top-k can miss
+            rankings.append(_bm25(store, bm25_query, list(prior), cfg))
     if cfg.vectors and embedder is not None:
         rankings.append(_dense(store, query, doc_ids, cfg, embedder))
 
@@ -192,6 +235,8 @@ def search(
     for rowid, u in units.items():
         if blocks[u.block_id].kind == "heading":
             fused[rowid] *= cfg.heading_weight
+        if prior:
+            fused[rowid] *= 1 + cfg.route_weight * prior.get(u.doc_id, 0.0)
     if cfg.page_boost:
         # Small-to-big: a block is stronger evidence when its page has other good matches. Use the best
         # other match (not the sum), so a page full of weak boilerplate matches cannot win.

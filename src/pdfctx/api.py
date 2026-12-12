@@ -207,6 +207,10 @@ def rest_router(
     def documents(lib: Library = dep) -> dict:
         return lib.list_documents()
 
+    @r.get("/documents/find")
+    def find_documents(q: str, k: int = 5, lib: Library = dep) -> dict:
+        return lib.find_documents(q, k)
+
     @r.get("/documents/{doc_id}/outline")
     def outline(doc_id: str, max_depth: int = 3, lib: Library = dep) -> dict:
         return lib.outline(doc_id, max_depth)

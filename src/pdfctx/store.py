@@ -37,6 +37,10 @@ CREATE VIRTUAL TABLE IF NOT EXISTS units_fts USING fts5(
   context, text, tokenize = 'unicode61 remove_diacritics 2'
 );
 CREATE TABLE IF NOT EXISTS vectors (unit_rowid INTEGER PRIMARY KEY, data BLOB NOT NULL);
+CREATE TABLE IF NOT EXISTS cards (
+  rowid INTEGER PRIMARY KEY, doc_id TEXT UNIQUE NOT NULL, text TEXT, years TEXT
+);
+CREATE VIRTUAL TABLE IF NOT EXISTS cards_fts USING fts5(text, tokenize = 'unicode61 remove_diacritics 2');
 CREATE TABLE IF NOT EXISTS audit (
   id INTEGER PRIMARY KEY, ts TEXT, client TEXT, tool TEXT, args TEXT, block_ids TEXT, doc_ids TEXT
 );
@@ -176,7 +180,10 @@ class Store:
         self.db.execute(
             "DELETE FROM vectors WHERE unit_rowid IN (SELECT rowid FROM units WHERE doc_id=?)", (doc_id,)
         )
-        for table in ("units", "blocks", "sections"):
+        self.db.execute(
+            "DELETE FROM cards_fts WHERE rowid IN (SELECT rowid FROM cards WHERE doc_id=?)", (doc_id,)
+        )
+        for table in ("units", "blocks", "sections", "cards"):
             self.db.execute(f"DELETE FROM {table} WHERE doc_id=?", (doc_id,))
 
     def replace_contents(
@@ -186,6 +193,7 @@ class Store:
         blocks: list[BlockRow],
         units: list[tuple[str, str, str, str, str, int]],  # id, block_id, kind, text, context, page
         vectors: list[list[float]] | None = None,
+        card: tuple[str, list[int]] | None = None,  # text, years
     ) -> None:
         """Atomically replace everything stored for a document."""
         with self._lock:
@@ -229,6 +237,14 @@ class Store:
                     )
                     if vectors is not None:
                         self.db.execute("INSERT INTO vectors VALUES (?,?)", (rowid, pack_vector(vectors[n])))
+                if card is not None:
+                    cur = self.db.execute(
+                        "INSERT INTO cards (doc_id, text, years) VALUES (?,?,?)",
+                        (doc_id, card[0], json.dumps(card[1])),
+                    )
+                    self.db.execute(
+                        "INSERT INTO cards_fts (rowid, text) VALUES (?,?)", (cur.lastrowid, card[0])
+                    )
                 self.db.execute("COMMIT")
             except Exception:
                 self.db.execute("ROLLBACK")
@@ -284,6 +300,21 @@ class Store:
     @staticmethod
     def _unit(r) -> UnitRow:
         return UnitRow(**dict(r))
+
+    def card_matches(self, fts: str, limit: int = 50) -> list[tuple[str, float, list[int]]]:
+        """Documents whose card matches an FTS query: (doc_id, bm25 — lower is better, years)."""
+        sql = (
+            "SELECT c.doc_id, bm25(cards_fts) AS s, c.years FROM cards_fts JOIN cards c "
+            "ON c.rowid = cards_fts.rowid WHERE cards_fts MATCH ? ORDER BY s LIMIT ?"
+        )
+        return [(r[0], r[1], json.loads(r[2] or "[]")) for r in self.db.execute(sql, (fts, limit))]
+
+    def card_for(self, doc_id: str) -> tuple[str, list[int]] | None:
+        r = self.db.execute("SELECT text, years FROM cards WHERE doc_id=?", (doc_id,)).fetchone()
+        return (r[0], json.loads(r[1] or "[]")) if r else None
+
+    def count_documents(self, status: str = "ok") -> int:
+        return self.db.execute("SELECT COUNT(*) FROM documents WHERE status=?", (status,)).fetchone()[0]
 
     def list_documents(self) -> list[DocumentRow]:
         return [self._doc(r) for r in self.db.execute("SELECT * FROM documents ORDER BY path")]

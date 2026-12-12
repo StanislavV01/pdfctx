@@ -18,7 +18,8 @@ INSTRUCTIONS = """pdfctx gives you structured, citable access to the user's docu
 (PDF, Word, PowerPoint, HTML, Markdown, text).
 
 How to work:
-1. Unknown documents: call list_documents, then outline(doc_id) to see the section tree.
+1. Unknown documents: call list_documents, then outline(doc_id) to see the section tree. With many
+   similar documents, call find_documents(question) to pick the right ones before searching.
 2. A question about a specific topic: call search(query) for the best blocks (paragraphs, tables
    and individual table rows with their column headers), or context_pack(query, budget_tokens)
    to get the best evidence that fits a token budget in one call.
@@ -45,6 +46,7 @@ def _errors_as_tool_errors(fn: Callable[..., Any]) -> Callable[..., Any]:
 
 TOOLS = [
     "list_documents",
+    "find_documents",
     "outline",
     "read_section",
     "search",
@@ -74,6 +76,14 @@ def build_server(lib: Library | LibraryResolver) -> MCPServer:
         """List every indexed document with its id, title, page count and status (ok, no_text,
         encrypted, failed). Start here when you do not know which documents exist."""
         return resolve(ctx).list_documents()
+
+    @tool
+    @_errors_as_tool_errors
+    def find_documents(ctx: Context, query: str, k: int = 5) -> dict[str, Any]:
+        """Which documents a question is about, ranked from their title, file name, cover page and the
+        years they cover. Use it first when there are many similar documents (reports of several
+        companies or years), then pass the right doc_ids to search, outline or context_pack."""
+        return resolve(ctx).find_documents(query, k)
 
     @tool
     @_errors_as_tool_errors

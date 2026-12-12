@@ -128,13 +128,18 @@ def run(
     from bench.systems import make_system
 
     ensure_data(bench_dir)
-    questions = select(load(bench_dir), split)
+    every = load(bench_dir)
+    questions = select(every, split)
     questions = questions[:limit] if limit else questions
-    pdfs = sorted({bench_dir / "pdfs" / f"{q.doc_name}.pdf" for q in questions})
+    # The split selects questions, never documents to search: corpus scope always searches every filing.
+    pdfs = sorted(
+        {bench_dir / "pdfs" / f"{q.doc_name}.pdf" for q in (questions if scope == "doc" else every)}
+    )
     RESULTS.mkdir(exist_ok=True)
     reports = []
     for name in system_names:
         system = make_system(name, bench_dir)
+        name = getattr(system, "name", name)  # includes any PDFCTX_BENCH_* overrides
         t0 = time.time()
         try:
             system.prepare(pdfs)

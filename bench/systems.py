@@ -132,7 +132,31 @@ def _installed(dist: str) -> bool:
         return False
 
 
+def _overrides() -> tuple[dict, dict]:
+    """PDFCTX_BENCH_SEARCH / PDFCTX_BENCH_INDEX: JSON overrides of SearchConfig / IndexOptions fields,
+    for trying a setting without a new system name (tune split only; see bench/README.md)."""
+    import json
+    import os
+
+    return (
+        json.loads(os.environ.get("PDFCTX_BENCH_SEARCH", "{}")),
+        json.loads(os.environ.get("PDFCTX_BENCH_INDEX", "{}")),
+    )
+
+
 def make_system(name: str, bench_dir: Path) -> System:
+    system = _make_system(name, bench_dir)
+    search_over, index_over = _overrides()
+    if isinstance(system, PdfctxSystem) and (search_over or index_over):
+        import dataclasses
+
+        system.config = dataclasses.replace(system.config, **search_over)
+        system.options = dataclasses.replace(system.options, **index_over)
+        system.name = f"{name}+" + ",".join(f"{k}={v}" for k, v in {**search_over, **index_over}.items())
+    return system
+
+
+def _make_system(name: str, bench_dir: Path) -> System:
     index_dir = bench_dir / "indexes"
     match name:
         case "baseline":
