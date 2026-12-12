@@ -168,6 +168,20 @@ def _dense(
         return [r[0] for r in scored[: cfg.k_candidates]]
 
 
+PAGED = (".pdf", ".pptx")  # formats whose pages are real; the rest group "pages" by section
+
+
+def _place_key(store: Store, units: dict, blocks: dict) -> dict[int, tuple[str, object]]:
+    """Where a unit sits, for the per-page cap and the page boost: its page in paged formats, its
+    section elsewhere (a Markdown or Word file is mostly one "page", which would allow one result)."""
+    paths = store.paths_by_ids({u.doc_id for u in units.values()})
+    out: dict[int, tuple[str, object]] = {}
+    for r, u in units.items():
+        paged = paths.get(u.doc_id, ".pdf").lower().endswith(PAGED)
+        out[r] = (u.doc_id, u.page if paged else blocks[u.block_id].section_id)
+    return out
+
+
 @dataclass
 class DocMatch:
     doc_id: str
@@ -237,16 +251,17 @@ def search(
             fused[rowid] *= cfg.heading_weight
         if prior:
             fused[rowid] *= 1 + cfg.route_weight * prior.get(u.doc_id, 0.0)
+    place = _place_key(store, units, blocks)
     if cfg.page_boost:
         # Small-to-big: a block is stronger evidence when its page has other good matches. Use the best
         # other match (not the sum), so a page full of weak boilerplate matches cannot win.
-        by_page: dict[tuple[str, int], list[float]] = {}
-        for rowid, u in units.items():
-            by_page.setdefault((u.doc_id, u.page), []).append(fused[rowid])
+        by_page: dict[tuple[str, object], list[float]] = {}
+        for rowid in units:
+            by_page.setdefault(place[rowid], []).append(fused[rowid])
         top2 = {k: sorted(v, reverse=True)[:2] for k, v in by_page.items()}
 
         def best_other(r: int) -> float:
-            best = top2[(units[r].doc_id, units[r].page)]
+            best = top2[place[r]]
             return (
                 best[1]
                 if best[0] == fused[r] and len(best) > 1
@@ -274,14 +289,14 @@ def search(
 
     hits: list[Hit] = []
     seen_blocks: set[str] = set()
-    per_page: dict[tuple[str, int], int] = {}
+    per_page: dict[tuple[str, object], int] = {}
     for r in ordered:
         u = units[r]
         if u.block_id in seen_blocks:
             continue
-        if cfg.per_page_cap is not None and per_page.get((u.doc_id, u.page), 0) >= cfg.per_page_cap:
+        if cfg.per_page_cap is not None and per_page.get(place[r], 0) >= cfg.per_page_cap:
             continue
-        per_page[(u.doc_id, u.page)] = per_page.get((u.doc_id, u.page), 0) + 1
+        per_page[place[r]] = per_page.get(place[r], 0) + 1
         seen_blocks.add(u.block_id)
         score = round(fused[r], 6)
         if u.kind == "table" and u.block_id in best_row:

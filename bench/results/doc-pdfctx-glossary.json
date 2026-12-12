@@ -10,9 +10,9 @@
   "page_recall@10": 0.6733,
   "mrr@10": 0.3322,
   "tokens@5": 419.0067,
-  "latency_p50_ms": 39.5567
+  "latency_p50_ms": 40.0692
  },
- "prepare_s": 0.1,
+ "prepare_s": 0.2,
  "version": "0.2.0",
  "financebench_commit": "cc39aeb4afdf33909ee1412188bf89035950c2eb",
  "date": "2026-12-12",
