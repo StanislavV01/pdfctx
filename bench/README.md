@@ -1,4 +1,17 @@
-# Benchmark: FinanceBench retrieval
+# Benchmarks
+
+Three runners, all writing JSON with per-question detail to `bench/results/`:
+
+| runner | measures | needs |
+|---|---|---|
+| `python -m bench.financebench` | FinanceBench evidence-page recall, tokens, latency | nothing (data downloads from GitHub) |
+| `python -m bench.answers` | FinanceBench answer accuracy: same answering model for every system, graded by a second model | `ANTHROPIC_API_KEY` |
+| `python -m bench.legalbench` | LegalBench-RAG character-level precision and recall at k (official protocol, mini sample) | the authors' data in `~/.cache/pdfctx-bench/legalbenchrag` |
+
+The `Answer and legal benchmarks` workflow runs the last two on GitHub (add the `ANTHROPIC_API_KEY`
+secret first). Use `--split tune` while changing defaults and `--split test` once a change is frozen.
+
+## FinanceBench retrieval
 
 [FinanceBench](https://github.com/patronus-ai/financebench) (open set) has 150 questions about 84
 SEC filings. Each question is annotated with the page(s) that contain the evidence, so retrieval

@@ -367,6 +367,13 @@ class Store:
             r["id"]: self._block(r) for r in self.db.execute(f"SELECT * FROM blocks WHERE id IN ({q})", ids)
         }
 
+    def paths_by_ids(self, doc_ids: Iterable[str]) -> dict[str, str]:
+        ids = list(doc_ids)
+        if not ids:
+            return {}
+        q = ",".join("?" * len(ids))
+        return {r[0]: r[1] for r in self.db.execute(f"SELECT id, path FROM documents WHERE id IN ({q})", ids)}
+
     def get_unit(self, unit_id: str) -> UnitRow:
         return self._unit(self._one("SELECT * FROM units WHERE id=?", (unit_id,), "unit", unit_id))
 

@@ -248,12 +248,12 @@ def ask_document(
     return {"answer": answer, "citations": cited, "chunks_read": len(chunks), "chunks_with_notes": len(kept)}
 
 
-def anthropic_llm() -> LLM | None:
-    """A model for ask_document from ANTHROPIC_API_KEY (and PDFCTX_LLM_MODEL), else None."""
+def anthropic_llm(model: str | None = None) -> LLM | None:
+    """A model for ask_document from ANTHROPIC_API_KEY (model: argument, else PDFCTX_LLM_MODEL), else None."""
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     if not key:
         return None
-    model = os.environ.get("PDFCTX_LLM_MODEL", "claude-haiku-5-5")
+    model = model or os.environ.get("PDFCTX_LLM_MODEL", "claude-haiku-5-5")
 
     def call(system: str, user: str, max_tokens: int) -> str:
         body = json.dumps(

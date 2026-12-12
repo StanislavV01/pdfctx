@@ -178,3 +178,17 @@ def test_docling_documents_map_to_blocks_with_pages_and_top_left_boxes(tmp_path)
     assert term.page == 3 and term.bbox == (72.0, 292.0, 300.0, 312.0)
     sections, _ = build_outline(parsed)
     assert [(s.title, s.level) for s in sections] == [(REPORT_TITLE, 1), ("2 Results", 2), ("3 Risks", 2)]
+
+
+def test_unpaged_formats_return_several_results_per_document(tmp_path):
+    md = tmp_path / "policy.md"
+    md.write_text(
+        "# Policy\n\n## Travel\n\nThe notice period for travel requests is ten days.\n\n"
+        "## Leave\n\nThe notice period for annual leave is thirty days.\n\n"
+        "## Exit\n\nThe notice period for resignations is sixty days.\n"
+    )
+    lib = Library(tmp_path / "i.db", roots=[md])
+    hits = lib.search("notice period", k=5)["results"]
+    assert (
+        len({h["block_id"] for h in hits if h["kind"] == "paragraph"}) == 3
+    )  # one per section, not one per file

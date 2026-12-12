@@ -1,0 +1,78 @@
+name: Answer and legal benchmarks
+
+# Runs where this repository's sandboxed development cannot: it needs a model key for answers and
+# the LegalBench-RAG download. Results are pushed to the bench-results branch and uploaded.
+#
+# Setup: add the repository secret ANTHROPIC_API_KEY (used only by the answers job).
+
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: answers, legal or both
+        default: both
+      systems:
+        description: answer systems
+        default: page-bm25,pdfctx,full-doc,pdfctx-read
+      split:
+        description: all, tune or test
+        default: test
+      limit:
+        description: questions (empty = all in the split)
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  answers:
+    if: inputs.run != 'legal'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/pdfctx-bench
+          key: financebench-cc39aeb-${{ hashFiles('src/**/*.py') }}
+          restore-keys: financebench-cc39aeb-
+      - run: pip install -e ".[dev]"
+      - name: FinanceBench answers
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          limit=""; [ -n "${{ inputs.limit }}" ] && limit="--limit ${{ inputs.limit }}"
+          python -m bench.answers --systems "${{ inputs.systems }}" --split "${{ inputs.split }}" $limit | tee answers-table.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: answers
+          path: |
+            bench/results/answers-*.json
+            answers-table.md
+
+  legal:
+    if: inputs.run != 'answers'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - name: LegalBench-RAG data (the authors' download link)
+        run: |
+          mkdir -p /tmp/lbr ~/.cache/pdfctx-bench/legalbenchrag
+          curl -sSfL -o /tmp/lbr/data.zip \
+            "https://www.dropbox.com/scl/fo/r7xfa5i3hdsbxex1w6amw/AID389Olvtm-ZLTKAPrw6k4?rlkey=5n8zrbk4c08lbit3iiexofmwg&dl=1"
+          cd /tmp/lbr && unzip -q data.zip -x / || true
+          src=$(dirname "$(find /tmp/lbr -type d -name benchmarks | head -1)")
+          cp -r "$src/benchmarks" "$src/corpus" ~/.cache/pdfctx-bench/legalbenchrag/
+      - run: python -m bench.legalbench | tee legal-table.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: legal
+          path: bench/results/legalbenchrag-*.json
