@@ -1,13 +1,13 @@
 ---
 name: pdfctx
-description: Use when a question needs facts from PDFs in the project (reports, filings, contracts, papers, manuals), especially long ones. Reads only the parts that matter through the pdfctx tools and cites page and box, instead of loading whole files.
+description: Use when a question needs facts from documents in the project (PDF, Word, PowerPoint, HTML, Markdown: reports, filings, contracts, decks, papers, manuals), especially long ones. Reads only the parts that matter through the pdfctx tools and cites the page, instead of loading whole files.
 ---
 
-# Reading long PDFs with pdfctx
+# Reading long documents with pdfctx
 
-The pdfctx tools index every PDF in the project folder and let you read them the way an analyst
+The pdfctx tools index every PDF, Word, PowerPoint, HTML and Markdown file in the project folder and let you read them the way an analyst
 does: look at the structure, jump to the right place, read the exact table row, cite it.
-Never load a whole PDF into context when these tools can answer.
+Never load a whole document into context when these tools can answer.
 
 ## Workflow
 

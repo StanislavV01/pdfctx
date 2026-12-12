@@ -1,7 +1,7 @@
 {
   "name": "pdfctx",
   "version": "0.2.0",
-  "description": "Read long PDFs without loading them whole: outline, search, table rows and page-and-box citations, all local.",
+  "description": "Read long documents (PDF, Word, PowerPoint, HTML, Markdown) without loading them whole: outline, search, table rows and page-and-box citations, all local.",
   "author": {
     "name": "Stanislav Verbytskyi",
     "url": "https://github.com/StanislavV01"

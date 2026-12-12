@@ -14,7 +14,8 @@ from . import __version__
 from .errors import PdfctxError
 from .library import Library
 
-INSTRUCTIONS = """pdfctx gives you structured, citable access to the user's PDF documents.
+INSTRUCTIONS = """pdfctx gives you structured, citable access to the user's documents
+(PDF, Word, PowerPoint, HTML, Markdown, text).
 
 How to work:
 1. Unknown documents: call list_documents, then outline(doc_id) to see the section tree.
@@ -70,8 +71,8 @@ def build_server(lib: Library | LibraryResolver) -> MCPServer:
     @tool
     @_errors_as_tool_errors
     def list_documents(ctx: Context) -> dict[str, Any]:
-        """List every indexed PDF with its id, title, page count and status (ok, no_text, encrypted, failed).
-        Start here when you do not know which documents exist."""
+        """List every indexed document with its id, title, page count and status (ok, no_text,
+        encrypted, failed). Start here when you do not know which documents exist."""
         return resolve(ctx).list_documents()
 
     @tool
@@ -118,7 +119,8 @@ def build_server(lib: Library | LibraryResolver) -> MCPServer:
     @tool
     @_errors_as_tool_errors
     def cite(ctx: Context, block_id: str) -> dict[str, Any]:
-        """Exact citation for a block: document, file, page, bounding box (PDF points, top-left origin),
+        """Exact citation for a block: document, file, page, bounding box (points, top-left origin; zero for
+        formats without layout: Word, HTML, Markdown),
         section path and the verbatim text. Use it to give the user a verifiable source."""
         return resolve(ctx).cite(block_id)
 

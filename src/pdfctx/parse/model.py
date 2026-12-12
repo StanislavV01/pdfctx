@@ -70,6 +70,7 @@ class RawBlock:
     rows: list[list[str]] | None = None  # table data rows: [label, v1, v2, ...]
     caption: str = ""  # table title/units lines above the header
     lead_in: str = ""  # sentence right above the table
+    level: int = 0  # heading level when the format states it (DOCX, HTML, Markdown); 0 = infer from size
 
 
 @dataclass

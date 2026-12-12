@@ -1,4 +1,4 @@
-"""Section tree from PDF bookmarks, or from detected headings when a PDF has none."""
+"""Section tree from PDF bookmarks, from heading levels a format states, or from detected headings."""
 
 from __future__ import annotations
 
@@ -71,7 +71,7 @@ def _from_headings(doc: ParsedDoc) -> tuple[list[Section], list[int | None]]:
     heads = [b for b in doc.blocks if b.kind == "heading"]
     sizes = sorted({round(b.size * 2) / 2 for b in heads}, reverse=True)
     size_rank = {s: i + 1 for i, s in enumerate(sizes)}
-    items = [(_heading_level(b.text, b.size, size_rank), b.text, b.page) for b in heads]
+    items = [(b.level or _heading_level(b.text, b.size, size_rank), b.text, b.page) for b in heads]
     sections = _with_parents(items)
     assign: list[int | None] = []
     current: int | None = None

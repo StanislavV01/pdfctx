@@ -253,6 +253,8 @@ def rest_router(
             raise PdfctxError("scale must be between 0.25 and 4")
         if not 1 <= page <= doc.pages:
             raise PdfctxError(f"page must be between 1 and {doc.pages}")
+        if not doc.path.lower().endswith(".pdf"):
+            raise HttpError(404, "page images are available for PDFs only")
         with PDFIUM_LOCK:
             pdf = pdfium.PdfDocument(doc.path)
             try:

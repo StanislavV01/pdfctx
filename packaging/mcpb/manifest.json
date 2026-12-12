@@ -3,8 +3,8 @@
   "name": "pdfctx",
   "display_name": "pdfctx",
   "version": "0.2.0",
-  "description": "Read long PDFs without loading them whole: outline, search, table rows and page-and-box citations.",
-  "long_description": "pdfctx indexes a folder of PDFs on your machine into a section tree of paragraphs and tables, with the page and bounding box of every block. Claude can then open the outline, search, read whole sections or single table rows, and cite the exact page. Nothing leaves your computer.",
+  "description": "Read long documents without loading them whole: outline, search, table rows and page-and-box citations.",
+  "long_description": "pdfctx indexes a folder of PDFs, Word, PowerPoint, HTML and Markdown files on your machine into a section tree of paragraphs and tables, with the page and bounding box of every block. Claude can then open the outline, search, read whole sections or single table rows, and cite the exact page. Nothing leaves your computer.",
   "author": {
     "name": "Stanislav Verbytskyi",
     "url": "https://github.com/StanislavV01"
@@ -27,12 +27,12 @@
     "folder": {
       "type": "directory",
       "title": "Documents folder",
-      "description": "The folder of PDFs Claude may read. It is indexed on start and re-indexed when files change.",
+      "description": "The folder of documents Claude may read. It is indexed on start and re-indexed when files change.",
       "required": true
     }
   },
   "tools": [
-    { "name": "list_documents", "description": "Indexed PDFs and whether each parsed" },
+    { "name": "list_documents", "description": "Indexed documents and whether each parsed" },
     { "name": "outline", "description": "A document's section tree with ids and pages" },
     { "name": "read_section", "description": "A whole section in reading order, within a token limit" },
     { "name": "search", "description": "Paragraphs, tables or table rows with page, box and section" },
