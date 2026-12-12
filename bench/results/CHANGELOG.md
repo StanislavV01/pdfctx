@@ -201,3 +201,26 @@ with the question; 11 of them are not in the top 100. See docs/PLAN.md.
 **LegalBench-RAG (not tuned on, run in CI on the branch):** recall@1 0.423 → 0.479, @8 0.578 → 0.581,
 @32 0.688 → 0.690, precision@32 0.010 → 0.032, latency p50 35 → 14 ms. Contracts name their parties, so
 name-aware routing and auto filtering carry over.
+
+## v0.4: section intent for open-ended questions
+
+v0.3's remaining misses were mostly open-ended questions (legal proceedings, acquisitions, customers,
+geographies, risk) whose answer shares few words with the question. `intents.py` maps a question's
+intent to the headings that answer it in any filing (the standard 10-K items and note titles:
+"Legal Proceedings", "Commitments and Contingencies", "Business Combinations", "Risk Factors",
+"Executive Officers"…) and favours units under those headings (`section_boost`).
+
+| section_boost (tune) | corpus R@10 | doc R@10 | corpus R@1 |
+|---|---|---|---|
+| 0 (v0.3) | 0.783 | 0.904 | 0.386 |
+| 0.5 | 0.807 | 0.916 | 0.373 |
+| **1.0** | **0.807** | **0.916** | 0.361 |
+| 2.0 | 0.819 | 0.928 | 0.361 |
+
+1.0 kept, matching statement_boost. **Test** (67): corpus R@10 0.627 → 0.702, doc 0.672 → 0.746;
+all 150: corpus 0.713 → 0.760, doc 0.800 → 0.840. Corpus R@1 dips by one question (0.194 → 0.179).
+
+Caveat: the categories of the held-out misses (legal, acquisitions, customers) were seen while
+diagnosing v0.3, so this test number is not as clean as v0.3's. The map follows the 10-K item list,
+not those questions, and LegalBench-RAG (never tuned on) is unchanged (recall@1 0.479, @32 0.690):
+contract questions rarely carry these intents, so it confirms no harm rather than a gain.

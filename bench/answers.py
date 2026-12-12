@@ -135,8 +135,10 @@ class Contexts:
 
 
 def final_answer(text: str) -> str:
+    """The text after the last "Answer:" line; empty when there is none, so callers grade the whole answer
+    (a system that answers in free form must not be judged on its last line, often a citation)."""
     m = re.findall(r"answer:\s*(.+)", text, re.I)
-    return m[-1].strip() if m else text.strip().splitlines()[-1] if text.strip() else ""
+    return m[-1].strip() if m else ""
 
 
 def grade(grader: LLM, q: Question, candidate: str) -> tuple[bool, str]:

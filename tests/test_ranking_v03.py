@@ -177,3 +177,38 @@ def test_route_caches_belong_to_their_store(tmp_path):
         assert top[0].named == 1.0
         lib.store.close()
         del lib
+
+
+def test_question_intents_and_section_paths():
+    from pdfctx.intents import question_intents, section_path, section_pattern
+
+    assert question_intents("Has Boeing reported any ongoing legal battles?") == ["legal"]
+    assert question_intents("What are major acquisitions that Amcor has done?") == ["acquisitions"]
+    assert question_intents("Is Pfizer spinning off a business?") == ["divestiture"]
+    assert question_intents("What is Amcor's year end net AR?") == []
+    rx = section_pattern(["legal"])
+    assert rx.search(
+        section_path("3M 10-K › Item 1. Financial Statements › NOTE 14. Commitments and Contingencies")
+    )
+    assert not rx.search(
+        section_path("Legal Services Inc annual report › Item 7. MD&A")
+    )  # title is not a section
+
+
+def test_open_ended_question_lands_in_the_section_that_answers_it(tmp_path):
+    folder = tmp_path / "f"
+    folder.mkdir()
+    (folder / "k.md").write_text(
+        "# Annual report\n\n## Item 1A. Risk Factors\n\n"
+        "The company is involved in price competition.\n\n"
+        "## Item 3. Legal Proceedings\n\n"
+        "The company is involved in several class actions alleging defects in products sold in several "
+        "states between 2019 and 2022, and in related claims by distributors.\n"
+    )
+    lib = Library(tmp_path / "i.db", roots=[folder])
+    lib.refresh(force=True)
+    q = "Is the company involved in any lawsuits?"  # no word of the answer, only its intent
+    on = search(lib.store, q, k=1, config=SearchConfig(section_boost=1.0))[0]
+    off = search(lib.store, q, k=1, config=SearchConfig(section_boost=0.0))[0]
+    assert "class actions" in lib.cite(on.block_id)["text"]
+    assert "class actions" not in lib.cite(off.block_id)["text"]

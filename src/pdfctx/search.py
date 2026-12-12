@@ -9,6 +9,7 @@ from .cards import NameIndex, name_terms, query_years
 from .embed import Embedder, Reranker
 from .errors import PdfctxError
 from .glossary import expand
+from .intents import question_intents, section_path, section_pattern
 from .statements import page_kinds, query_kinds
 from .store import Store
 from .trace import Trace, emit
@@ -125,6 +126,9 @@ class SearchConfig:
     # Line-item questions: favour pages that hold the balance sheet, income or cash flow statement the
     # question's items live on, × (1 + this). 0 = off. See statements.py.
     statement_boost: float = 1.0
+    # Open-ended questions (legal, acquisitions, customers…): favour units under the headings that answer
+    # them, × (1 + this). 0 = off. See intents.py.
+    section_boost: float = 1.0
     name_bonus: float = 2.0  # card score added × share of the query's name words found on the card
     # "bm25": with one ranking (no vectors), score by BM25 strength relative to the best match, so a
     # passage that matches every word beats two weak matches on one page. "rrf": rank positions only.
@@ -372,6 +376,15 @@ def _search(
                 fused[rowid] *= 1 + cfg.statement_boost
                 boosted += 1
         tr.note(statements=",".join(sorted(wanted)), statement_units=boosted)
+    intents = question_intents(query) if cfg.section_boost else []
+    sections = section_pattern(intents)
+    if sections is not None:
+        matched = 0
+        for rowid, u in units.items():
+            if sections.search(section_path(u.context)):
+                fused[rowid] *= 1 + cfg.section_boost
+                matched += 1
+        tr.note(intents=",".join(intents), section_units=matched)
     with tr.stage("place"):
         place = _place_key(store, units, blocks)
     if cfg.page_boost:

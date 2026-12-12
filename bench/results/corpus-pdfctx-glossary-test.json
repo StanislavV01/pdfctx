@@ -4,15 +4,15 @@
  "split": "test",
  "questions": 67,
  "metrics": {
-  "page_recall@1": 0.194,
-  "page_recall@3": 0.4328,
-  "page_recall@5": 0.5224,
-  "page_recall@10": 0.6269,
-  "mrr@10": 0.3345,
-  "tokens@5": 306.7015,
-  "latency_p50_ms": 53.1728
+  "page_recall@1": 0.1791,
+  "page_recall@3": 0.4478,
+  "page_recall@5": 0.5821,
+  "page_recall@10": 0.7015,
+  "mrr@10": 0.3466,
+  "tokens@5": 305.3134,
+  "latency_p50_ms": 64.9387
  },
- "prepare_s": 0.1,
+ "prepare_s": 0.2,
  "version": "0.2.0",
  "financebench_commit": "cc39aeb4afdf33909ee1412188bf89035950c2eb",
  "date": "2026-12-12",
@@ -112,16 +112,16 @@
   {
    "id": "financebench_id_01079",
    "kind": "domain-relevant",
-   "rank": null,
+   "rank": 7,
    "evidence": [
     64
    ],
    "top_pages": [
+    14,
     13,
     8,
     2,
-    9,
-    16
+    9
    ]
   },
   {
@@ -132,11 +132,11 @@
     5
    ],
    "top_pages": [
+    34,
     6,
     44,
     54,
-    40,
-    47
+    40
    ]
   },
   {
@@ -262,16 +262,16 @@
   {
    "id": "financebench_id_00476",
    "kind": "domain-relevant",
-   "rank": 4,
+   "rank": null,
    "evidence": [
     1
    ],
    "top_pages": [
-    92,
-    150,
-    253,
-    1,
-    65
+    65,
+    68,
+    125,
+    126,
+    69
    ]
   },
   {
@@ -282,11 +282,11 @@
     155
    ],
    "top_pages": [
-    252,
-    253,
-    150,
-    65,
-    153
+    153,
+    4,
+    5,
+    7,
+    157
    ]
   },
   {
@@ -322,16 +322,16 @@
   {
    "id": "financebench_id_01351",
    "kind": "domain-relevant",
-   "rank": 3,
+   "rank": 5,
    "evidence": [
     44
    ],
    "top_pages": [
     146,
+    148,
     102,
-    44,
-    150,
-    189
+    147,
+    44
    ]
   },
   {
@@ -357,26 +357,26 @@
     45
    ],
    "top_pages": [
+    103,
+    107,
     7,
-    5,
-    29,
-    252,
-    253
+    152,
+    108
    ]
   },
   {
    "id": "financebench_id_05718",
    "kind": "metrics-generated",
-   "rank": 1,
+   "rank": 2,
    "evidence": [
     86
    ],
    "top_pages": [
+    106,
     86,
     50,
     87,
-    145,
-    135
+    140
    ]
   },
   {
@@ -451,8 +451,8 @@
     41,
     68,
     92,
-    91,
-    63
+    61,
+    91
    ]
   },
   {
@@ -473,16 +473,16 @@
   {
    "id": "financebench_id_01091",
    "kind": "domain-relevant",
-   "rank": null,
+   "rank": 1,
    "evidence": [
     113
    ],
    "top_pages": [
+    113,
     149,
     145,
     185,
-    5,
-    175
+    20
    ]
   },
   {
@@ -510,11 +510,11 @@
     14
    ],
    "top_pages": [
+    83,
     3,
+    115,
     185,
-    19,
-    145,
-    1
+    116
    ]
   },
   {
@@ -525,11 +525,11 @@
     8
    ],
    "top_pages": [
-    3,
-    122,
-    3,
-    123,
-    130
+    56,
+    74,
+    12,
+    9,
+    84
    ]
   },
   {
@@ -550,16 +550,16 @@
   {
    "id": "financebench_id_00585",
    "kind": "novel-generated",
-   "rank": 1,
+   "rank": 2,
    "evidence": [
     55
    ],
    "top_pages": [
-    55,
-    24,
-    56,
     77,
-    79
+    55,
+    79,
+    76,
+    67
    ]
   },
   {
@@ -581,16 +581,16 @@
   {
    "id": "financebench_id_01346",
    "kind": "domain-relevant",
-   "rank": 2,
+   "rank": 4,
    "evidence": [
     24
    ],
    "top_pages": [
+    26,
+    77,
     58,
     24,
-    32,
-    59,
-    26
+    79
    ]
   },
   {
@@ -641,16 +641,16 @@
   {
    "id": "financebench_id_03471",
    "kind": "metrics-generated",
-   "rank": 1,
+   "rank": 3,
    "evidence": [
     50
    ],
    "top_pages": [
+    30,
+    74,
     50,
     46,
-    30,
-    17,
-    8
+    29
    ]
   },
   {
@@ -718,16 +718,16 @@
   {
    "id": "financebench_id_00552",
    "kind": "domain-relevant",
-   "rank": 3,
+   "rank": 4,
    "evidence": [
     60
    ],
    "top_pages": [
     87,
     66,
+    74,
     60,
-    96,
-    86
+    51
    ]
   },
   {
@@ -765,32 +765,32 @@
   {
    "id": "financebench_id_01009",
    "kind": "domain-relevant",
-   "rank": null,
+   "rank": 2,
    "evidence": [
     4,
     5
    ],
    "top_pages": [
+    6,
+    4,
     44,
-    109,
-    72,
-    43,
-    40
+    5,
+    109
    ]
   },
   {
    "id": "financebench_id_00735",
    "kind": "domain-relevant",
-   "rank": null,
+   "rank": 1,
    "evidence": [
     26
    ],
    "top_pages": [
+    26,
     37,
     1,
     25,
-    23,
-    24
+    23
    ]
   },
   {
@@ -873,7 +873,7 @@
   {
    "id": "financebench_id_02416",
    "kind": "novel-generated",
-   "rank": null,
+   "rank": 3,
    "evidence": [
     70,
     71
@@ -881,9 +881,9 @@
    "top_pages": [
     37,
     106,
+    70,
     31,
-    10,
-    28
+    10
    ]
   },
   {
@@ -919,16 +919,16 @@
   {
    "id": "financebench_id_00605",
    "kind": "novel-generated",
-   "rank": 7,
+   "rank": 9,
    "evidence": [
     3
    ],
    "top_pages": [
     8,
+    78,
+    43,
     7,
-    90,
-    32,
-    9
+    90
    ]
   },
   {
@@ -980,16 +980,16 @@
   {
    "id": "financebench_id_00566",
    "kind": "domain-relevant",
-   "rank": null,
+   "rank": 4,
    "evidence": [
     77
    ],
    "top_pages": [
     75,
     56,
-    105,
-    52,
-    100
+    78,
+    77,
+    105
    ]
   },
   {
