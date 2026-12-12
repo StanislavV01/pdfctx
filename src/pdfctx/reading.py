@@ -297,8 +297,9 @@ def _post(url: str, headers: dict, body: dict, *, sleep: Callable[[float], None]
             with urllib.request.urlopen(req, timeout=180) as resp:
                 return json.loads(resp.read())
         except urllib.error.HTTPError as err:
-            if err.code not in RETRY_STATUS or attempt == MAX_ATTEMPTS - 1:
-                detail = err.read()[:500].decode("utf-8", "replace") if err.fp else ""
+            detail = err.read()[:500].decode("utf-8", "replace") if err.fp else ""
+            out_of_credit = "insufficient_quota" in detail or "credit_balance" in detail
+            if err.code not in RETRY_STATUS or out_of_credit or attempt == MAX_ATTEMPTS - 1:
                 raise PdfctxError(f"model API returned HTTP {err.code}: {detail}") from err
             sleep(_retry_after(err, attempt))
     raise AssertionError("unreachable")

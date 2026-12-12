@@ -18,23 +18,27 @@ The work arrives as stacked pull requests; merge them in order into `main`:
 
 Numbers in the announcement must come from runs anyone can repeat.
 
-- [ ] **(you)** Add the repository secret `ANTHROPIC_API_KEY` or `OPENAI_API_KEY`.
-- [ ] Run **Actions → Answer and legal benchmarks** with `run=both`, `split=test`.
-- [ ] Copy the answer table and the LegalBench-RAG recall@k into the README results section, with the
+- [x] **(you)** Add the repository secret `ANTHROPIC_API_KEY` or `OPENAI_API_KEY`.
+- [x] Run **Actions → Answer and legal benchmarks** with `run=both`, `split=test`. (2026-12-12: page-bm25,
+      pdfctx and LegalBench done; `full-doc` and `pdfctx-read` stopped when the OpenAI account ran out of
+      credits. Add credits, then rerun with `run=answers`, `systems=full-doc,pdfctx-read`.)
+- [x] Copy the answer table and the LegalBench-RAG recall@k into the README results section, with the
       date and the models used. Report losses as plainly as wins.
-- [ ] If `pdfctx` does not beat `page-bm25` on answer accuracy at the same budget, do not launch on
-      accuracy: lead with cost and latency at equal accuracy, or fix first.
+- [x] If `pdfctx` does not beat `page-bm25` on answer accuracy at the same budget, do not launch on
+      accuracy: lead with cost and latency at equal accuracy, or fix first. (Result: 0.313 vs 0.269 on
+      67 questions, not significant, so the launch leads with retrieval and token cost, not accuracy.)
 
 ## 3. Release
 
-- [ ] **(you)** pypi.org → Your projects → Publishing → add a trusted publisher: project `pdfctx`,
+- [x] **(you)** pypi.org → Your projects → Publishing → add a trusted publisher: project `pdfctx`,
       owner `StanislavV01`, repository `pdfctx`, workflow `release.yml`, environment `pypi`.
-- [ ] **(you)** GitHub → Settings → Environments → create `pypi`.
-- [ ] `git tag v0.2.0 && git push origin v0.2.0`. The release workflow tests, publishes to PyPI,
+- [x] **(you)** GitHub → Settings → Environments → create `pypi`.
+- [x] `git tag v0.2.0 && git push origin v0.2.0`. The release workflow tests, publishes to PyPI,
       publishes `server.json` to the official MCP registry and attaches `pdfctx-v0.2.0.mcpb`.
 - [ ] Check: `uvx pdfctx --version` prints 0.2.0; the server shows on
       `https://registry.modelcontextprotocol.io/v0/servers?search=pdfctx`; the `.mcpb` installs on a
-      clean Mac and a clean Windows machine.
+      clean Mac and a clean Windows machine. (2026-12-12: PyPI install prints 0.2.0 and the registry
+      lists 0.2.0; the `.mcpb` on clean machines is still to try.)
 - [ ] **(you, paid Claude plan)** Submit the plugin at `claude.ai/directory/manage` → Submit new →
       Plugin bundle → this repository. A local MCP server is listed through a plugin; the directory no
       longer takes `.mcpb` files on their own.
@@ -77,7 +81,11 @@ What we measured, on public benchmarks with the runners in the repository:
   page search, with 11× fewer tokens.
 - FinanceBench, all 84 filings at once: 50% against 21% before document routing. Each document gets a
   card (cover page, title, the years it covers), so "3M's FY2018 capex" lands in 3M's 2018 10-K.
-- Answer accuracy and LegalBench-RAG: *(fill in from step 2)*.
+- Answers: with the same model and a 4,000-token budget, 31% of held-out FinanceBench questions are
+  answered correctly across all 84 filings, against 27% with page search. Small sample, so read it as
+  "no worse, slightly better".
+- LegalBench-RAG (contracts, NDAs, privacy policies): the answer text is in the first result for 42% of
+  questions and in the top 32 for 69%, at 35 ms per search, with no model.
 
 It indexes with no model and no API key, keeps everything in one SQLite file on your machine, and
 reads PDF, Word, PowerPoint, HTML and Markdown. `uvx pdfctx serve ~/Documents` and point Claude,

@@ -57,3 +57,17 @@ def test_gives_up_after_max_attempts(monkeypatch):
     with pytest.raises(reading.PdfctxError):
         reading._post("https://x", {}, {}, sleep=lambda s: None)
     assert len(n) == reading.MAX_ATTEMPTS
+
+
+def test_does_not_retry_when_out_of_credit(monkeypatch):
+    n = []
+    body = b'{"error": {"type": "insufficient_quota", "code": "credit_balance_exhausted"}}'
+
+    def fake(req, timeout):
+        n.append(1)
+        raise urllib.error.HTTPError("https://x", 429, "err", {}, io.BytesIO(body))
+
+    monkeypatch.setattr(reading.urllib.request, "urlopen", fake)
+    with pytest.raises(reading.PdfctxError, match="credit_balance_exhausted"):
+        reading._post("https://x", {}, {}, sleep=lambda s: None)
+    assert len(n) == 1
