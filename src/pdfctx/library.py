@@ -25,6 +25,9 @@ def _check(name: str, value: int, lo: int, hi: int) -> None:
         raise PdfctxError(f"{name} must be an integer between {lo} and {hi}")
 
 
+INLINE_TABLE_TOKENS = 900  # tables up to this size come with their row hits
+
+
 class Library:
     def __init__(
         self,
@@ -255,6 +258,7 @@ class Library:
         hits = self._search(query, doc_ids, k)
         blocks = self.store.blocks_by_ids(h.block_id for h in hits)
         results = []
+        inlined: set[str] = set()
         for h in hits:
             b = blocks[h.block_id]
             results.append(
@@ -271,6 +275,11 @@ class Library:
                     "score": h.score,
                 }
             )
+            # A row hit carries its whole table when the table is small, so an agent can read the
+            # neighbouring rows and years without a get_table round trip (the first hit per table only).
+            if h.unit_kind == "row" and b.tokens <= INLINE_TABLE_TOKENS and b.id not in inlined:
+                inlined.add(b.id)
+                results[-1]["table"] = b.text
         self._audit(
             "search",
             {"query": query, "doc_ids": doc_ids, "k": k},

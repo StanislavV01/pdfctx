@@ -212,3 +212,18 @@ def test_open_ended_question_lands_in_the_section_that_answers_it(tmp_path):
     off = search(lib.store, q, k=1, config=SearchConfig(section_boost=0.0))[0]
     assert "class actions" in lib.cite(on.block_id)["text"]
     assert "class actions" not in lib.cite(off.block_id)["text"]
+
+
+def test_row_hits_carry_their_small_table(tmp_path):
+    folder = tmp_path / "f"
+    folder.mkdir()
+    (folder / "r.md").write_text(
+        "# Report\n\n## Consolidated Balance Sheets\n\n| Item | 2021 | 2020 |\n|---|---|---|\n"
+        "| Accounts receivable, net | 1,864 | 1,616 |\n| Inventories | 2,000 | 1,800 |\n"
+        "| Total assets | 9 | 8 |\n"
+    )
+    lib = Library(tmp_path / "i.db", roots=[folder])
+    hits = lib.search("accounts receivable 2020", k=3)["results"]
+    row = next(h for h in hits if h["match"] == "row")
+    assert "Inventories" in row["table"] and "1,616" in row["text"]
+    assert sum("table" in h for h in hits) == 1  # once per table

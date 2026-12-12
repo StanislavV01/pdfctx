@@ -19,11 +19,12 @@ INSTRUCTIONS = """pdfctx gives you structured, citable access to the user's docu
 (PDF, Word, PowerPoint, HTML, Markdown, text).
 
 How to work:
-1. Unknown documents: call list_documents, then outline(doc_id) to see the section tree. With many
-   similar documents, call find_documents(question) to pick the right ones before searching.
-2. A question about a specific topic: call search(query) for the best blocks (paragraphs, tables
-   and individual table rows with their column headers), or context_pack(query, budget_tokens)
-   to get the best evidence that fits a token budget in one call.
+1. A question about a specific topic: call search(query) first. Across many documents it already
+   picks the document the question names (company, year) and searches it; a table-row hit comes with
+   its whole table when the table is small. Pass doc_ids once you know the document. Call
+   find_documents(question) only when the question does not say which document it means, and
+   list_documents / outline(doc_id) to explore an unknown collection.
+2. context_pack(query, budget_tokens) gives the best evidence that fits a token budget in one call.
 3. To read properly, call read_section(section_id) instead of guessing from fragments.
 4. Quote numbers from tables with get_table(table_id) and always give the page. cite(block_id)
    returns the file, page and bounding box so the user can verify the answer.

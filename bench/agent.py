@@ -103,14 +103,17 @@ class PdfctxTools:
         _fn(
             "find_documents",
             "Rank documents by how likely a question is about them (company, year, document type). "
-            "Returns doc_id, title, file name, years and a cover excerpt. Use first to pick the document.",
+            "Returns doc_id, title, file name, years and a cover excerpt. Only needed when the question "
+            "does not name the company or year: search already picks the named document.",
             {"query": {"type": "string"}, "k": {"type": "integer", "default": 5}},
             ["query"],
         ),
         _fn(
             "search",
             "Best passages for a query: paragraphs, tables and single table rows with their headers, each "
-            "with block_id, page and section. Pass doc_id to search one document (recommended).",
+            "with block_id, doc_id, page and section; a row hit includes its whole table when it is small. "
+            "Without doc_id it picks the document the question names (company, year); pass doc_id to "
+            "stay in one document.",
             {
                 "query": {"type": "string"},
                 "doc_id": {"type": "string"},
@@ -153,7 +156,11 @@ class PdfctxTools:
             doc = args.get("doc_id")
             out = lib.search(args["query"], doc_ids=[doc] if doc else None, k=min(int(args.get("k", 8)), 15))
             return [
-                {k: r[k] for k in ("block_id", "doc_id", "kind", "page", "section_path", "text")}
+                {
+                    k: r[k]
+                    for k in ("block_id", "doc_id", "kind", "page", "section_path", "text", "table")
+                    if k in r
+                }
                 for r in out["results"]
             ]
         if name == "get_table":
