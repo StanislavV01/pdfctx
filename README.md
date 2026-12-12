@@ -1,3 +1,4 @@
+<!-- mcp-name: io.github.StanislavV01/pdfctx -->
 <div align="center">
 
 # 📑 pdfctx
@@ -16,7 +17,7 @@ borderless SEC-style tables row by row, and it logs every read.
 
 </div>
 
-![pdfctx web demo: a search over 3M's 2018 10-K. The table row with 2018 capex ($1,577M) is the selected hit, and its table is boxed on page 49.](docs/demo.png)
+![pdfctx web demo: a search over 3M's 2018 10-K. The table row with 2018 capex ($1,577M) is the selected hit, and its table is boxed on page 49.](https://raw.githubusercontent.com/StanislavV01/pdfctx/main/docs/demo.png)
 
 <sub>The web demo (`web/`) on a real 10-K. The question is "purchases of property, plant and equipment 2018". The
 right panel lists the hits and what `context_pack` hands the agent. Each hit is boxed on the page it came from.
@@ -53,17 +54,19 @@ puts the gain over page search clear of noise at every cutoff from R@3 to R@10:
 
 What moved the number is vocabulary. Questions say *"FY2018 capital expenditure"* or *"quick ratio"*;
 the filing says *"Purchases of property, plant and equipment"* and *"Total current assets"*. The glossary
-([`src/pdfctx/glossary.py`](src/pdfctx/glossary.py), 29 entries) adds a statement's own line-item words to the
+([`src/pdfctx/glossary.py`](https://github.com/StanislavV01/pdfctx/blob/main/src/pdfctx/glossary.py), 29 entries) adds a statement's own line-item words to the
 query when a question uses a finance term. Table rows already carry their headers and years, so the
 expanded query lands on the exact row. By FinanceBench question type, R@10 rises from 0.64 to 0.78 on
 metric questions and from 0.40 to 0.56 on domain questions. Novel questions stay flat (0.66 → 0.68).
 
 **How far to trust this:**
-- **No held-out split.** Every change was kept or reverted on the same 150 questions reported here.
-  The glossary entries are textbook definitions, but I wrote them knowing what kinds of questions
-  FinanceBench asks. Treat the numbers as optimistic.
+- **No held-out split yet for these numbers.** Every change so far was kept or reverted on the same 150
+  questions reported here. The glossary entries are textbook definitions, but I wrote them knowing what
+  kinds of questions FinanceBench asks. Treat the numbers as optimistic. From v0.2 the runner splits the
+  filings into `tune` and `test` (`--split`, about a third held out, by filing), and new defaults are
+  chosen on `tune` only.
 - **Tokens** count passage text only (len/4), not the JSON fields around it.
-- **Full log.** [`bench/results/CHANGELOG.md`](bench/results/CHANGELOG.md) records every choice, including
+- **Full log.** [`bench/results/CHANGELOG.md`](https://github.com/StanislavV01/pdfctx/blob/main/bench/results/CHANGELOG.md) records every choice, including
   what did not work: summed page boosts lost to boilerplate, and document routing hurt corpus search.
 - **Compared with pdf-mcp and the reranker, it is a tie.** Both score higher than the lexical default,
   but within noise. Against the default, pdf-mcp gets R@10 +0.020 with 95% CI [−0.073, +0.107], and the
@@ -81,7 +84,7 @@ metric questions and from 0.40 to 0.56 on domain questions. Novel questions stay
 Corpus scope (search all 84 filings at once) stays hard: R@10 0.213 with the glossary vs 0.187 for the baseline
 at 13× fewer tokens, but rank-1 is lower (0.073 vs 0.093). Finding the right filing among 84 similar ones
 is the open problem
-([details](bench/results/CHANGELOG.md#corpus-scope)).
+([details](https://github.com/StanislavV01/pdfctx/blob/main/bench/results/CHANGELOG.md#corpus-scope)).
 
 ## Why it works
 
@@ -107,6 +110,7 @@ is the open problem
 | `read_section(section_id, max_tokens)` | a whole section, sub-sections included, in reading order |
 | `search(query, doc_ids, k)` | paragraphs, tables or single table rows, with page, bbox and section path |
 | `get_table(table_id, format)` | a full table as markdown or CSV, with its caption |
+| `extract_metrics(metrics, years, doc_ids)` | financial line items by year from the statement tables, each with its citation |
 | `cite(block_id)` | file, page, bounding box and the verbatim text, so the user can verify |
 | `context_pack(query, budget_tokens)` | the best evidence within a token budget, deduplicated and in document order |
 
@@ -122,7 +126,7 @@ $ pdfctx audit --db 10k/.pdfctx/index.db
 ## Quick start
 
 ```bash
-pip install "git+https://github.com/StanislavV01/pdfctx"     # PyPI release coming
+pip install pdfctx                      # or run without installing: uvx pdfctx …
 pdfctx index ~/Documents/contracts
 pdfctx search "termination notice period" --db ~/Documents/contracts/.pdfctx/index.db
 ```
@@ -130,17 +134,29 @@ pdfctx search "termination notice period" --db ~/Documents/contracts/.pdfctx/ind
 **Claude Code**
 
 ```bash
-claude mcp add pdfctx -- uvx --from git+https://github.com/StanislavV01/pdfctx pdfctx serve ~/Documents/contracts
+claude mcp add pdfctx -- uvx pdfctx serve ~/Documents/contracts
 ```
 
-**Claude Desktop / Cursor**
+Or install the plugin, which adds the server for the current project plus a skill that teaches Claude
+the outline → search → cite workflow:
+
+```text
+/plugin marketplace add StanislavV01/pdfctx
+/plugin install pdfctx@pdfctx
+```
+
+**Claude Desktop, one click**: download `pdfctx-vX.Y.Z.mcpb` from the
+[latest release](https://github.com/StanislavV01/pdfctx/releases/latest), double-click it and pick your
+documents folder.
+
+**Claude Desktop (manual) / Cursor**
 
 ```json
 {
   "mcpServers": {
     "pdfctx": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/StanislavV01/pdfctx", "pdfctx", "serve", "/Users/me/Documents/contracts"]
+      "args": ["pdfctx", "serve", "/Users/me/Documents/contracts"]
     }
   }
 }
@@ -157,7 +173,7 @@ call.
 ```
 
 `./scripts/cloud-demo.sh` runs pdfctx Cloud the same way, with landing, sign-in, metrics table and API keys.
-The sign-in link is printed in the terminal. Deploying it is described in [docs/DEPLOY.md](docs/DEPLOY.md).
+The sign-in link is printed in the terminal. Deploying it is described in [docs/DEPLOY.md](https://github.com/StanislavV01/pdfctx/blob/main/docs/DEPLOY.md).
 
 **HTTP (REST + remote MCP)**
 
@@ -179,14 +195,15 @@ Uploads (`POST /v1/documents`, raw PDF body with `content-type: application/pdf`
 **Better recall with local models** (first run downloads ~200 MB of ONNX models):
 
 ```bash
-pip install "pdfctx[embed] @ git+https://github.com/StanislavV01/pdfctx"
+pip install "pdfctx[embed]"
 pdfctx serve ~/Documents/contracts --embed fastembed --rerank fastembed
 ```
 
 ## Limits
 
-- Text-layer PDFs only. Scanned pages are reported as `no_text`, and there is no OCR yet
-  (pdf-mcp has it).
+- Scanned pages are read with OCR when the `tesseract` binary is installed (`PDFCTX_OCR_LANG`,
+  default `eng`; at most `PDFCTX_OCR_MAX_PAGES` pages per document, default 300). Without tesseract
+  they are reported as `no_text`.
 - Tables are detected from alignment. Unusual layouts can split or merge rows, and `get_table` always
   returns what was parsed, so it can be checked.
 - Token counts are estimates (`len / 4`).

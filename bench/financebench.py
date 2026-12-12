@@ -9,6 +9,7 @@ commit below and is never committed to this repository.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -25,6 +26,22 @@ COMMIT = "cc39aeb4afdf33909ee1412188bf89035950c2eb"
 BENCH_DIR = Path(os.environ.get("PDFCTX_BENCH_DIR", Path.home() / ".cache" / "pdfctx-bench"))
 RESULTS = Path(__file__).parent / "results"
 KS = (1, 3, 5, 10)
+SPLITS = ("all", "tune", "test")
+
+
+def split_of(doc_name: str) -> str:
+    """Held-out split by filing, so no document's questions land on both sides.
+
+    About a third of the filings are "test". Defaults are tuned on "tune" only; "test" is run once a
+    change is frozen. The assignment depends on the name alone, so it never shifts between runs.
+    """
+    return "test" if int(hashlib.sha256(doc_name.encode()).hexdigest(), 16) % 3 == 0 else "tune"
+
+
+def select(questions: list[Question], split: str) -> list[Question]:
+    if split not in SPLITS:
+        raise ValueError(f"split must be one of {SPLITS}")
+    return questions if split == "all" else [q for q in questions if split_of(q.doc_name) == split]
 
 
 @dataclass
@@ -105,11 +122,14 @@ def score(questions: list[Question], results: dict[str, list[Passage]], latencie
     return metrics
 
 
-def run(system_names: list[str], scope: str, limit: int | None, bench_dir: Path = BENCH_DIR) -> list[dict]:
+def run(
+    system_names: list[str], scope: str, limit: int | None, bench_dir: Path = BENCH_DIR, split: str = "all"
+) -> list[dict]:
     from bench.systems import make_system
 
     ensure_data(bench_dir)
-    questions = load(bench_dir)[:limit] if limit else load(bench_dir)
+    questions = select(load(bench_dir), split)
+    questions = questions[:limit] if limit else questions
     pdfs = sorted({bench_dir / "pdfs" / f"{q.doc_name}.pdf" for q in questions})
     RESULTS.mkdir(exist_ok=True)
     reports = []
@@ -141,6 +161,7 @@ def run(system_names: list[str], scope: str, limit: int | None, bench_dir: Path 
         report = {
             "system": name,
             "scope": scope,
+            "split": split,
             "questions": len(questions),
             "metrics": {k: round(v, 4) for k, v in metrics.items()},
             "prepare_s": round(prep_s, 1),
@@ -149,7 +170,8 @@ def run(system_names: list[str], scope: str, limit: int | None, bench_dir: Path 
             "date": datetime.now(UTC).date().isoformat(),
             "per_question": per_q,
         }
-        (RESULTS / f"{scope}-{name}.json").write_text(json.dumps(report, indent=1) + "\n")
+        suffix = "" if split == "all" else f"-{split}"
+        (RESULTS / f"{scope}-{name}{suffix}.json").write_text(json.dumps(report, indent=1) + "\n")
         reports.append(report)
         print(f"{name}: {report['metrics']}", file=sys.stderr)
     print(table(reports))
@@ -180,8 +202,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--systems", default="baseline,pdfctx-structure,pdfctx-context,pdfctx-tables")
     ap.add_argument("--scope", choices=["doc", "corpus"], default="doc")
     ap.add_argument("--limit", type=int)
+    ap.add_argument(
+        "--split", choices=SPLITS, default="all", help="tune on 'tune'; run 'test' once a change is frozen"
+    )
     args = ap.parse_args(argv)
-    run(args.systems.split(","), args.scope, args.limit)
+    run(args.systems.split(","), args.scope, args.limit, split=args.split)
     return 0
 
 

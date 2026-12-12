@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.StanislavV01/pdfctx",
+  "title": "pdfctx",
+  "description": "Navigate, search and cite long PDFs: section tree, table rows, page and box citations, local.",
+  "repository": {
+    "url": "https://github.com/StanislavV01/pdfctx",
+    "source": "github"
+  },
+  "version": "0.2.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "pdfctx",
+      "version": "0.2.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve"
+        },
+        {
+          "type": "positional",
+          "valueHint": "folder",
+          "description": "Folder of PDFs to index and serve (indexed on start, re-indexed when files change)",
+          "isRequired": true,
+          "isRepeated": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+name: Release
+
+# Push a tag vX.Y.Z (matching pyproject.toml, server.json, the plugin and the bundle) to publish:
+# PyPI via trusted publishing, the official MCP registry via GitHub OIDC, and a Claude Desktop
+# bundle (.mcpb) attached to the GitHub release. No secrets are stored in this repository.
+#
+# One-time setup on pypi.org: add a trusted publisher for project "pdfctx", owner "StanislavV01",
+# repository "pdfctx", workflow "release.yml", environment "pypi".
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: versions agree with the tag
+        run: python scripts/check_versions.py "${GITHUB_REF_NAME#v}"
+      - run: pip install -e ".[dev]"
+      - run: ruff check . && ruff format --check .
+      - run: pytest -q
+
+  build:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install build && python -m build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  pypi:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  mcp-registry:
+    needs: pypi
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: wait until PyPI serves the new version (the registry checks it)
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          for i in $(seq 1 30); do
+            curl -sf "https://pypi.org/pypi/pdfctx/$v/json" > /dev/null && exit 0
+            sleep 20
+          done
+          echo "pdfctx $v not on PyPI after 10 minutes" && exit 1
+      - name: install mcp-publisher
+        run: |
+          curl -sL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" \
+            | tar xz mcp-publisher
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish
+
+  desktop-bundle:
+    needs: pypi
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - run: npx -y @anthropic-ai/mcpb validate packaging/mcpb/manifest.json
+      - run: npx -y @anthropic-ai/mcpb pack packaging/mcpb "pdfctx-${GITHUB_REF_NAME}.mcpb"
+      - name: attach to the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 \
+            || gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" "pdfctx-${GITHUB_REF_NAME}.mcpb" --clobber

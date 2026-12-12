@@ -1,0 +1,6 @@
+[project]
+name = "pdfctx-mcpb"
+version = "0.2.0"
+description = "Claude Desktop bundle for pdfctx"
+requires-python = ">=3.11"
+dependencies = ["pdfctx>=0.2,<0.3"]
