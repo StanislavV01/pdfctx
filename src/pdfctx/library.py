@@ -210,7 +210,7 @@ class Library:
         if not isinstance(query, str) or not query.strip():
             raise PdfctxError("query must be a non-empty string")
         _check("k", k, 1, 50)
-        matches = route(self.store, query, k, self.config.year_bonus)
+        matches = route(self.store, query, k, self.config.year_bonus, self.config.name_bonus)
         docs = []
         for m in matches:
             d = self.store.get_document(m.doc_id)

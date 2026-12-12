@@ -1,6 +1,6 @@
 {
   "name": "pdfctx",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Read long documents (PDF, Word, PowerPoint, HTML, Markdown) without loading them whole: outline, search, table rows and page-and-box citations, all local.",
   "author": {
     "name": "Stanislav Verbytskyi",
@@ -13,7 +13,7 @@
   "mcpServers": {
     "pdfctx": {
       "command": "uvx",
-      "args": ["--from", "pdfctx>=0.2,<0.3", "pdfctx", "serve", "${CLAUDE_PROJECT_DIR}"]
+      "args": ["--from", "pdfctx>=0.3,<0.4", "pdfctx", "serve", "${CLAUDE_PROJECT_DIR}"]
     }
   }
 }

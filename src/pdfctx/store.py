@@ -309,6 +309,16 @@ class Store:
         )
         return [(r[0], r[1], json.loads(r[2] or "[]")) for r in self.db.execute(sql, (fts, limit))]
 
+    def all_cards(self) -> list[tuple[str, str, list[int]]]:
+        """Every card: (doc_id, text, years)."""
+        rows = self.db.execute("SELECT doc_id, text, years FROM cards ORDER BY rowid")
+        return [(r[0], r[1], json.loads(r[2] or "[]")) for r in rows]
+
+    def cards_version(self) -> tuple[int, int]:
+        """Changes whenever a card is added, replaced or removed (for caches built from cards)."""
+        r = self.db.execute("SELECT COUNT(*), COALESCE(MAX(rowid), 0) FROM cards").fetchone()
+        return (r[0], r[1])
+
     def card_for(self, doc_id: str) -> tuple[str, list[int]] | None:
         r = self.db.execute("SELECT text, years FROM cards WHERE doc_id=?", (doc_id,)).fetchone()
         return (r[0], json.loads(r[1] or "[]")) if r else None
