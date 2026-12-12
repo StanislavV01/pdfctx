@@ -199,7 +199,7 @@ export const METRICS = [
 ] as const;
 
 export const PLANS = [
-  { id: "free", name: "Free", price: 0, pages: 50, period: "total", blurb: "Try it on a few filings." },
-  { id: "pro", name: "Pro", price: 29, pages: 2000, period: "month", blurb: "For an analyst covering a sector." },
-  { id: "team", name: "Team", price: 99, pages: 10000, period: "month", blurb: "For a desk or a small fund." },
+  { id: "free", name: "Free", price: 0, pages: 1000, period: "total", blurb: "Try it on your own documents." },
+  { id: "pro", name: "Pro", price: 19, pages: 10000, period: "month", blurb: "For one person's agents and research." },
+  { id: "team", name: "Team", price: 99, pages: 100000, period: "month", blurb: "Shared libraries for a team." },
 ] as const;

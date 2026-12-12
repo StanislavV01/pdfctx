@@ -83,9 +83,10 @@ def test_api_keys_resolve_to_their_workspace_until_revoked(acc):
 
 def test_quota_free_is_lifetime_paid_is_monthly(acc):
     ws = acc.workspace_for_user(acc.verify_magic(acc.request_magic("a@b.co")))
-    acc.add_usage(ws, 40)
+    cap = PLANS["free"].pages
+    acc.add_usage(ws, cap - 10)
     acc.check_quota(ws, 10)
-    with pytest.raises(QuotaExceeded, match="40 of 50"):
+    with pytest.raises(QuotaExceeded, match=f"{cap - 10} of {cap}"):
         acc.check_quota(ws, 11)
     acc.clock.t += timedelta(days=40)  # a new month does not reset the free allowance
     with pytest.raises(QuotaExceeded):

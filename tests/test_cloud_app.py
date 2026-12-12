@@ -13,6 +13,7 @@ pytest.importorskip("httpx")
 from fastapi.testclient import TestClient
 
 from pdfctx.cloud import app as cloud_app
+from pdfctx.cloud.accounts import PLANS
 from pdfctx.cloud.app import create_cloud_app
 
 BASE = "http://127.0.0.1:8000"
@@ -52,7 +53,7 @@ def test_sign_in_and_me(server):
     c = sign_in(server, "ana@fund.com")
     me = c.get("/me").json()
     assert me["email"] == "ana@fund.com" and me["workspace"]["plan"] == "free"
-    assert me["workspace"]["pages_limit"] == 50
+    assert me["workspace"]["pages_limit"] == PLANS["free"].pages
     assert TestClient(server.app, base_url=BASE).get("/me").status_code == 401
     assert c.post("/auth/verify", json={"token": "used-or-wrong"}, headers=W).status_code == 400
     assert c.post("/auth/logout").status_code == 403  # a cross-site form cannot sign you out
@@ -135,9 +136,10 @@ def test_free_plan_quota_is_402(server, report_pdf, tmp_path):
     c = sign_in(server, "a@fund.com")
     ws_id = c.get("/me").json()["workspace"]["id"]
     acc = server.app.state.accounts
-    acc.add_usage(acc.workspace(ws_id), 48)  # 2 pages left; the report has 4
+    cap = PLANS["free"].pages
+    acc.add_usage(acc.workspace(ws_id), cap - 2)  # 2 pages left; the report has 4
     r = c.post("/v1/documents", content=report_pdf.read_bytes(), headers=PDF)
-    assert r.status_code == 402 and "48 of 50" in r.json()["error"]
+    assert r.status_code == 402 and f"{cap - 2} of {cap}" in r.json()["error"]
 
 
 def test_delete_document(server, report_pdf):
@@ -170,7 +172,7 @@ def test_stripe_webhook_upgrades_the_plan(server):
     assert bad.status_code == 400
     ok = server.post("/billing/webhook", content=payload, headers={"stripe-signature": f"t={t},v1={sig}"})
     assert ok.json() == {"result": "plan pro"}
-    assert c.get("/me").json()["workspace"]["pages_limit"] == 2000
+    assert c.get("/me").json()["workspace"]["pages_limit"] == PLANS["pro"].pages
 
 
 def test_plans_are_public(server):
@@ -193,7 +195,7 @@ def test_parallel_uploads_cannot_exceed_the_plan(server, report_pdf):
     data = report_pdf.read_bytes()
     acc = server.app.state.accounts
     ws = acc.workspace(c.get("/me").json()["workspace"]["id"])
-    acc.add_usage(ws, 42)  # 8 pages left: room for two 4-page uploads
+    acc.add_usage(ws, PLANS["free"].pages - 8)  # 8 pages left: room for two 4-page uploads
 
     def upload(i: int) -> int:
         return c.post(
@@ -203,4 +205,4 @@ def test_parallel_uploads_cannot_exceed_the_plan(server, report_pdf):
     with ThreadPoolExecutor(6) as ex:
         codes = sorted(ex.map(upload, range(6)))
     assert codes.count(201) == 2 and codes.count(402) == 4
-    assert acc.pages_used(ws) == 50
+    assert acc.pages_used(ws) == PLANS["free"].pages
