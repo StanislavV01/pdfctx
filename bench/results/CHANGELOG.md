@@ -275,3 +275,7 @@ it is not reported.
   (4 strict wins, 0 losses), 11.2k vs 14.8k tokens. The test answers were paid for again because the
   answer cache's code hash included `__version__` (bumped to 0.4.0); the hash now ignores version lines.
 - Campaign total since the cost controls: about 9.4M tokens (plus PageIndex's uncounted chat calls).
+- **All 150, page search completed** (63 remaining questions, the 87 answered ones reused from the
+  cache via `--code-version`; 0.97M tokens): 0.713 / 0.960, 3.8 calls, 14.9k tokens. Against pdfctx's
+  0.753 / 0.960: strict 8 won, 2 lost (+0.040, 95% CI [0.000, +0.080]), lenient 1 and 1, 19% fewer
+  tokens.

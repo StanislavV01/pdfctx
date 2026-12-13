@@ -76,7 +76,6 @@ second finance set (step 5) as well, and `test` is reported, not tuned on.
 - **Anonymised names, page search:** done (0.910 lenient vs pdfctx 0.940).
 - **Under a 3-call limit** page search still answers one more of 30 questions (0.933 vs 0.900 lenient).
 - **Count PageIndex's chat tokens**: its answer calls bypass the ledger hooks (OpenAI Agents SDK).
-- **All 150 questions:** pdfctx done (0.753 / 0.960); page search stopped at 87 of 150 on the budget.
-  Finishing it is ~1M tokens.
+- **All 150 questions:** done. pdfctx 0.753 / 0.960, page search 0.713 / 0.960 (strict 8 won, 2 lost).
 - **Directory listing:** the Claude directory accepts local MCP servers only from Verified
   organizations; a hosted pdfctx (remote MCP connector) is the route for an unverified account.

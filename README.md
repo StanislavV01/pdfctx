@@ -50,8 +50,8 @@ by `gpt-6.2-sol` and graded by `gpt-6.2-astra`, 2026-12-13:
 
 All 150 questions (83 of them were used to tune pdfctx's retrieval, so read this as a second look, not
 a held-out number): pdfctx answers 0.753 strict / 0.960 lenient with 2.4 tool calls and 12.0k tokens per
-question. On the 87 questions both agents answered before the run's token budget ran out, pdfctx is
-0.759 / 0.977 and page search 0.713 / 0.977: 4 strict wins, 0 losses, 24% fewer tokens.
+question; page search 0.713 / 0.960 with 3.8 calls and 14.9k tokens. Paired: strict 8 won, 2 lost
+(+0.040, 95% CI [0.000, +0.080]); lenient 1 and 1; 19% fewer tokens.
 
 - **Same accuracy as PageIndex**, question for question under lenient grading (both miss the same 2);
   under strict grading each answers 3 that the other misses. pdfctx gets there without an LLM pass over
