@@ -5,13 +5,13 @@
  "sample": null,
  "questions": 150,
  "metrics": {
-  "answered": 87,
-  "skipped": 63,
-  "accuracy_strict": 0.7126,
-  "accuracy_lenient": 0.977,
+  "answered": 150,
+  "skipped": 0,
+  "accuracy_strict": 0.7133,
+  "accuracy_lenient": 0.96,
   "tool_calls_mean": 3.8,
-  "agent_tokens_mean": 14781,
-  "latency_p50_s": 5.7,
+  "agent_tokens_mean": 14862,
+  "latency_p50_s": 5.8,
   "errors": 0
  },
  "model": "gpt-6.2-sol",
@@ -21,20 +21,20 @@
  "anon": false,
  "code_version": "36ee4713dbcc",
  "tokens_this_run": {
-  "total_tokens": 3223165,
+  "total_tokens": 971309,
   "by_part": {
    "agent": {
-    "input": 3029206,
-    "output": 78348,
-    "calls": 826
+    "input": 923173,
+    "output": 20130,
+    "calls": 258
    },
    "grader": {
-    "input": 101599,
-    "output": 14012,
-    "calls": 237
+    "input": 24490,
+    "output": 3516,
+    "calls": 63
    }
   },
-  "budget_tokens": 3200000
+  "budget_tokens": 1300000
  },
  "date": "2026-12-13",
  "per_question": [
@@ -63,7 +63,8 @@
     "prompt": 6155,
     "completion": 125
    },
-   "seconds": 3.5
+   "seconds": 3.5,
+   "cached": true
   },
   {
    "id": "financebench_id_04672",
@@ -90,7 +91,8 @@
     "prompt": 5822,
     "completion": 130
    },
-   "seconds": 3.6
+   "seconds": 3.6,
+   "cached": true
   },
   {
    "id": "financebench_id_00499",
@@ -138,7 +140,8 @@
     "prompt": 17333,
     "completion": 510
    },
-   "seconds": 8.6
+   "seconds": 8.6,
+   "cached": true
   },
   {
    "id": "financebench_id_01226",
@@ -221,7 +224,8 @@
     "prompt": 49178,
     "completion": 934
    },
-   "seconds": 18.0
+   "seconds": 18.0,
+   "cached": true
   },
   {
    "id": "financebench_id_01865",
@@ -248,7 +252,8 @@
     "prompt": 6488,
     "completion": 186
    },
-   "seconds": 5.4
+   "seconds": 5.4,
+   "cached": true
   },
   {
    "id": "financebench_id_00807",
@@ -282,7 +287,8 @@
     "prompt": 8428,
     "completion": 542
    },
-   "seconds": 7.9
+   "seconds": 7.9,
+   "cached": true
   },
   {
    "id": "financebench_id_00941",
@@ -309,7 +315,8 @@
     "prompt": 5350,
     "completion": 228
    },
-   "seconds": 4.7
+   "seconds": 4.7,
+   "cached": true
   },
   {
    "id": "financebench_id_01858",
@@ -357,7 +364,8 @@
     "prompt": 16968,
     "completion": 435
    },
-   "seconds": 8.6
+   "seconds": 8.6,
+   "cached": true
   },
   {
    "id": "financebench_id_02987",
@@ -391,7 +399,8 @@
     "prompt": 8135,
     "completion": 280
    },
-   "seconds": 5.1
+   "seconds": 5.1,
+   "cached": true
   },
   {
    "id": "financebench_id_07966",
@@ -425,7 +434,8 @@
     "prompt": 8691,
     "completion": 316
    },
-   "seconds": 5.7
+   "seconds": 5.7,
+   "cached": true
   },
   {
    "id": "financebench_id_04735",
@@ -494,7 +504,8 @@
     "prompt": 31356,
     "completion": 583
    },
-   "seconds": 10.3
+   "seconds": 10.3,
+   "cached": true
   },
   {
    "id": "financebench_id_07507",
@@ -528,7 +539,8 @@
     "prompt": 14339,
     "completion": 256
    },
-   "seconds": 5.8
+   "seconds": 5.8,
+   "cached": true
   },
   {
    "id": "financebench_id_03856",
@@ -562,7 +574,8 @@
     "prompt": 8907,
     "completion": 254
    },
-   "seconds": 4.7
+   "seconds": 4.7,
+   "cached": true
   },
   {
    "id": "financebench_id_00438",
@@ -617,7 +630,8 @@
     "prompt": 18150,
     "completion": 701
    },
-   "seconds": 10.6
+   "seconds": 10.6,
+   "cached": true
   },
   {
    "id": "financebench_id_00591",
@@ -644,7 +658,8 @@
     "prompt": 6182,
     "completion": 412
    },
-   "seconds": 6.5
+   "seconds": 6.5,
+   "cached": true
   },
   {
    "id": "financebench_id_01319",
@@ -671,7 +686,8 @@
     "prompt": 6455,
     "completion": 102
    },
-   "seconds": 4.3
+   "seconds": 4.3,
+   "cached": true
   },
   {
    "id": "financebench_id_00540",
@@ -740,7 +756,8 @@
     "prompt": 31769,
     "completion": 618
    },
-   "seconds": 11.2
+   "seconds": 11.2,
+   "cached": true
   },
   {
    "id": "financebench_id_10420",
@@ -781,7 +798,8 @@
     "prompt": 18772,
     "completion": 292
    },
-   "seconds": 6.0
+   "seconds": 6.0,
+   "cached": true
   },
   {
    "id": "financebench_id_06655",
@@ -815,7 +833,8 @@
     "prompt": 8242,
     "completion": 371
    },
-   "seconds": 6.8
+   "seconds": 6.8,
+   "cached": true
   },
   {
    "id": "financebench_id_08135",
@@ -842,7 +861,8 @@
     "prompt": 6107,
     "completion": 182
    },
-   "seconds": 4.1
+   "seconds": 4.1,
+   "cached": true
   },
   {
    "id": "financebench_id_08286",
@@ -869,7 +889,8 @@
     "prompt": 5804,
     "completion": 163
    },
-   "seconds": 3.6
+   "seconds": 3.6,
+   "cached": true
   },
   {
    "id": "financebench_id_03882",
@@ -896,7 +917,8 @@
     "prompt": 6184,
     "completion": 142
    },
-   "seconds": 3.9
+   "seconds": 3.9,
+   "cached": true
   },
   {
    "id": "financebench_id_01935",
@@ -923,7 +945,8 @@
     "prompt": 5579,
     "completion": 219
    },
-   "seconds": 6.5
+   "seconds": 6.5,
+   "cached": true
   },
   {
    "id": "financebench_id_00799",
@@ -950,7 +973,8 @@
     "prompt": 5768,
     "completion": 361
    },
-   "seconds": 6.2
+   "seconds": 6.2,
+   "cached": true
   },
   {
    "id": "financebench_id_01079",
@@ -1075,7 +1099,8 @@
     "prompt": 55384,
     "completion": 1160
    },
-   "seconds": 18.6
+   "seconds": 18.6,
+   "cached": true
   },
   {
    "id": "financebench_id_01148",
@@ -1102,7 +1127,8 @@
     "prompt": 4920,
     "completion": 119
    },
-   "seconds": 3.4
+   "seconds": 3.4,
+   "cached": true
   },
   {
    "id": "financebench_id_00684",
@@ -1157,7 +1183,8 @@
     "prompt": 23371,
     "completion": 694
    },
-   "seconds": 10.7
+   "seconds": 10.7,
+   "cached": true
   },
   {
    "id": "financebench_id_01936",
@@ -1191,7 +1218,8 @@
     "prompt": 11729,
     "completion": 393
    },
-   "seconds": 7.3
+   "seconds": 7.3,
+   "cached": true
   },
   {
    "id": "financebench_id_01928",
@@ -1218,7 +1246,8 @@
     "prompt": 6581,
     "completion": 141
    },
-   "seconds": 5.4
+   "seconds": 5.4,
+   "cached": true
   },
   {
    "id": "financebench_id_01930",
@@ -1252,7 +1281,8 @@
     "prompt": 7922,
     "completion": 306
    },
-   "seconds": 5.3
+   "seconds": 5.3,
+   "cached": true
   },
   {
    "id": "financebench_id_03069",
@@ -1286,7 +1316,8 @@
     "prompt": 8093,
     "completion": 206
    },
-   "seconds": 4.2
+   "seconds": 4.2,
+   "cached": true
   },
   {
    "id": "financebench_id_00222",
@@ -1313,7 +1344,8 @@
     "prompt": 5948,
     "completion": 302
    },
-   "seconds": 5.5
+   "seconds": 5.5,
+   "cached": true
   },
   {
    "id": "financebench_id_00995",
@@ -1382,7 +1414,8 @@
     "prompt": 38712,
     "completion": 727
    },
-   "seconds": 15.1
+   "seconds": 15.1,
+   "cached": true
   },
   {
    "id": "financebench_id_01198",
@@ -1416,7 +1449,8 @@
     "prompt": 12253,
     "completion": 555
    },
-   "seconds": 9.1
+   "seconds": 9.1,
+   "cached": true
   },
   {
    "id": "financebench_id_00917",
@@ -1457,7 +1491,8 @@
     "prompt": 14737,
     "completion": 810
    },
-   "seconds": 11.8
+   "seconds": 11.8,
+   "cached": true
   },
   {
    "id": "financebench_id_01279",
@@ -1484,7 +1519,8 @@
     "prompt": 5690,
     "completion": 153
    },
-   "seconds": 3.6
+   "seconds": 3.6,
+   "cached": true
   },
   {
    "id": "financebench_id_00563",
@@ -1511,7 +1547,8 @@
     "prompt": 5826,
     "completion": 249
    },
-   "seconds": 6.0
+   "seconds": 6.0,
+   "cached": true
   },
   {
    "id": "financebench_id_00757",
@@ -1538,7 +1575,8 @@
     "prompt": 5311,
     "completion": 161
    },
-   "seconds": 3.8
+   "seconds": 3.8,
+   "cached": true
   },
   {
    "id": "financebench_id_00476",
@@ -1565,7 +1603,8 @@
     "prompt": 5667,
     "completion": 157
    },
-   "seconds": 3.7
+   "seconds": 3.7,
+   "cached": true
   },
   {
    "id": "financebench_id_01028",
@@ -1592,7 +1631,8 @@
     "prompt": 5376,
     "completion": 267
    },
-   "seconds": 4.9
+   "seconds": 4.9,
+   "cached": true
   },
   {
    "id": "financebench_id_00723",
@@ -1626,7 +1666,8 @@
     "prompt": 9480,
     "completion": 584
    },
-   "seconds": 8.5
+   "seconds": 8.5,
+   "cached": true
   },
   {
    "id": "financebench_id_00720",
@@ -1681,7 +1722,8 @@
     "prompt": 36274,
     "completion": 851
    },
-   "seconds": 14.3
+   "seconds": 14.3,
+   "cached": true
   },
   {
    "id": "financebench_id_01351",
@@ -1708,7 +1750,8 @@
     "prompt": 6434,
     "completion": 146
    },
-   "seconds": 3.7
+   "seconds": 3.7,
+   "cached": true
   },
   {
    "id": "financebench_id_01964",
@@ -1735,7 +1778,8 @@
     "prompt": 6481,
     "completion": 128
    },
-   "seconds": 3.6
+   "seconds": 3.6,
+   "cached": true
   },
   {
    "id": "financebench_id_01981",
@@ -1776,7 +1820,8 @@
     "prompt": 17561,
     "completion": 310
    },
-   "seconds": 6.9
+   "seconds": 6.9,
+   "cached": true
   },
   {
    "id": "financebench_id_05718",
@@ -1803,7 +1848,8 @@
     "prompt": 5886,
     "completion": 143
    },
-   "seconds": 3.4
+   "seconds": 3.4,
+   "cached": true
   },
   {
    "id": "financebench_id_04254",
@@ -1837,7 +1883,8 @@
     "prompt": 8235,
     "completion": 238
    },
-   "seconds": 6.4
+   "seconds": 6.4,
+   "cached": true
   },
   {
    "id": "financebench_id_00070",
@@ -1892,7 +1939,8 @@
     "prompt": 28003,
     "completion": 553
    },
-   "seconds": 9.9
+   "seconds": 9.9,
+   "cached": true
   },
   {
    "id": "financebench_id_02608",
@@ -1926,7 +1974,8 @@
     "prompt": 17959,
     "completion": 262
    },
-   "seconds": 5.6
+   "seconds": 5.6,
+   "cached": true
   },
   {
    "id": "financebench_id_04417",
@@ -1953,7 +2002,8 @@
     "prompt": 7132,
     "completion": 114
    },
-   "seconds": 5.3
+   "seconds": 5.3,
+   "cached": true
   },
   {
    "id": "financebench_id_00685",
@@ -2029,7 +2079,8 @@
     "prompt": 53979,
     "completion": 946
    },
-   "seconds": 15.6
+   "seconds": 15.6,
+   "cached": true
   },
   {
    "id": "financebench_id_01077",
@@ -2105,7 +2156,8 @@
     "prompt": 45600,
     "completion": 698
    },
-   "seconds": 13.1
+   "seconds": 13.1,
+   "cached": true
   },
   {
    "id": "financebench_id_01275",
@@ -2132,7 +2184,8 @@
     "prompt": 5907,
     "completion": 167
    },
-   "seconds": 4.2
+   "seconds": 4.2,
+   "cached": true
   },
   {
    "id": "financebench_id_00288",
@@ -2166,7 +2219,8 @@
     "prompt": 8579,
     "completion": 224
    },
-   "seconds": 4.4
+   "seconds": 4.4,
+   "cached": true
   },
   {
    "id": "financebench_id_00460",
@@ -2193,7 +2247,8 @@
     "prompt": 6037,
     "completion": 256
    },
-   "seconds": 5.0
+   "seconds": 5.0,
+   "cached": true
   },
   {
    "id": "financebench_id_01902",
@@ -2220,7 +2275,8 @@
     "prompt": 6182,
     "completion": 174
    },
-   "seconds": 4.0
+   "seconds": 4.0,
+   "cached": true
   },
   {
    "id": "financebench_id_04660",
@@ -2247,7 +2303,8 @@
     "prompt": 7253,
     "completion": 146
    },
-   "seconds": 3.8
+   "seconds": 3.8,
+   "cached": true
   },
   {
    "id": "financebench_id_03838",
@@ -2274,7 +2331,8 @@
     "prompt": 7630,
     "completion": 184
    },
-   "seconds": 4.2
+   "seconds": 4.2,
+   "cached": true
   },
   {
    "id": "financebench_id_07661",
@@ -2301,7 +2359,8 @@
     "prompt": 7628,
     "completion": 125
    },
-   "seconds": 3.5
+   "seconds": 3.5,
+   "cached": true
   },
   {
    "id": "financebench_id_10285",
@@ -2328,7 +2387,8 @@
     "prompt": 5921,
     "completion": 131
    },
-   "seconds": 3.7
+   "seconds": 3.7,
+   "cached": true
   },
   {
    "id": "financebench_id_00517",
@@ -2369,7 +2429,8 @@
     "prompt": 18742,
     "completion": 522
    },
-   "seconds": 9.1
+   "seconds": 9.1,
+   "cached": true
   },
   {
    "id": "financebench_id_01091",
@@ -2417,7 +2478,8 @@
     "prompt": 18678,
     "completion": 508
    },
-   "seconds": 8.7
+   "seconds": 8.7,
+   "cached": true
   },
   {
    "id": "financebench_id_00678",
@@ -2486,7 +2548,8 @@
     "prompt": 38693,
     "completion": 894
    },
-   "seconds": 14.3
+   "seconds": 14.3,
+   "cached": true
   },
   {
    "id": "financebench_id_01290",
@@ -2555,7 +2618,8 @@
     "prompt": 28112,
     "completion": 536
    },
-   "seconds": 12.0
+   "seconds": 12.0,
+   "cached": true
   },
   {
    "id": "financebench_id_00464",
@@ -2589,7 +2653,8 @@
     "prompt": 7292,
     "completion": 284
    },
-   "seconds": 5.1
+   "seconds": 5.1,
+   "cached": true
   },
   {
    "id": "financebench_id_00494",
@@ -2665,7 +2730,8 @@
     "prompt": 50068,
     "completion": 1091
    },
-   "seconds": 22.7
+   "seconds": 22.7,
+   "cached": true
   },
   {
    "id": "financebench_id_00585",
@@ -2699,7 +2765,8 @@
     "prompt": 12207,
     "completion": 254
    },
-   "seconds": 7.7
+   "seconds": 7.7,
+   "cached": true
   },
   {
    "id": "financebench_id_03473",
@@ -2747,7 +2814,8 @@
     "prompt": 24741,
     "completion": 517
    },
-   "seconds": 9.1
+   "seconds": 9.1,
+   "cached": true
   },
   {
    "id": "financebench_id_09724",
@@ -2774,7 +2842,8 @@
     "prompt": 6098,
     "completion": 205
    },
-   "seconds": 4.6
+   "seconds": 4.6,
+   "cached": true
   },
   {
    "id": "financebench_id_06272",
@@ -2808,7 +2877,8 @@
     "prompt": 8339,
     "completion": 301
    },
-   "seconds": 5.3
+   "seconds": 5.3,
+   "cached": true
   },
   {
    "id": "financebench_id_10130",
@@ -2842,7 +2912,8 @@
     "prompt": 10695,
     "completion": 339
    },
-   "seconds": 5.8
+   "seconds": 5.8,
+   "cached": true
   },
   {
    "id": "financebench_id_02981",
@@ -2869,7 +2940,8 @@
     "prompt": 7077,
     "completion": 255
    },
-   "seconds": 4.5
+   "seconds": 4.5,
+   "cached": true
   },
   {
    "id": "financebench_id_01346",
@@ -2896,7 +2968,8 @@
     "prompt": 6157,
     "completion": 134
    },
-   "seconds": 3.2
+   "seconds": 3.2,
+   "cached": true
   },
   {
    "id": "financebench_id_00005",
@@ -2923,7 +2996,8 @@
     "prompt": 5982,
     "completion": 242
    },
-   "seconds": 5.2
+   "seconds": 5.2,
+   "cached": true
   },
   {
    "id": "financebench_id_04209",
@@ -2950,7 +3024,8 @@
     "prompt": 5731,
     "completion": 110
    },
-   "seconds": 3.3
+   "seconds": 3.3,
+   "cached": true
   },
   {
    "id": "financebench_id_05915",
@@ -2991,7 +3066,8 @@
     "prompt": 22268,
     "completion": 334
    },
-   "seconds": 6.5
+   "seconds": 6.5,
+   "cached": true
   },
   {
    "id": "financebench_id_00790",
@@ -3046,7 +3122,8 @@
     "prompt": 26175,
     "completion": 524
    },
-   "seconds": 9.6
+   "seconds": 9.6,
+   "cached": true
   },
   {
    "id": "financebench_id_01107",
@@ -3182,7 +3259,8 @@
     "prompt": 54170,
     "completion": 1273
    },
-   "seconds": 20.2
+   "seconds": 20.2,
+   "cached": true
   },
   {
    "id": "financebench_id_01244",
@@ -3209,7 +3287,8 @@
     "prompt": 5976,
     "completion": 172
    },
-   "seconds": 3.9
+   "seconds": 3.9,
+   "cached": true
   },
   {
    "id": "financebench_id_00839",
@@ -3236,7 +3315,8 @@
     "prompt": 5323,
     "completion": 176
    },
-   "seconds": 3.9
+   "seconds": 3.9,
+   "cached": true
   },
   {
    "id": "financebench_id_00822",
@@ -3305,7 +3385,8 @@
     "prompt": 21258,
     "completion": 596
    },
-   "seconds": 11.2
+   "seconds": 11.2,
+   "cached": true
   },
   {
    "id": "financebench_id_04103",
@@ -3339,7 +3420,8 @@
     "prompt": 9013,
     "completion": 663
    },
-   "seconds": 9.5
+   "seconds": 9.5,
+   "cached": true
   },
   {
    "id": "financebench_id_03471",
@@ -3366,7 +3448,8 @@
     "prompt": 6650,
     "completion": 160
    },
-   "seconds": 3.8
+   "seconds": 3.8,
+   "cached": true
   },
   {
    "id": "financebench_id_04854",
@@ -3393,7 +3476,8 @@
     "prompt": 6384,
     "completion": 163
    },
-   "seconds": 4.1
+   "seconds": 4.1,
+   "cached": true
   },
   {
    "id": "financebench_id_10136",
@@ -3427,7 +3511,8 @@
     "prompt": 9163,
     "completion": 270
    },
-   "seconds": 6.0
+   "seconds": 6.0,
+   "cached": true
   },
   {
    "id": "financebench_id_00956",
@@ -3461,12 +3546,49 @@
     "prompt": 8886,
     "completion": 453
    },
-   "seconds": 6.9
+   "seconds": 6.9,
+   "cached": true
   },
   {
    "id": "financebench_id_00669",
    "kind": "domain-relevant",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate identifies all four reference drivers with the correct direction and segment attribution, and the additional amortization detail does not contradict the reference.",
+   "answer": "Johnson & Johnson\u2019s reported gross margin fell **0.9 percentage points, from 68.2% in FY2021 to 67.3% in FY2022**. Sales rose 1.3% to $94.94 billion, but cost of products sold rose 4.1% to $31.09 billion. Gross profit was nearly flat at $63.85 billion versus $63.92 billion. (J&J FY2022 earnings release, p. 11.)\n\nJ&J attributed the higher cost of products sold as a share of revenue to **one-time COVID-19 vaccine manufacturing exit costs, unfavorable currency effects in Pharmaceuticals, and commodity inflation in MedTech and Consumer Health**. Consumer Health supply-chain benefits partially offset those pressures. Intangible asset amortization included in cost of products sold also declined, from $4.7 billion to $4.3 billion, cushioning the reported decline. (J&J FY2022 Form 10-K, MD&A, printed p. 28.)\n\nGross margin **is useful** for tracking product costs relative to sales, but it is not a complete measure of J&J\u2019s profitability. The consolidated figure blends Pharmaceuticals, MedTech, and Consumer Health, and it excludes major expenses such as R&D, which was $14.60 billion, or 15.4% of FY2022 sales. Segment profitability is a useful complement. (FY2022 earnings release, p. 11; FY2022 Form 10-K, PDF p. 36.)\n\nAnswer: J&J\u2019s FY2022 gross margin fell to 67.3%, down 0.9 percentage points, driven by vaccine manufacturing exit costs, currency headwinds, and commodity inflation, partly offset by Consumer Health supply-chain benefits and lower amortization.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "gross profit cost of products sold 2022 2021 gross margin mix inflation",
+      "document": "JOHNSON_JOHNSON_2022_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "gross profit cost of products sold fiscal year 2022 2021 adjusted",
+      "document": "JOHNSON_JOHNSON_2022Q4_EARNINGS"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"456\" \"manufacturing\" \"COVID-19\" cost products sold",
+      "document": "JOHNSON_JOHNSON_2022_10K"
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 15413,
+    "completion": 608
+   },
+   "seconds": 11.6
   },
   {
    "id": "financebench_id_00711",
@@ -3500,317 +3622,2471 @@
     "prompt": 7755,
     "completion": 358
    },
-   "seconds": 5.8
+   "seconds": 5.8,
+   "cached": true
   },
   {
    "id": "financebench_id_00651",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": false,
+   "lenient": true,
+   "why": "The candidate\u2019s 6.0% forecast implies acceleration rather than the reference\u2019s slight slowdown to 3.5%, but using July guidance is reasonable because the question specifies no forecast date.",
+   "answer": "Yes. On a like-for-like basis including Consumer Health, Johnson & Johnson\u2019s adjusted diluted EPS rose **3.6% to $10.15** in FY2022, from **$9.80** in FY2021. Its initial FY2023 guidance was **$10.45\u2013$10.65**, or **4.0% growth at the midpoint**. By July, J&J had raised that forecast to **$10.70\u2013$10.80**, or **6.0% growth at the midpoint**. (FY2022 earnings release, pp. 2 and 5; August 30, 2023 Form 8-K, p. 6.)\n\nAfter separating Kenvue, J&J projected **12.5% growth at the midpoint** on adjusted diluted EPS of **$10.00\u2013$10.10**. That forecast excluded Consumer Health and used a restated FY2022 base of **$8.93**, so it isn\u2019t directly comparable with the original 3.6% growth figure. (August 30, 2023 Form 8-K, pp. 6 and 16.)\n\nAnswer: Yes\u2014on a comparable basis, July guidance implied FY2023 adjusted EPS growth of 6.0%, up from 3.6% in FY2022.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "adjusted EPS full year 2023 guidance growth",
+      "document": "JOHNSON_JOHNSON_2023Q2_EARNINGS"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "adjusted EPS full year 2022 2021 growth guidance",
+      "document": "JOHNSON_JOHNSON_2022Q4_EARNINGS"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "adjusted EPS 2023 guidance growth 2022",
+      "document": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "2022 2021 full year adjusted net earnings diluted EPS 8.93 8.60 continuing operations",
+      "document": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "2022 Full-Year adjusted EPS of $10.15 increasing 3.6% 2023 full-year guidance",
+      "document": "JOHNSON_JOHNSON_2022Q4_EARNINGS"
+     }
+    }
+   ],
+   "turns": 4,
+   "tokens": {
+    "prompt": 25929,
+    "completion": 570
+   },
+   "seconds": 13.3
   },
   {
    "id": "financebench_id_01484",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": false,
+   "lenient": true,
+   "why": "The final line gives the correct 3.6-percentage-point gap but omits the individual rates; the preceding text states both the 3.0% U.S. increase and the 0.6% international decline.",
+   "answer": "Johnson & Johnson\u2019s FY2022 U.S. sales rose **3.0%** year over year, from **$47.156 billion to $48.580 billion**, while international sales fell **0.6%**, from **$46.619 billion to $46.363 billion**. Excluding currency translation, international sales grew **9.1%**, versus **3.0%** in the U.S. (J&J Q4 and FY2022 earnings release, p. 2, \u201cRegional Sales Results.\u201d)\n\nAnswer: On a reported basis, U.S. sales growth outpaced international sales growth by 3.6 percentage points.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "2022 2021 International U.S. sales increase 2022 worldwide sales growth currency",
+      "document": "JOHNSON_JOHNSON_2022_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Full Year 2022 2021 US International reported operational sales",
+      "document": "JOHNSON_JOHNSON_2022Q4_EARNINGS"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 9957,
+    "completion": 265
+   },
+   "seconds": 6.4
   },
   {
    "id": "financebench_id_01488",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate correctly identifies the Consumer Health segment, and the added Kenvue detail does not change the answer.",
+   "answer": "Johnson & Johnson\u2019s August 30, 2023 Form 8-K (Exhibit 99.1, p. 4) states that it will report the Consumer Health business as discontinued operations following the separation of Kenvue Inc.\n\nAnswer: The Consumer Health segment, now Kenvue Inc.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Kenvue Consumer Health discontinued operations August 30 2023",
+      "document": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 6454,
+    "completion": 135
+   },
+   "seconds": 6.6
   },
   {
    "id": "financebench_id_01490",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate reports the same approximate $20 billion gain from the Consumer Health separation as the reference.",
+   "answer": "Johnson & Johnson\u2019s August 30, 2023 Form 8-K (Exhibit 99.1, page 4) states that the Kenvue separation would result in a gain of approximately **$20 billion**, to be reported in discontinued operations in the third quarter of 2023.\n\nAnswer: Approximately $20 billion.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "gain separation consumer health Kenvue billion August 30",
+      "document": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 6597,
+    "completion": 139
+   },
+   "seconds": 4.1
   },
   {
    "id": "financebench_id_01491",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate states $13.2 billion in cash proceeds, exactly matching the reference.",
+   "answer": "Johnson & Johnson\u2019s August 30, 2023 Form 8-K (Exhibit 99.1, page 4) reports that the company secured **$13.2 billion in cash proceeds** from Kenvue\u2019s debt offering and initial public offering.\n\nAnswer: $13.2 billion.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Kenvue cash proceeds separation billion",
+      "document": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 6596,
+    "completion": 129
+   },
+   "seconds": 3.8
   },
   {
    "id": "financebench_id_01487",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate matches the reference: net earnings as a percent of sales increased from 20.0% to 20.1%, a rise of 0.1 percentage point.",
+   "answer": "Johnson & Johnson\u2019s Q2 FY2023 earnings release (page 10) reports:\n\n| Quarter | Net earnings | Sales | Net earnings as a percent of sales |\n|---|---:|---:|---:|\n| Q2 FY2023 | $5,144 million | $25,530 million | 20.1% |\n| Q2 FY2022 | $4,814 million | $24,020 million | 20.0% |\n\nAnswer: Yes, reported net earnings as a percent of sales increased by 0.1 percentage point, from 20.0% to 20.1%.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "net earnings as a percent of sales second quarter 2023 2022 consolidated statement",
+      "document": "JOHNSON_JOHNSON_2023Q2_EARNINGS"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 6259,
+    "completion": 199
+   },
+   "seconds": 4.7
   },
   {
    "id": "financebench_id_00299",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate identifies Corporate as the overall lowest at \u2212$473 million, and the separate comparison among the four major reportable segments does not contradict that answer.",
+   "answer": "JPMorgan Chase\u2019s Q1 2021 Form 10-Q (p. 19) reports total net revenue on a managed basis of **\u2212$473 million** for Corporate and **$2,393 million** for Commercial Banking, the lowest of its four major reportable business segments.\n\nAnswer: Corporate had the lowest overall net revenue; Commercial Banking was lowest among the four major reportable business segments.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "segment total net revenue Consumer Community Banking Corporate Investment Bank Commercial Banking Asset Wealth Management 2021 managed basis",
+      "document": "JPMORGAN_2021Q1_10Q"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 6073,
+    "completion": 153
+   },
+   "seconds": 4.0
   },
   {
    "id": "financebench_id_02119",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": false,
+   "lenient": true,
+   "why": "The $82.31 estimate does not match the reference\u2019s $66.56 per share, but using common book value is a reasonable interpretation when all assets are assumed to sell at their reported values.",
+   "answer": "**$82.31 per common share** is the book-value estimate as of March 31, 2021, assuming JPMorgan Chase sold all assets at their reported values, paid all liabilities and preferred shareholders in full, and incurred no liquidation costs.\n\n| Item | March 31, 2021 | JPMorgan Chase Q1 2021 Form 10-Q |\n|---|---:|---|\n| Total assets | $3,689,336 million | p. 81 |\n| Less: Total liabilities | $3,408,622 million | p. 81 |\n| Less: Preferred stock | $31,563 million | p. 81 |\n| Remaining common equity | $249,151 million | p. 17 |\n| Common shares outstanding | 3,027.1 million | p. 3 |\n\nDividing $249,151 million by 3,027.1 million shares gives **$82.31 per share**, matching JPMorgan\u2019s reported book value per share (p. 3).\n\nThe filing does not establish an actual bankruptcy payout. Common shareholders are paid last and could receive **$0** if asset-sale proceeds do not cover liquidation costs and higher-priority claims.\n\nAnswer: $82.31 per common share at reported book values; actual bankruptcy recovery is unknown and could be $0.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "book value per share common shares outstanding total assets total liabilities preferred stock March 31 2021",
+      "document": "JPMORGAN_2021Q1_10Q"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"Book value per share\" \"Common shares outstanding\" March 31 2021 82.30 total assets total liabilities consolidated balance sheets",
+      "document": "JPMORGAN_2021Q1_10Q"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"3,408,622\" \"3,689,336\" total liabilities preferred stock consolidated balance sheets",
+      "document": "JPMORGAN_2021Q1_10Q"
+     }
+    }
+   ],
+   "turns": 4,
+   "tokens": {
+    "prompt": 22855,
+    "completion": 454
+   },
+   "seconds": 9.2
   },
   {
    "id": "financebench_id_00206",
    "kind": "domain-relevant",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate matches the reference by explaining that JPM is a financial institution that does not report gross profit, so the gross-margin consistency test does not apply.",
+   "answer": "**Gross margin is not a meaningful metric for JPMorgan Chase (JPM), so the roughly 2-percentage-point year-over-year test does not apply.**\n\nGross margin subtracts cost of goods sold from revenue. JPMorgan\u2019s consolidated income statement reports neither cost of goods sold nor gross profit. Instead, it subtracts interest expense from interest income to arrive at **net interest income**, adds noninterest revenue (such as fees and trading revenue), and reports noninterest expenses and provisions for credit losses separately. Treating interest expense as cost of goods sold would not produce a comparable gross margin. (JPMorgan Chase 2022 Form 10-K, p. 159.)\n\nTwo more useful measures show different trends:\n\n| Metric | 2020 | 2021 | 2022 | Source |\n|---|---:|---:|---:|---|\n| Net yield on average interest-earning assets (managed basis) | 1.98% | 1.64% | 2.00% | 2022 Form 10-K, p. 59 |\n| Overhead ratio (noninterest expense \u00f7 total net revenue) | 56% | 59% | 59% | 2022 Form 10-K, p. 44 |\n\nNet yield moved by less than half a percentage point in each year-over-year comparison, while the reported overhead ratio rose by about 3 percentage points in 2021 and was unchanged in 2022.\n\nAnswer: JPM\u2019s gross-margin consistency is not applicable; use net interest yield to assess interest-earning profitability and the overhead ratio to assess operating efficiency.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "consolidated statements of income total net revenue total interest expense noninterest expense provision for credit losses 2022 2021 2020 net yield interest earning assets overhead ratio",
+      "document": "JPMORGAN_2022_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Consolidated Statements of Income 128,695 121,649 interest income interest expense 76,140",
+      "document": "JPMORGAN_2022_10K"
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 15060,
+    "completion": 497
+   },
+   "seconds": 9.0
   },
   {
    "id": "financebench_id_00394",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate correctly identifies Corporate & Investment Bank, and $3.725 billion equals the reference\u2019s $3,725 million.",
+   "answer": "JPMorgan Chase\u2019s Q2 2022 Form 10-Q (p. 21) reports the following net income for the three months ended June 30, 2022:\n\n| Business segment | Net income |\n|---|---:|\n| Corporate & Investment Bank | $3,725 million |\n| Consumer & Community Banking | $3,100 million |\n| Asset & Wealth Management | $1,004 million |\n| Commercial Banking | $994 million |\n\nAnswer: Corporate & Investment Bank had the highest net income at $3.725 billion.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "segment net income Consumer Community Banking Corporate Investment Bank Commercial Banking Asset Wealth Management three months ended June 30 2022",
+      "document": "JPMORGAN_2022Q2_10Q"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 6961,
+    "completion": 186
+   },
+   "seconds": 5.4
   },
   {
    "id": "financebench_id_02049",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate matches the reference by stating that JPMorgan Chase\u2019s risk, as measured by VaR, decreased from Q2 2022 to Q2 2023.",
+   "answer": "JPMorgan Chase\u2019s average firmwide value-at-risk (VaR) fell from **$54 million in Q2 2022 to $47 million in Q2 2023**, a decrease of **$7 million (about 13%)**. Maximum VaR also fell, from **$71 million to $56 million**. Both figures come from the \u201cTotal VaR\u201d table on page 85 of JPMorgan Chase\u2019s Q2 2023 Form 10-Q.\n\nAnswer: Yes, JPMorgan Chase\u2019s measured market risk decreased year over year on a firmwide VaR basis.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "VaR average second quarter 2023 2022 market risk",
+      "document": "JPMORGAN_2023Q2_10Q"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 6097,
+    "completion": 185
+   },
+   "seconds": 4.6
   },
   {
    "id": "financebench_id_10499",
    "kind": "metrics-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate\u2019s final answer of 6.25 times matches the reference to two decimal places.",
+   "answer": "Kraft Heinz\u2019s FY2019 Form 10-K reports cost of products sold of **$16,830 million** (Consolidated Statements of Income, p. 45). Year-end inventory was **$2,667 million** in FY2018 and **$2,721 million** in FY2019 (Consolidated Balance Sheets, p. 47).\n\nAverage inventory = ($2,667 million + $2,721 million) \u00f7 2 = $2,694 million.  \nInventory turnover = $16,830 million \u00f7 $2,694 million = **6.25 times**.\n\nAnswer: 6.25 times.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Consolidated Balance Sheets inventories total assets December 28 December 29",
+      "document": "KRAFTHEINZ_2019_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Consolidated Statements of Income cost of products sold net sales December 2019",
+      "document": "KRAFTHEINZ_2019_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 8690,
+    "completion": 280
+   },
+   "seconds": 5.6
   },
   {
    "id": "financebench_id_04412",
    "kind": "metrics-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate\u2019s calculation of 65,398 divided by 49,119 rounds to 1.33\u00d7, matching the reference.",
+   "answer": "Lockheed Martin\u2019s FY2020 Form 10-K reports net sales of **$65,398 million** (Consolidated Statements of Earnings, p. 67) and year-end total assets of **$47,528 million** for FY2019 and **$50,710 million** for FY2020 (Consolidated Balance Sheets, p. 69).\n\nAverage total assets were \\((47{,}528 + 50{,}710) / 2 = \\$49{,}119\\) million. Dividing FY2020 net sales by average total assets gives \\(65{,}398 / 49{,}119 \\approx 1.33\\).\n\nAnswer: **1.33\u00d7**",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "consolidated balance sheets total assets 2020 2019 consolidated statements earnings total net sales 65,398",
+      "document": "LOCKHEEDMARTIN_2020_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Consolidated Balance Sheets 50,710 47,528 total assets",
+      "document": "LOCKHEEDMARTIN_2020_10K"
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 15150,
+    "completion": 270
+   },
+   "seconds": 8.5
   },
   {
    "id": "financebench_id_03031",
    "kind": "metrics-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate subtracts current liabilities from current assets and reports USD 5,818 million, exactly matching the reference.",
+   "answer": "Lockheed Martin\u2019s December 31, 2021 consolidated balance sheet (FY2021 Form 10-K, p. 68) reports total current assets of $19,815 million and total current liabilities of $13,997 million.\n\nNet working capital = $19,815 million \u2212 $13,997 million = $5,818 million.\n\nAnswer: USD 5,818 million.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "consolidated balance sheets total current assets total current liabilities December 31 2021",
+      "document": "LOCKHEEDMARTIN_2021_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 5967,
+    "completion": 147
+   },
+   "seconds": 4.5
   },
   {
    "id": "financebench_id_03718",
    "kind": "metrics-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate uses reported net sales to calculate a two-year CAGR of approximately 0.447%, which rounds to the reference answer of 0.4%.",
+   "answer": "Lockheed Martin\u2019s FY2022 Form 10-K (p. 63, Consolidated Statements of Earnings) reports total net sales of **$65,398 million in FY2020** and **$65,984 million in FY2022**.\n\nTwo-year CAGR = \\(\\left[(65{,}984 / 65{,}398)^{1/2} - 1\\right] \\times 100 \\approx 0.447\\%\\).\n\nAnswer: **0.4%**",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "consolidated statements of earnings total net sales 2022 2021 2020",
+      "document": "LOCKHEEDMARTIN_2022_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 6599,
+    "completion": 173
+   },
+   "seconds": 3.9
   },
   {
    "id": "financebench_id_04171",
    "kind": "metrics-generated",
-   "skipped": true
+   "strict": false,
+   "lenient": true,
+   "why": "$302.578 million rounds to $302.58 million at the reference\u2019s two-decimal precision, but it matches $303 million to the nearest million.",
+   "answer": "MGM Resorts International\u2019s FY2018 Form 10-K lists accounts payable of **$302,578 thousand** as of December 31, 2018, on its consolidated balance sheet (p. 55). Dividing by 1,000 converts the figure to USD millions.\n\nAnswer: **$302.578 million**.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "consolidated balance sheets accounts payable current liabilities December 31 2018",
+      "document": "MGMRESORTS_2018_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 6057,
+    "completion": 132
+   },
+   "seconds": 4.2
   },
   {
    "id": "financebench_id_03849",
    "kind": "metrics-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate\u2019s final answer of 7.9% exactly matches the reference.",
+   "answer": "MGM Resorts\u2019 FY2018\u2013FY2020 average capex as a percentage of revenue was **7.9%**, calculated as the simple average of the three annual ratios.\n\n| Fiscal year | Capex ($ thousands) | Revenue ($ thousands) | Capex / revenue |\n|---|---:|---:|---:|\n| 2018 | 1,486,843 | 11,763,096 | 12.64% |\n| 2019 | 739,006 | 12,899,672 | 5.73% |\n| 2020 | 270,579 | 5,162,082 | 5.24% |\n\nSource: MGM Resorts\u2019 FY2020 Form 10-K, Consolidated Statements of Cash Flows (p. 65) and Consolidated Statements of Operations (p. 63). Capex is the cash outflow for \u201cCapital expenditures, net of construction payable,\u201d shown as a positive amount.\n\nAnswer: 7.9%",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "consolidated statements cash flows capital expenditures investing activities",
+      "document": "MGMRESORTS_2020_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "consolidated statements operations net revenues casino rooms food beverage 2020 2019 2018",
+      "document": "MGMRESORTS_2020_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 11893,
+    "completion": 377
+   },
+   "seconds": 8.3
   },
   {
    "id": "financebench_id_01254",
    "kind": "domain-relevant",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate matches the reference by confirming that MGM paid an annual dividend of $0.01 per common share in FY2022.",
+   "answer": "MGM Resorts International\u2019s FY2022 Form 10-K states that it maintained an annual dividend of **$0.01 per common share** throughout 2022 (p. 32, \u201cDividend Policy\u201d). The company announced the suspension of dividends on February 8, 2023, after FY2022 ended.\n\nAnswer: Yes. MGM Resorts paid dividends totaling $0.01 per common share in FY2022.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "dividends paid common stock 2022 per share cash dividends",
+      "document": "MGMRESORTS_2022_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Balances December 31 2022 dividends declared and paid to common shareholders ($0.01 per share) retained earnings repurchases",
+      "document": "MGMRESORTS_2022_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"Dividends paid to common shareholders\" financing cash flows dividends cash",
+      "document": "MGMRESORTS_2022_10K"
+     }
+    }
+   ],
+   "turns": 4,
+   "tokens": {
+    "prompt": 21267,
+    "completion": 265
+   },
+   "seconds": 7.3
   },
   {
    "id": "financebench_id_00382",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate correctly identifies Las Vegas Strip Resorts as the highest contributor; the question asks which region led, not its percentage contribution.",
+   "answer": "MGM Resorts\u2019 FY2022 Form 10-K (p. 97) reports Adjusted Property EBITDAR of **$3.142 billion** for Las Vegas Strip Resorts, **$1.295 billion** for Regional Operations, and a **$203.1 million loss** for MGM China.\n\nAnswer: Las Vegas Strip Resorts had the highest FY2022 EBITDAR contribution.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "2022 Adjusted Property EBITDAR Las Vegas Strip Resorts Regional Operations MGM China table",
+      "document": "MGMRESORTS_2022_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 5947,
+    "completion": 143
+   },
+   "seconds": 4.1
   },
   {
    "id": "financebench_id_01911",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": false,
+   "lenient": true,
+   "why": "The reported \u22123.25\u00d7 differs from the reference\u2019s 0\u00d7, but it is the direct quotient of negative Adjusted EBIT and interest expense, and both treatments indicate no interest coverage.",
+   "answer": "MGM Resorts\u2019 FY2022 interest coverage ratio was **\u22123.25\u00d7**, using Adjusted EBIT derived from MGM\u2019s reported Adjusted EBITDAR.\n\nMGM\u2019s FY2022 earnings release (p. 14) reports **$3,497.254 million** in Adjusted EBITDAR, **$3,482.050 million** in depreciation and amortization, and **$1,950.566 million** in triple-net operating lease and ground lease rent expense. Subtracting depreciation, amortization, and rent gives **\u2212$1,935.362 million** in Adjusted EBIT. Dividing by **$594.954 million** in annual interest expense, net of amounts capitalized (p. 11), gives the coverage ratio.\n\nAnswer: **\u22123.25\u00d7**.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"Adjusted EBIT\" consolidated reconciliation 2022 depreciation interest expense",
+      "document": "MGMRESORTS_2022Q4_EARNINGS"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "2022 interest expense adjusted EBIT adjusted EBITDAR consolidated statements operations",
+      "document": "MGMRESORTS_2022_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"Adjusted EBIT\" \"Adjusted EBITDA\" 2022 MGM",
+      "document": "MGMRESORTS_2022_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"3,497,254\" \"3,482,050\" \"1,950,566\"",
+      "document": "MGMRESORTS_2022Q4_EARNINGS"
+     }
+    }
+   ],
+   "turns": 4,
+   "tokens": {
+    "prompt": 24756,
+    "completion": 484
+   },
+   "seconds": 9.6
   },
   {
    "id": "financebench_id_01912",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate correctly identifies MGM China as the weakest region and matches the reference\u2019s 44% revenue decline for FY2022.",
+   "answer": "**MGM China (Macau)** had the weakest topline performance in FY2022. Net revenue fell **44% year over year**, from **$1.2 billion** to **$674 million**, amid COVID-19-related property closures and travel restrictions (MGM Resorts FY2022 Form 10-K, p. 40). By contrast, Las Vegas Strip Resorts grew **77%** and Regional Operations grew **12%** (p. 38).\n\nAnswer: MGM China (Macau), with FY2022 net revenue down 44% year over year.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "2022 2021 net revenues Las Vegas Strip Resorts Regional Operations MGM China decreased 2022",
+      "document": "MGMRESORTS_2022_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "MGM China net revenues 674 2022 1.2 billion 2021 44%",
+      "document": "MGMRESORTS_2022_10K"
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 13050,
+    "completion": 238
+   },
+   "seconds": 7.5
   },
   {
    "id": "financebench_id_00407",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate correctly identifies corporate bonds as MGM\u2019s largest short-term debt investment, accounting for about 82% of the total.",
+   "answer": "As of June 30, 2023, MGM Resorts held **$416.42 million in corporate bonds**, about **82%** of its **$507.73 million** in total short-term investments (Q2 FY2023 Form 10-Q, p. 11).\n\nAnswer: Corporate bonds.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "short-term investments debt securities treasury corporate agency",
+      "document": "MGMRESORTS_2023Q2_10Q"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 5762,
+    "completion": 122
+   },
+   "seconds": 3.5
   },
   {
    "id": "financebench_id_04700",
    "kind": "metrics-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate reports FY2016 COGS of USD 32,780 million, exactly matching the reference.",
+   "answer": "Microsoft\u2019s FY2016 income statement reports **total cost of revenue** (COGS) of USD 32,780 million: USD 17,880 million for products and USD 14,900 million for services and other. The fiscal year ended June 30, 2016. (Microsoft FY2016 Form 10-K, p. 52)\n\nAnswer: USD 32,780 million.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "INCOME STATEMENTS Year Ended June 30 2016 Total cost of revenue gross margin",
+      "document": "MICROSOFT_2016_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 6374,
+    "completion": 149
+   },
+   "seconds": 4.0
   },
   {
    "id": "financebench_id_00552",
    "kind": "domain-relevant",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate correctly answers no and reports a $2.544 billion decrease, which rounds to the reference\u2019s $2.5 billion.",
+   "answer": "Microsoft\u2019s total balance-sheet debt fell from **$49.781 billion** at June 30, 2022, to **$47.237 billion** at June 30, 2023\u2014a decrease of **$2.544 billion (5.1%)**.\n\n| Debt ($ billions) | FY2022 | FY2023 |\n|---|---:|---:|\n| Current portion of long-term debt | 2.749 | 5.247 |\n| Long-term debt, excluding current portion | 47.032 | 41.990 |\n| **Total debt** | **49.781** | **47.237** |\n\nSource: Microsoft FY2023 Form 10-K, Balance Sheets (p. 60) and Note 11\u2014Debt (p. 81).\n\nAnswer: No. Total debt decreased by 5.1%, even though the portion due within one year increased.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "balance sheets short-term debt current portion of long-term debt June 30 2023 2022",
+      "document": "MICROSOFT_2023_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 6147,
+    "completion": 256
+   },
+   "seconds": 5.2
   },
   {
    "id": "financebench_id_04458",
    "kind": "metrics-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate\u2019s 5.43% EBITDA margin rounds to the reference answer of 5.4%, satisfying both standards.",
+   "answer": "Netflix\u2019s FY2015 unadjusted EBITDA margin was **5.43%**.\n\n| FY2015 metric | Amount ($ thousands) | Netflix FY2015 Form 10-K |\n|---|---:|---|\n| Revenue | 6,779,511 | Consolidated Statements of Operations, p. 38 |\n| Reported operating income | 305,826 | Consolidated Statements of Operations, p. 38 |\n| Depreciation and amortization of property, equipment and intangibles | 62,283 | Consolidated Statements of Cash Flows, p. 40 |\n\nUsing the cash flow statement\u2019s D&A line, without adding back separately reported streaming and DVD content amortization:\n\n**Unadjusted EBITDA** = $305,826 thousand + $62,283 thousand = **$368,109 thousand**.  \n**Unadjusted EBITDA margin** = $368,109 \u00f7 $6,779,511 \u00d7 100 = **5.43%**.\n\nAnswer: 5.43%.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "CONSOLIDATED STATEMENTS OF OPERATIONS Revenues Operating income 2015 2014",
+      "document": "NETFLIX_2015_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "CONSOLIDATED STATEMENTS OF CASH FLOWS Depreciation and amortization 2015",
+      "document": "NETFLIX_2015_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 8496,
+    "completion": 366
+   },
+   "seconds": 6.4
   },
   {
    "id": "financebench_id_03282",
    "kind": "metrics-generated",
-   "skipped": true
+   "strict": false,
+   "lenient": true,
+   "why": "In USD millions, 5,466.312 rounds to 5,466.31 at the reference\u2019s two-decimal precision, not 5,466.00, but the difference is immaterial under lenient grading.",
+   "answer": "Netflix\u2019s FY2017 Form 10-K (Consolidated Balance Sheets, p. 43) reports total current liabilities of $5,466,312 thousand as of December 31, 2017. Dividing by 1,000 converts the figure to USD millions.\n\nAnswer: **$5,466.312 million**.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Consolidated balance sheets total current liabilities December 31 2017",
+      "document": "NETFLIX_2017_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 6098,
+    "completion": 130
+   },
+   "seconds": 3.7
   },
   {
    "id": "financebench_id_04302",
    "kind": "metrics-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate\u2019s final answer of 55.1% exactly matches the reference in value, units, and precision.",
+   "answer": "Nike\u2019s FY2018 Form 10-K, Consolidated Statements of Income (p. 44), reports cost of goods sold as \u201ccost of sales.\u201d\n\n| Fiscal year | Cost of sales ($ millions) | Revenue ($ millions) | Cost of sales / revenue |\n|---|---:|---:|---:|\n| FY2016 | 17,405 | 32,376 | 53.8% |\n| FY2017 | 19,038 | 34,350 | 55.4% |\n| FY2018 | 20,441 | 36,397 | 56.2% |\n\nTaking the simple average of the three annual ratios before rounding gives **55.1%**.\n\nAnswer: 55.1%",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "CONSOLIDATED STATEMENTS OF INCOME Revenues Cost of sales 2018 2017 2016 36,397",
+      "document": "NIKE_2018_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 6373,
+    "completion": 251
+   },
+   "seconds": 5.2
   },
   {
    "id": "financebench_id_03531",
    "kind": "metrics-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate\u2019s USD 16,525 million exactly matches the reference value of USD 16,525.00 million.",
+   "answer": "Nike\u2019s FY2019 Form 10-K lists total current assets of $16,525 million as of May 31, 2019, on its Consolidated Balance Sheets (p. 52).\n\nAnswer: USD 16,525 million.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "CONSOLIDATED BALANCE SHEETS Total current assets May 31 2019",
+      "document": "NIKE_2019_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "16,525 15,134 23,717 inventories total current assets cash equivalents",
+      "document": "NIKE_2019_10K"
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 13473,
+    "completion": 158
+   },
+   "seconds": 8.3
   },
   {
    "id": "financebench_id_04080",
    "kind": "metrics-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate correctly calculates Nike\u2019s FY2021 inventory turnover as 3.46 times, exactly matching the reference.",
+   "answer": "Nike\u2019s FY2021 Form 10-K reports cost of sales of **$24,576 million** (Consolidated Statements of Income, p. 57) and year-end inventories of **$7,367 million in FY2020** and **$6,854 million in FY2021** (Consolidated Balance Sheets, p. 59).\n\nAverage inventory was \\((7{,}367 + 6{,}854) / 2 = \\$7{,}110.50\\) million. Dividing FY2021 cost of sales by average inventory gives \\(24{,}576 / 7{,}110.50 = 3.46\\), rounded to two decimal places.\n\nAnswer: 3.46 times.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "CONSOLIDATED STATEMENTS OF INCOME Cost of sales 2021 2020",
+      "document": "NIKE_2021_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "CONSOLIDATED BALANCE SHEETS 2021 2020 Inventories total current assets",
+      "document": "NIKE_2021_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 8117,
+    "completion": 300
+   },
+   "seconds": 5.6
   },
   {
    "id": "financebench_id_01163",
    "kind": "domain-relevant",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate matches the reference by identifying operating activities as Nike\u2019s largest source of cash flow in FY2023.",
+   "answer": "Nike\u2019s FY2023 Consolidated Statements of Cash Flows show the following net cash flows for the year ended May 31, 2023 (FY2023 Form 10-K, p. 62):\n\n| Activity | Net cash flow |\n|---|---:|\n| Operating | **+$5,841 million** |\n| Investing | +$564 million |\n| Financing | \u2212$7,447 million |\n\nAnswer: Operating activities brought in the most cash, generating $5.841 billion in FY2023.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "CONSOLIDATED STATEMENTS OF CASH FLOWS Cash provided by operations Cash provided (used) by investing activities financing activities",
+      "document": "NIKE_2023_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 5732,
+    "completion": 176
+   },
+   "seconds": 4.3
   },
   {
    "id": "financebench_id_00080",
    "kind": "domain-relevant",
-   "skipped": true
+   "strict": false,
+   "lenient": true,
+   "why": "The candidate\u2019s $12.416 billion does not match the reference\u2019s $1.6 billion after rounding, but its calculation from current assets less current liabilities supports the same conclusion that working capital was positive.",
+   "answer": "Yes. PayPal had **positive working capital of $12.416 billion** as of December 31, 2022. Its FY2022 Form 10-K reports **$57.517 billion in current assets** and **$45.101 billion in current liabilities** (Consolidated Balance Sheets, p. 61). Working capital is the difference between those two amounts.\n\nWorking capital is relevant as a balance-sheet measure, but it is **not a good standalone measure of cash available to run PayPal\u2019s business**. Its payments platform accounts for large balances on both sides: **$36.357 billion in funds receivable and customer accounts** and **$40.107 billion in funds payable and amounts due to customers** (p. 61). For a clearer view of corporate liquidity, PayPal separately reported **$13.723 billion in cash, cash equivalents, and investments**, excluding assets related to funds receivable and customer accounts, restricted cash, and strategic investments (p. 45).\n\nAnswer: Yes\u2014PayPal had $12.416 billion in positive working capital at FY2022 year-end, but that figure is not a proxy for cash available for corporate use.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "total current assets total current liabilities consolidated balance sheets funds receivable customer accounts funds payable",
+      "document": "PAYPAL_2022_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "liquidity capital resources excluded assets related to customer balances not use for corporate purposes cash cash equivalents investments operating activities",
+      "document": "PAYPAL_2022_10K"
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 12564,
+    "completion": 354
+   },
+   "seconds": 8.9
   },
   {
    "id": "financebench_id_04980",
    "kind": "metrics-generated",
-   "skipped": true
+   "strict": false,
+   "lenient": true,
+   "why": "$4.625 billion does not round to $4.60 billion at two decimal places, but the $25 million difference is immaterial under the lenient standard.",
+   "answer": "PepsiCo\u2019s FY2021 Consolidated Statement of Cash Flows (2021 Form 10-K, p. 61) reports \u201cCapital spending\u201d of **$(4,625) million** under Investing Activities, equivalent to a **$4.625 billion cash outflow**.\n\nAnswer: $4.625 billion.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Consolidated Statement of Cash Flows Investing Activities Capital spending 2021 2020 2019",
+      "document": "PEPSICO_2021_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 6247,
+    "completion": 135
+   },
+   "seconds": 4.2
   },
   {
    "id": "financebench_id_01009",
    "kind": "domain-relevant",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The final answer includes every geography in the reference, and grouping Australia, New Zealand, and China under Asia-Pacific does not change its substance.",
+   "answer": "PepsiCo served **more than 200 countries and territories** in FY2022. It identified its largest operations as the **United States, Mexico, Russia, Canada, China, the United Kingdom, and South Africa**. (PepsiCo FY2022 Form 10-K, p. 69, \u201cOur Divisions.\u201d)\n\nAnswer: PepsiCo primarily operated in North America (the U.S. and Canada), Latin America, Europe, Africa, the Middle East and South Asia, and the Asia-Pacific region, including Australia, New Zealand, and China.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "seven reportable segments North America Latin America Europe Africa Middle East South Asia Asia Pacific Australia New Zealand China 200 countries territories net revenue United States Mexico Russia Canada",
+      "document": "PEPSICO_2022_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 5830,
+    "completion": 193
+   },
+   "seconds": 4.9
   },
   {
    "id": "financebench_id_00735",
    "kind": "domain-relevant",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate matches the reference by stating that PepsiCo reported no material ongoing legal battles in either FY2022 or FY2021.",
+   "answer": "PepsiCo did not identify any specific ongoing legal battle as material in either its FY2022 or FY2021 Form 10-K. In both filings, PepsiCo disclosed that it and its subsidiaries were involved in litigation, claims, legal or regulatory proceedings, inquiries, and investigations. It acknowledged that outcomes were uncertain but did not expect those matters to have a material adverse effect on its business or financial results.\n\n**Sources:** PepsiCo FY2022 Form 10-K, Item 3, \u201cLegal Proceedings,\u201d p. 24; PepsiCo FY2021 Form 10-K, Item 3, \u201cLegal Proceedings,\u201d p. 24.\n\nAnswer: No. PepsiCo reported ongoing legal matters in both years, but it did not identify any as material.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Item 3 Legal Proceedings litigation material adverse effect pending",
+      "document": "PEPSICO_2022_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Item 3 Legal Proceedings litigation material adverse effect pending",
+      "document": "PEPSICO_2021_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"While the results\" \"material\" \"unfavorable\" \"proceedings\"",
+      "document": "PEPSICO_2022_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"While the results\" \"material\" \"unfavorable\" \"proceedings\"",
+      "document": "PEPSICO_2021_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"we do not believe\" \"litigation, claims, legal or regulatory proceedings, inquiries and investigations\"",
+      "document": "PEPSICO_2022_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"we do not believe\" \"litigation, claims, legal or regulatory proceedings, inquiries and investigations\"",
+      "document": "PEPSICO_2021_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"reasonably possible\" \"litigation\" \"consolidated financial statements\" \"commitments and contingencies\"",
+      "document": "PEPSICO_2022_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"reasonably possible\" \"litigation\" \"consolidated financial statements\" \"commitments and contingencies\"",
+      "document": "PEPSICO_2021_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"Item 3. Legal Proceedings.\"",
+      "document": "PEPSICO_2022_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"individually or in the aggregate\" \"results of operations\" \"cash flows\" \"While the results of such\"",
+      "document": "PEPSICO_2022_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"individually or in the aggregate\" \"results of operations\" \"cash flows\" \"While the results of such\"",
+      "document": "PEPSICO_2021_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"Item 4. Mine Safety Disclosures\" \"unpredictable\" \"material adverse effect\"",
+      "document": "PEPSICO_2021_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"Item 4. Mine Safety Disclosures\" \"unpredictable\" \"material adverse effect\"",
+      "document": "PEPSICO_2022_10K"
+     }
+    }
+   ],
+   "turns": 8,
+   "tokens": {
+    "prompt": 51768,
+    "completion": 886
+   },
+   "seconds": 16.8
   },
   {
    "id": "financebench_id_01328",
    "kind": "domain-relevant",
-   "skipped": true
+   "strict": false,
+   "lenient": true,
+   "why": "The $0 million answer does not match the $411 million reference, but it reasonably applies the question\u2019s zero convention because restructuring costs were not a separate line item on the consolidated income statement.",
+   "answer": "PepsiCo\u2019s FY2022 Consolidated Statement of Income does not list restructuring costs as a separate line item (FY2022 Form 10-K, p. 60). Under the requested convention, the amount is 0.\n\nAnswer: $0 million.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Consolidated Statements of Income Net Revenue Cost of sales selling general administrative expenses operating profit 2022 restructuring",
+      "document": "PEPSICO_2022_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 6041,
+    "completion": 121
+   },
+   "seconds": 3.6
   },
   {
    "id": "financebench_id_03620",
    "kind": "metrics-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate correctly calculates 11,512 + 2,763 \u2212 5,207 = 9,068 million USD, exactly matching the reference.",
+   "answer": "Using PepsiCo\u2019s FY2022 Form 10-K (amounts in USD millions):\n\n| Line item | FY2022 | Source |\n|---|---:|---|\n| Reported operating profit | 11,512 | Consolidated Statement of Income, p. 60 |\n| Depreciation and amortization | 2,763 | Consolidated Statement of Cash Flows, p. 62 |\n| Capital spending | (5,207) | Consolidated Statement of Cash Flows, p. 62 |\n\nUnadjusted EBITDA less capex = 11,512 + 2,763 \u2212 5,207 = 9,068.\n\nAnswer: USD 9,068 million.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Consolidated Statement of Income operating profit net revenue 2022",
+      "document": "PEPSICO_2022_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Consolidated Statement of Cash Flows Depreciation and amortization capital spending 2022",
+      "document": "PEPSICO_2022_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 8706,
+    "completion": 264
+   },
+   "seconds": 5.2
   },
   {
    "id": "financebench_id_04481",
    "kind": "metrics-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The calculated margin of 16.52% rounds to the reference answer of 16.5%, satisfying both standards.",
+   "answer": "PepsiCo\u2019s FY2022 unadjusted EBITDA was **$14,275 million**, or **16.52% of net revenue**.\n\n| FY2022 input | Amount | Source: PepsiCo FY2022 Form 10-K |\n|---|---:|---|\n| Reported operating profit | $11,512 million | Consolidated Statement of Income, p. 60 |\n| Depreciation and amortization | $2,763 million | Consolidated Statement of Cash Flows, p. 62 |\n| Net revenue | $86,392 million | Consolidated Statement of Income, p. 60 |\n\n**Calculation:** ($11,512 million + $2,763 million) \u00f7 $86,392 million \u00d7 100 = **16.52%**. No adjustments were made to reported operating profit other than adding back D&A.\n\nAnswer: **16.52%**.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Consolidated Statement of Income Net Revenue Cost of sales Operating Profit 2022",
+      "document": "PEPSICO_2022_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Consolidated Statement of Cash Flows Depreciation and amortization 2022",
+      "document": "PEPSICO_2022_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 8505,
+    "completion": 340
+   },
+   "seconds": 6.2
   },
   {
    "id": "financebench_id_01482",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate states that shareholders defeated the net-zero emissions congruency report proposal, matching the reference outcome.",
+   "answer": "PepsiCo\u2019s May 5, 2023 Form 8-K (page 4, Item 5.07) reported these final voting results for the proposal:\n\n| Vote | Count |\n|---|---:|\n| For | 19,718,780 |\n| Against | 977,228,788 |\n| Abstentions | 23,200,321 |\n| Broker non-votes | 172,969,325 |\n\nAnswer: Shareholders defeated the proposal for a congruency report on net-zero emissions policies at PepsiCo\u2019s May 3, 2023 AGM.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "congruency report net-zero emissions policies votes for against abstain",
+      "document": "PEPSICO_2023_8K_dated-2023-05-05"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 4704,
+    "completion": 190
+   },
+   "seconds": 4.4
   },
   {
    "id": "financebench_id_00705",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The stated increase of $400 million exactly matches the reference amount of $400,000,000.",
+   "answer": "PepsiCo replaced its **$3.8 billion** five-year unsecured revolving credit agreement with a **$4.2 billion** agreement on May 26, 2023 (May 30, 2023 Form 8-K, pp. 2 and 85, respectively).\n\nAnswer: $400 million.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "May 26 2023 five year unsecured revolving credit increased billion",
+      "document": "PEPSICO_2023_8K_dated-2023-05-30"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 5807,
+    "completion": 134
+   },
+   "seconds": 5.5
   },
   {
    "id": "financebench_id_00882",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate\u2019s $8.4 billion total exactly matches the reference amount of $8,400,000,000.",
+   "answer": "PepsiCo\u2019s May 30, 2023 Form 8-K lists two unsecured revolving credit agreements effective May 26, 2023:\n\n| Agreement | Borrowing limit | Source |\n|---|---:|---|\n| 364-day revolving credit agreement | $4.2 billion | Form 8-K, p. 2 |\n| Five-year revolving credit agreement | $4.2 billion | Form 8-K, Exhibit 99.2, p. 85 of the filing |\n\nAnswer: PepsiCo could borrow up to **$8.4 billion** in total as of May 26, 2023.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "May 26 2023 unsecured revolving credit agreements may borrow billion",
+      "document": "PEPSICO_2023_8K_dated-2023-05-30"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"2023 Five Year Credit Agreement\" \"enables\" \"4,200,000,000\" \"4,950,000,000\" Item 8.01",
+      "document": "PEPSICO_2023_8K_dated-2023-05-30"
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 11747,
+    "completion": 272
+   },
+   "seconds": 6.1
   },
   {
    "id": "financebench_id_01474",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The final answer matches the reference by attributing the guidance increase to PepsiCo\u2019s strong start to FY2023, with revenue and earnings growth as supporting details.",
+   "answer": "PepsiCo raised its FY2023 guidance because of a **strong first quarter and resilient performance across its product categories and geographies**. Q1 organic revenue grew **14.3%** year over year, and core constant-currency EPS rose **18%**. Organic revenue grew in every division, with effective net pricing contributing about **16 percentage points** and organic volume subtracting about **2 points**. CEO Ramon Laguarta also pointed to PepsiCo\u2019s strategic investments as supporting sustained growth. *(PepsiCo Q1 2023 earnings release, pp. 1\u20132, 11.)*\n\nPepsiCo raised its full-year organic revenue growth forecast from **6% to 8%** and its core constant-currency EPS growth forecast from **8% to 9%**. Implied core EPS rose from **$7.20 to $7.27**, while the expected foreign-exchange headwind remained unchanged at about **2 percentage points**. *(Earnings release, p. 3.)*\n\nAnswer: PepsiCo raised its FY2023 guidance because broad-based, pricing-led revenue growth and strong underlying earnings gave management confidence after a strong first quarter.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "raise full year guidance strong first quarter performance better than expected organic revenue core constant currency EPS previous 6 8",
+      "document": "PEPSICO_2023Q1_EARNINGS"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Organic Revenue Growth Rates Effective net pricing 16 volume total",
+      "document": "PEPSICO_2023Q1_EARNINGS"
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 12224,
+    "completion": 353
+   },
+   "seconds": 7.3
   },
   {
    "id": "financebench_id_01476",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The increase from 8% to 9% is 1 percentage point, exactly matching the reference answer.",
+   "answer": "PepsiCo raised its full-year FY2023 core constant currency EPS growth guidance from **8% to 9%**, according to its Q1 2023 earnings release (p. 3, \u201cGuidance and Outlook\u201d).\n\nAnswer: **1 percentage point.**",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "full year guidance previously core constant currency EPS growth",
+      "document": "PEPSICO_2023Q1_EARNINGS"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 5748,
+    "completion": 113
+   },
+   "seconds": 5.5
   },
   {
    "id": "financebench_id_00302",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate\u2019s reported 8.3% increase directly matches the reference\u2019s conclusion that Pfizer\u2019s net PP&E grew from FY20 to FY21.",
+   "answer": "Pfizer\u2019s net property, plant, and equipment (PP&E) rose from **$13,745 million in FY20** to **$14,882 million in FY21**, an increase of **$1,137 million (8.3%)**. Source: Pfizer\u2019s FY2021 Form 10-K, Consolidated Balance Sheets, p. 53.\n\nAnswer: Yes, Pfizer\u2019s net PP&E grew by 8.3% from FY20 to FY21.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Consolidated balance sheets Property plant and equipment less accumulated depreciation 2021 2020",
+      "document": "PFIZER_2021_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 6218,
+    "completion": 162
+   },
+   "seconds": 5.2
   },
   {
    "id": "financebench_id_00702",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate identifies the gain on completion of the GSK consumer healthcare joint venture as a substantial boost to Pfizer\u2019s 2019 net income, and the additional tax details do not contradict the reference.",
+   "answer": "Yes. The biggest non-recurring boost to Pfizer\u2019s 2019 net income was the **formation of its consumer healthcare joint venture with GSK**. When the deal closed on July 31, 2019, Pfizer deconsolidated its consumer healthcare business in exchange for a 32% stake in the joint venture and recorded a **$8.1 billion pre-tax gain ($5.4 billion after tax)**. That gain alone was about **34%** of the **$16.026 billion** in 2019 net income attributable to Pfizer common shareholders. (Pfizer 2021 Form 10-K, pp. 50, 73.)\n\nUnusual tax items also helped: **tax settlements and the resolution of certain tax positions** lowered the effective tax rate on continuing operations by **14.0 percentage points**, and a separate **$323 million tax benefit** related to the Tax Cuts and Jobs Act further reduced the tax provision. (pp. 79\u201380.)\n\nAnswer: Yes\u2014the GSK joint venture generated a $5.4 billion after-tax gain, and unusual tax benefits also lifted Pfizer\u2019s 2019 net income.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "2019 16,273 net income Consumer Healthcare JV gain 2019 other income",
+      "document": "PFIZER_2021_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "2019 significant items gain tax benefit consumer healthcare 2019 net income 2019 adjusted income",
+      "document": "PFIZER_2021_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "2019 net income 16,273 2018 11,153 gain consumer tax",
+      "document": "PFIZER_2019_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "2019 tax benefit settlement 1.4 billion audit tax 2019 effective tax rate",
+      "document": "PFIZER_2021_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "2019 16,026 5,400 settlement tax audit 2019 2020 net income non-recurrence",
+      "document": "PFIZER_2021_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"effective favorable settlement\" \"2019\" tax benefits 2019 1. billion",
+      "document": "PFIZER_2021_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "2019 tax benefits effective settlement IRS audit 2019 2018 remeasurement 2020 2019 effective tax rate",
+      "document": "PFIZER_2021_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"reductions in unrecognized tax benefits\" \"2019\" \"settlements\" 2019 provision tax 2020",
+      "document": "PFIZER_2021_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "2019 2018 16,273 11,153 Pfizer Consumer Healthcare 8,081 net income",
+      "document": "PFIZER_2020_10K"
+     }
+    }
+   ],
+   "turns": 8,
+   "tokens": {
+    "prompt": 49664,
+    "completion": 755
+   },
+   "seconds": 19.2
   },
   {
    "id": "financebench_id_02416",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate gives the full corporate names of the same three companies in the reference: Trillium, Array, and Therachon.",
+   "answer": "Pfizer\u2019s 2021 Form 10-K discusses three acquisitions in Note 2 (pp. 70\u201371): **Trillium Therapeutics Inc.** (2021), **Array BioPharma Inc.** (2019), and **Therachon Holding AG** (2019).\n\nAnswer: Trillium Therapeutics Inc., Array BioPharma Inc., and Therachon Holding AG.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Note 2 acquisitions acquired Pfizer Arena Trillium Biohaven Amplyx acquisitions 2021 2020",
+      "document": "PFIZER_2021_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"Acquisition of Trillium\" \"Acquisition of Amplyx\" \"Acquisition of Array\"",
+      "document": "PFIZER_2021_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Acquisition Biohaven Global Blood Therapeutics Arena ReViral Note 2",
+      "document": "PFIZER_2022_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Acquisition Seagen Biohaven Global Blood Therapeutics",
+      "document": "PFIZER_2023_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Acquisition of Array 2019 Therachon 2019 Trillium 2021 note 2",
+      "document": "PFIZER_2021_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Trillium Amplyx Array Therachon \"Note 2\" Acquisitions",
+      "document": "PFIZER_2021_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "A. Acquisitions Trillium Therapeutics Inc on November 17 Therachon Array upfront consideration acquired",
+      "document": "PFIZER_2021_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"Acquisitions\" \"Trillium\" \"Amplyx\" \"Array\" \"Arena\"",
+      "document": "PFIZER_2021_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"Amplyx\" \"Therachon\" \"Array\" \"Trillium\" \"We completed\"",
+      "document": "PFIZER_2021_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"Trillium\" \"Note 2. Acquisitions\" \"A. Acquisitions\" \"Other Business Development Activities\" \"Array\"",
+      "document": "PFIZER_2021_10K"
+     }
+    }
+   ],
+   "turns": 9,
+   "tokens": {
+    "prompt": 54066,
+    "completion": 652
+   },
+   "seconds": 15.2
   },
   {
    "id": "financebench_id_00283",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": false,
+   "lenient": false,
+   "why": "USD 70 million is 10% below the USD 77.78 million reference because the candidate treats USD 700 million as the total cost rather than the amount already incurred, so the difference is not rounding.",
+   "answer": "Pfizer expected to incur approximately $700 million in total Upjohn separation costs. By the end of Q2 2023, it had incurred about 90%, leaving roughly 10% still to incur ($700 million \u00d7 10%). (Pfizer Q2 2023 Form 10-Q, p. 41)\n\nAnswer: Approximately USD 70 million in remaining costs.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Upjohn spin-off expect future costs separation million",
+      "document": "PFIZER_2021_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Upjohn spin-off expect future costs separation million",
+      "document": "Pfizer_2023Q2_10Q"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 7844,
+    "completion": 191
+   },
+   "seconds": 6.5
   },
   {
    "id": "financebench_id_00724",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": false,
+   "lenient": false,
+   "why": "The candidate compares International with the U.S. but does not identify Developed Rest of the World as the region with the largest percentage decline.",
+   "answer": "Pfizer\u2019s Q2 2023 Form 10-Q, page 45 (\u201cRevenues by Geography\u201d), shows that international revenue fell **60%**, from **$16.519 billion** in Q2 2022 to **$6.548 billion** in Q2 2023. U.S. revenue fell **45%**, from **$11.222 billion** to **$6.185 billion**.\n\nAnswer: International had the biggest year-over-year revenue drop, at 60%.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "revenues by geographic area United States Developed Europe Developed Rest of World Emerging Markets three months 2023 2022",
+      "document": "Pfizer_2023Q2_10Q"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"Developed Europe\" \"Developed Rest of World\" \"Emerging Markets\" revenues geographic 2023",
+      "document": "Pfizer_2023Q2_10Q"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"Geographic Information\" \"Developed Europe\" \"Developed Rest of World\" \"Emerging Markets\" \"Total revenues\" 12,734 27,742",
+      "document": ""
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Geographic Information Developed Europe Developed Rest of World Emerging Markets Japan revenues 6,185",
+      "document": "Pfizer_2023Q2_10Q"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"Geographic Information\" \"Revenues by geographic area\" \"Developed Europe\" \"Developed Rest of World\" \"Emerging Markets\"",
+      "document": "Pfizer_2023Q2_10Q"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Pfizer second quarter 2023 Developed Europe Developed Rest of World Emerging Markets 12,734 27,742",
+      "document": "PFIZER_2023Q2_EARNINGS"
+     }
+    }
+   ],
+   "turns": 7,
+   "tokens": {
+    "prompt": 45588,
+    "completion": 548
+   },
+   "seconds": 13.9
   },
   {
    "id": "financebench_id_02419",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": false,
+   "lenient": true,
+   "why": "The candidate\u2019s \u201cno\u201d contradicts the reference\u2019s \u201cyes,\u201d but it reasonably reads \u201cis spinning off\u201d as asking about Q2 2023, when the November 2020 Upjohn spin-off was already complete.",
+   "answer": "Pfizer\u2019s Q2 2023 Form 10-Q disclosed **no new major business-segment spin-off** as of July 2, 2023. It listed two operating segments\u2014Biopharma and Business Innovation\u2014with Biopharma as the only reportable segment (p. 13).\n\nThe filing discussed two separations that had already happened:\n\n- **Upjohn:** Pfizer spun off Upjohn in November 2020 and combined it with Mylan to form Viatris (p. 37).\n- **Consumer healthcare:** GSK and Pfizer\u2019s consumer healthcare joint venture became Haleon after a July 2022 demerger. Pfizer still owned **32%** of Haleon at quarter-end and accounted for it as an equity-method investment, not an operating segment (pp. 14\u201315).\n\nAnswer: No. As of Q2 2023, Pfizer had not disclosed any new major business-segment spin-off.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "spin-off spinning divestiture Haleon Upjohn separation business",
+      "document": "Pfizer_2023Q2_10Q"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "reportable segments Biopharma Business Innovation BSI organizational structure",
+      "document": "Pfizer_2023Q2_10Q"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "spin-off Upjohn Viatris Haleon Consumer Healthcare GSK",
+      "document": "PFIZER_2021_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Haleon demerger July 2022 32% exit investment disciplined manner",
+      "document": "Pfizer_2023Q2_10Q"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"intend to\" Haleon monetize stake exit shareholding GSK July 18",
+      "document": "Pfizer_2023Q2_10Q"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "November 16 2020 Upjohn Viatris completed spin-off separation",
+      "document": "Pfizer_2023Q2_10Q"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Note 13 segment one reportable segment Biopharma Pfizer CentreOne Ignite",
+      "document": "Pfizer_2023Q2_10Q"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"In July 2022\" \"demerger\" \"Haleon\" GSK",
+      "document": "Pfizer_2023Q2_10Q"
+     }
+    }
+   ],
+   "turns": 6,
+   "tokens": {
+    "prompt": 40198,
+    "completion": 586
+   },
+   "seconds": 13.0
   },
   {
    "id": "financebench_id_00746",
    "kind": "domain-relevant",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate matches the reference by stating that Ulta Beauty had no debt securities registered to trade on a national securities exchange as of FY2023.",
+   "answer": "Ulta Beauty\u2019s 2023 Form 10-K (cover page, p. 1) lists only common stock ($0.01 par value per share, ticker **ULTA**) on the Nasdaq Global Select Market under Section 12(b). Common stock is equity, not debt.\n\nAnswer: None. Ulta Beauty had no debt securities registered to trade on a national securities exchange.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Securities registered pursuant to Section 12(b) title of each class trading symbol Nasdaq",
+      "document": "ULTABEAUTY_2023_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 6116,
+    "completion": 144
+   },
+   "seconds": 3.9
   },
   {
    "id": "financebench_id_00521",
    "kind": "domain-relevant",
-   "skipped": true
+   "strict": false,
+   "lenient": false,
+   "why": "The candidate confirms no major acquisitions in FY2022 but covers FY2021 instead of FY2023, leaving one requested year unanswered.",
+   "answer": "| Fiscal year-end | Ulta Beauty\u2019s fiscal-year label | Acquisitions reported |\n|---|---|---|\n| January 28, 2023 | FY2022 | $0 in acquisition cash outflows, net of cash acquired; $0 in goodwill additions from acquisitions. |\n| January 29, 2022 | FY2021 | $0 in acquisition cash outflows, net of cash acquired; $0 in goodwill additions from acquisitions. |\n\nSource: Ulta Beauty\u2019s Form 10-K for the year ended January 28, 2023, pp. 54 (cash flows), 56 (fiscal-year labels), and 65 (goodwill).\n\n**Answer: Ulta Beauty reported no major acquisitions in the fiscal years ending in calendar 2023 and 2022. Ulta calls those years FY2022 and FY2021; the available filings do not cover Ulta\u2019s FY2023, which ended February 3, 2024.**",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "acquisition acquisitions acquired business combinations investing cash flows",
+      "document": "ULTABEAUTY_2023_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "acquisitions acquired cash flows fiscal 2023 2022",
+      "document": "ULTABEAUTY_2023Q4_EARNINGS"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Acquisitions net of cash acquired February 3 2024 Consolidated Statements Cash Flows",
+      "document": "ULTABEAUTY_2024_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Acquisitions net of cash acquired Consolidated Statements Cash Flows",
+      "document": "ULTABEAUTY_2022_10K"
+     }
+    },
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"acquisition\" \"acquired\"",
+      "document": "ULTABEAUTY_2023_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"Investing activities\" \"Capital expenditures\" \"Purchases\"",
+      "document": "ULTABEAUTY_2023_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"Fiscal 2023 Outlook\"",
+      "document": "ULTABEAUTY_2023Q4_EARNINGS"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"Ulta Beauty\" \"February 3, 2024\" \"acquisitions\"",
+      "document": ""
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"February 3, 2024\" \"capital expenditures\"",
+      "document": "ULTABEAUTY_2024Q4_EARNINGS"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"acquisitions\" \"fiscal 2023\"",
+      "document": "ULTABEAUTY_2023Q3_10Q"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"Ulta Beauty\" \"February 3, 2024\" \"fiscal 2023\"",
+      "document": ""
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "acquisitions investing activities goodwill strategic investments Prisma Adeptmind",
+      "document": "ULTABEAUTY_2023_10K"
+     }
+    }
+   ],
+   "turns": 8,
+   "tokens": {
+    "prompt": 39599,
+    "completion": 852
+   },
+   "seconds": 18.3
   },
   {
    "id": "financebench_id_00601",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": false,
+   "lenient": false,
+   "why": "The candidate attributes the dollar decline in SG&A to exchange-rate movements, but the reference attributes the decline in SG&A as a share of sales to lower marketing expenses and higher sales spreading incentive compensation costs over a larger sales base.",
+   "answer": "Amcor\u2019s SG&A expense fell to **8.5% of net sales in FY2023**, down from **8.8% in FY2022**, a reduction of **30 basis points**. SG&A expense declined by **$38 million (3%)**, from **$1.284 billion** to **$1.246 billion**. Amcor attributed the dollar decline primarily to exchange-rate movements. (Amcor FY2023 Form 10-K, p. 33.)\n\nAnswer: Foreign exchange-rate movements were the primary driver of the reduction.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "SG&A expenses as a percentage of net sales decreased fiscal 2023",
+      "document": "ULTABEAUTY_2023_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "SG&A expenses as a percentage of net sales decreased 2023",
+      "document": "AMCOR_2023_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "SG&A expenses as a percentage of net sales decreased fiscal 2023",
+      "document": "BESTBUY_2023_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "selling administrative expense percent decreased fiscal 2023",
+      "document": "NIKE_2023_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"SG&A expense\" \"as a percent of net sales\" \"2023\" reduction decreased",
+      "document": ""
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"SG&A\" \"exchange rate movements\" \"1,246\"",
+      "document": "AMCOR_2023_10K"
+     }
+    }
+   ],
+   "turns": 4,
+   "tokens": {
+    "prompt": 25222,
+    "completion": 401
+   },
+   "seconds": 8.7
   },
   {
    "id": "financebench_id_00603",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": false,
+   "lenient": true,
+   "why": "The final answer identifies new stores as a driver but omits the reference\u2019s count of 47 and lists additional drivers; the full response explicitly mentions stocking 47 new stores, satisfying the lenient standard.",
+   "answer": "For the fiscal year ended **January 28, 2023** (which Ulta calls **fiscal 2022**), net merchandise inventories rose **$104.2 million**, from about **$1.5 billion to $1.6 billion**. Ulta attributed the increase to stocking **47 new stores**, carrying inventory for **new brand launches and expansions of existing brands**, and **higher inventory costs**. (Ulta Beauty fourth-quarter earnings release, p. 3.)\n\nAnswer: The January 2023 increase was driven by new stores, brand launches and expansions, and higher inventory costs. The available documents do not establish the drivers for Ulta\u2019s fiscal 2023, which ended February 3, 2024.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "merchandise inventories increase primarily due new brands stores inventory February 3 2024",
+      "document": "ULTABEAUTY_2023_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "merchandise inventories increased driven by inventory end fiscal 2023",
+      "document": "ULTABEAUTY_2023Q4_EARNINGS"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "merchandise inventories increase primarily due new brands stores inventory February 3 2024",
+      "document": "ULTABEAUTY_2024_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "merchandise inventories increase primarily due new brands stores inventory February 3 2024",
+      "document": "ULTABEAUTY_2024Q4_EARNINGS"
+     }
+    },
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "104.2 million 47 new stores inventory brand expansions balance sheet 1,635",
+      "document": "ULTABEAUTY_2023Q4_EARNINGS"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "January 28 2023 merchandise inventories 104.2 47 increase",
+      "document": "ULTABEAUTY_2023_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Ulta February 3 2024 merchandise inventories 1.7 billion brand launches",
+      "document": ""
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Consolidated balance sheets merchandise inventories January 28 2023 1,",
+      "document": "ULTABEAUTY_2023_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Ulta \"February 3, 2024\" \"1,719\" merchandise inventories end fiscal 2023 $116",
+      "document": ""
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "The $104.2 million increase was primarily due to the opening of 47 new stores inventory to support new brand launches and brand expansions and",
+      "document": "ULTABEAUTY_2023Q4_EARNINGS"
+     }
+    }
+   ],
+   "turns": 9,
+   "tokens": {
+    "prompt": 55645,
+    "completion": 736
+   },
+   "seconds": 17.0
   },
   {
    "id": "financebench_id_00605",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "For the fiscal year ended January 28, 2023, the candidate\u2019s 36.46% rounds to the reference\u2019s 36%, and its fiscal-year clarification is consistent with the reference.",
+   "answer": "Ulta Beauty\u2019s fourth-quarter earnings release (p. 3) reports **$328.1 million** in Q4 stock repurchases and **$900.0 million** for the full fiscal year ended January 28, 2023. That\u2019s **36.46%** ($328.1 million \u00f7 $900.0 million).\n\nUlta calls that period **FY2022**, not FY2023. The release gives only an outlook for FY2023 repurchases, not actual spending.\n\nAnswer: 36.46% for the fiscal year ended January 28, 2023; the actual FY2023 percentage is not available in the provided documents.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "fourth quarter share repurchase repurchased million fiscal 2023",
+      "document": "ULTABEAUTY_2023Q4_EARNINGS"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "repurchases common stock total fiscal 2023 fourth quarter",
+      "document": "ULTABEAUTY_2023_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Share Repurchase Program During the fourth quarter of fiscal 2023 the Company repurchased",
+      "document": "ULTABEAUTY_2024Q4_EARNINGS"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "fourth quarter 2023 shares repurchased February 3 2024",
+      "document": "ULTABEAUTY_2024_10K"
+     }
+    },
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "repurchased total during the fourth quarter Share Repurchase Program",
+      "document": "ULTABEAUTY_2023Q4_EARNINGS"
+     }
+    }
+   ],
+   "turns": 5,
+   "tokens": {
+    "prompt": 18428,
+    "completion": 421
+   },
+   "seconds": 10.6
   },
   {
    "id": "financebench_id_00606",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate matches the reference\u2019s conclusion that wages expense increased as a percentage of net sales for the fiscal year ended January 28, 2023.",
+   "answer": "Ulta Beauty\u2019s store payroll and benefits expense **increased** as a percentage of net sales in the fiscal year ended January 28, 2023. The 2023 Form 10-K (p. 35) reports 20 basis points (0.20 percentage points) of payroll and benefits deleverage. Ulta calls that period **fiscal 2022**; the available filing does not cover the company\u2019s fiscal 2023.\n\nAnswer: Increased by 20 basis points for the fiscal year ended January 28, 2023.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "wages expense as a percentage of net sales deleverage wages FY2023",
+      "document": "ULTABEAUTY_2023_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "wages expense as a percentage of net sales deleverage wages fiscal year",
+      "document": "ULTABEAUTY_2023Q4_EARNINGS"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "fiscal 2023 wages store payroll and benefits deleverage February 3 2024",
+      "document": "ULTABEAUTY_2024_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "20 basis points deleverage store payroll and benefits wage investments",
+      "document": "ULTABEAUTY_2023_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"deleverage\" \"store payroll and benefits\" \"higher wage rates\" fiscal 2022",
+      "document": "ULTABEAUTY_2023Q4_EARNINGS"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Ulta \"fiscal 2023\" \"fiscal 2022\" \"store payroll\" \"February 3, 2024\"",
+      "document": ""
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"20 basis points of deleverage of store payroll and benefits due to wage investments\"",
+      "document": "ULTABEAUTY_2023_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Ulta fiscal 2023 fourth quarter February 3 2024 store payroll",
+      "document": "ULTABEAUTY_2024Q4_EARNINGS"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"higher store payroll\" \"fiscal 2022\" \"23.5%\"",
+      "document": "ULTABEAUTY_2023Q4_EARNINGS"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "store payroll benefits wage investments selling general administrative fiscal year 2022 versus 2021",
+      "document": "ULTABEAUTY_2023_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"deleverage of store payroll and benefits due to wage investments\" \"20 basis points\"",
+      "document": ""
+     }
+    }
+   ],
+   "turns": 8,
+   "tokens": {
+    "prompt": 48835,
+    "completion": 883
+   },
+   "seconds": 19.3
   },
   {
    "id": "financebench_id_00859",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": false,
+   "lenient": true,
+   "why": "The candidate correctly identifies cross-currency swaps, but its rounded $32.5 billion equals $32,500 million, not the reference\u2019s $32,502 million at the required precision.",
+   "answer": "Verizon\u2019s **cross-currency swaps** had the highest notional value at FY 2021 year-end: **$32.5 billion** as of December 31, 2021 (Verizon 2021 Form 10-K, p. 47).\n\nAnswer: Cross-currency swaps \u2014 $32.5 billion.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "notional derivative instruments cross currency swaps interest rate swaps foreign exchange forwards 2021",
+      "document": "VERIZON_2021_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "\"Notional Amount\" \"Interest rate caps\" \"32,500\" \"At December 31, 2021\"",
+      "document": "VERIZON_2021_10K"
+     }
+    }
+   ],
+   "turns": 3,
+   "tokens": {
+    "prompt": 12371,
+    "completion": 185
+   },
+   "seconds": 5.0
   },
   {
    "id": "financebench_id_02024",
    "kind": "novel-generated",
-   "skipped": true
+   "strict": false,
+   "lenient": true,
+   "why": "The final line gives only the $1.959 billion total, but the candidate\u2019s explanation correctly states both reference amounts: $1.097 billion for pensions and $862 million for health care and life insurance.",
+   "answer": "Verizon\u2019s FY 2021 Form 10-K (p. 94, \u201cEstimated Future Benefit Payments\u201d) projected $1.097 billion in pension benefits and $862 million in health care and life insurance benefits for retirees in 2024.\n\nAnswer: $1.959 billion in total expected retiree benefit payments in 2024.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "2024 expected benefit payments pension retiree health life 2024",
+      "document": "VERIZON_2021_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 5834,
+    "completion": 129
+   },
+   "seconds": 4.6
   },
   {
    "id": "financebench_id_00216",
    "kind": "domain-relevant",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate matches the reference\u2019s 0.54\u00d7 quick ratio and its conclusion that the ratio indicates weak liquidity, while distinguishing that finding from a broader liquidity assessment.",
+   "answer": "Verizon\u2019s FY 2022 quick ratio was **0.54\u00d7**. That\u2019s weak on a standalone basis: at December 31, 2022, Verizon had about **$0.54 in quick assets for every $1 of current liabilities**.\n\n| Quick-ratio inputs | FY 2022 | Verizon 2022 Form 10-K |\n|---|---:|---|\n| Cash and cash equivalents | $2,605 million | p. 56 |\n| Net accounts receivable | $24,506 million | p. 56 |\n| Total current liabilities | $50,171 million | p. 56 |\n\n**Quick ratio:** ($2,605 million + $24,506 million) \u00f7 $50,171 million = **0.54\u00d7**.\n\nThe quick ratio is relevant, but it\u2019s a year-end snapshot. It doesn\u2019t capture the cash Verizon generates from recurring customer payments or its ability to draw on credit. Verizon generated **$37.1 billion in operating cash flow** and spent **$23.1 billion on capital expenditures** in FY 2022 (p. 57). It also had **$9.4 billion of unused revolving credit capacity** at year-end (p. 82). Those sources make its overall liquidity look more adequate than the ratio alone suggests.\n\nAnswer: No, the 0.54\u00d7 quick ratio alone does not indicate healthy liquidity, but Verizon\u2019s operating cash flow and available credit support a reasonably adequate overall liquidity profile.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Consolidated Balance Sheets cash cash equivalents accounts receivable inventory total current liabilities 2022",
+      "document": "VERIZON_2022_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "liquidity capital resources operating activities cash flow credit facility 2022 adequate",
+      "document": "VERIZON_2022_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 8260,
+    "completion": 429
+   },
+   "seconds": 7.1
   },
   {
    "id": "financebench_id_00215",
    "kind": "domain-relevant",
-   "skipped": true
+   "strict": false,
+   "lenient": true,
+   "why": "The candidate omits the reference\u2019s 2.774729 assets-to-revenue ratio, but its FY 2022 capital spending and asset data support the same conclusion that Verizon was capital intensive.",
+   "answer": "Yes. Verizon spent **$23.09 billion on capital expenditures in FY 2022**, equal to **16.9% of operating revenue** and **62.2% of operating cash flow**. That\u2019s about 17 cents of capital spending for every dollar of revenue.\n\n| FY 2022 metric | Amount | Verizon 2022 Form 10-K |\n|---|---:|---:|\n| Capital expenditures, including capitalized software | $23.09 billion | p. 57 |\n| Operating revenue | $136.84 billion | p. 54 |\n| Operating cash flow | $37.14 billion | p. 57 |\n| Net property, plant and equipment | $107.43 billion | p. 56 |\n| Wireless licenses | $149.80 billion | p. 56 |\n| Total assets | $379.68 billion | p. 56 |\n\nNet property, plant and equipment and wireless licenses together accounted for **67.7% of total assets** at year-end. Verizon described 2022 as a peak investment year because of its accelerated C-Band rollout, but it also identified ongoing capital needs to maintain its networks, add capacity, and invest in fiber (pp. 21, 39).\n\nAnswer: Yes\u2014Verizon is capital intensive, as shown by both its substantial network and spectrum asset base and the share of operating cash flow it spends on capital expenditures.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "capital expenditures 23,087 operating cash flow 37,141 capital expenditures C-Band",
+      "document": "VERIZON_2022_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "consolidated balance sheets property plant and equipment net total assets 2022 consolidated operating revenues 136,835",
+      "document": "VERIZON_2022_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 8435,
+    "completion": 418
+   },
+   "seconds": 6.8
   },
   {
    "id": "financebench_id_00566",
    "kind": "domain-relevant",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate matches the reference exactly in substance: Verizon\u2019s total debt decreased by $229 million.",
+   "answer": "No. Verizon\u2019s total balance-sheet debt fell by **$229 million (0.15%)**, from **$150.868 billion** at year-end 2021 to **$150.639 billion** at year-end 2022.\n\n| Debt ($ millions) | Dec. 31, 2021 | Dec. 31, 2022 | Change |\n|---|---:|---:|---:|\n| Debt maturing within one year | 7,443 | 9,963 | +2,520 |\n| Long-term debt | 143,425 | 140,676 | \u22122,749 |\n| **Total debt** | **150,868** | **150,639** | **\u2212229** |\n\nSource: Verizon\u2019s 2022 Form 10-K, Consolidated Balance Sheets (p. 56) and Note 7, \u201cDebt\u201d (p. 77).\n\nAnswer: No. Short-term debt rose, but long-term debt fell by more, so total debt decreased by $229 million.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Consolidated Balance Sheets Debt maturing within one year Long-term debt December 31 2022 2021",
+      "document": "VERIZON_2022_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 6143,
+    "completion": 285
+   },
+   "seconds": 6.5
   },
   {
    "id": "financebench_id_06247",
    "kind": "metrics-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate\u2019s final answer of 42.69 days exactly matches the reference.",
+   "answer": "Walmart\u2019s FY2018 Form 10-K reports the following amounts in USD millions:\n\n| Input | FY2017 | FY2018 | Source |\n|---|---:|---:|---|\n| Accounts payable | $41,433 | $46,092 | Consolidated Balance Sheets, p. 57 |\n| Inventories | $43,046 | $43,783 | Consolidated Balance Sheets, p. 57 |\n| Cost of sales (COGS) | \u2014 | $373,396 | Consolidated Statements of Income, p. 55 |\n\nAverage accounts payable was $43,762.5 million, and inventory increased by $737 million.\n\n\\[\n\\text{DPO} = 365 \\times \\frac{43{,}762.5}{373{,}396 + 737} = 42.69\\text{ days}\n\\]\n\nAnswer: 42.69 days.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "consolidated balance sheets accounts payable inventories January 31 2018 2017",
+      "document": "WALMART_2018_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "consolidated statements of income cost of sales 2018 net sales",
+      "document": "WALMART_2018_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 8774,
+    "completion": 387
+   },
+   "seconds": 6.8
   },
   {
    "id": "financebench_id_04784",
    "kind": "metrics-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The reported increase of 0.2 percentage points matches the reference\u2019s change in operating margin to one decimal place.",
+   "answer": "Walmart\u2019s unadjusted operating income margin rose by **0.2 percentage points** from FY2018 to FY2019.\n\nUsing reported operating income divided by total revenue from Walmart\u2019s FY2019 Form 10-K, Consolidated Statements of Income (p. 48), with amounts in millions:\n\n- **FY2018:** $20,437 \u00f7 $500,343 = 4.1%\n- **FY2019:** $21,957 \u00f7 $514,405 = 4.3%\n\nAnswer: +0.2 percentage points.",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Consolidated Statements of Income Total revenues operating income 2019 2018 514,405",
+      "document": "WALMART_2019_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 6662,
+    "completion": 183
+   },
+   "seconds": 4.4
   },
   {
    "id": "financebench_id_06741",
    "kind": "metrics-generated",
-   "skipped": true
+   "strict": true,
+   "lenient": true,
+   "why": "The candidate\u2019s three-year average unadjusted EBITDA margin of 6.2% matches the reference at the requested precision.",
+   "answer": "Walmart\u2019s FY2018\u2013FY2020 average unadjusted EBITDA margin was **6.2%**.\n\n| Fiscal year | Total revenues ($M) | Operating income ($M) | Depreciation and amortization ($M) | Unadjusted EBITDA ($M) | EBITDA margin |\n|---|---:|---:|---:|---:|---:|\n| FY2018 | 500,343 | 20,437 | 10,529 | 30,966 | 6.19% |\n| FY2019 | 514,405 | 21,957 | 10,678 | 32,635 | 6.34% |\n| FY2020 | 523,964 | 20,568 | 10,987 | 31,555 | 6.02% |\n\nSource: Walmart FY2020 Form 10-K, Consolidated Statements of Income (PDF p. 51) and Consolidated Statements of Cash Flows (PDF p. 56).\n\nFor each year, I added cash flow statement depreciation and amortization to reported operating income, then divided by total revenues. I took the arithmetic average of the three annual margins before rounding.\n\nAnswer: 6.2%",
+   "tool_calls": [
+    {
+     "tool": "list_documents",
+     "args": {}
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Consolidated Statements of Income total revenues operating income 2020 2019 2018 523,964",
+      "document": "WALMART_2020_10K"
+     }
+    },
+    {
+     "tool": "search_pages",
+     "args": {
+      "query": "Consolidated Statements of Cash Flows Depreciation and amortization 2020 2019 2018",
+      "document": "WALMART_2020_10K"
+     }
+    }
+   ],
+   "turns": 2,
+   "tokens": {
+    "prompt": 9181,
+    "completion": 491
+   },
+   "seconds": 7.8
   }
  ]
 }
