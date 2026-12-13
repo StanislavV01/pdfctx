@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pdfctx: document search for AI agents</title>
+<meta name="description" content="Local, citable search over PDF, Word, PowerPoint and HTML for AI agents. Same FinanceBench accuracy as PageIndex with no model at indexing time. MCP server and Python library.">
+<meta property="og:title" content="pdfctx: document search for AI agents">
+<meta property="og:description" content="An agent using pdfctx answers 97% of held-out FinanceBench questions, the same as PageIndex, with no model reading your documents first.">
+<meta property="og:image" content="https://raw.githubusercontent.com/StanislavV01/pdfctx/main/docs/demo.png">
+<meta property="og:url" content="https://stanislavv01.github.io/pdfctx/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F5F7FA;
+    --sheet: #FFFFFF;
+    --ink: #14213D;
+    --slate: #5B6B7F;
+    --rule: #CBD3DD;
+    --mark: #FFE45C;
+    --mark-edge: #E8C400;
+    --link: #1F4FA8;
+    --measure: 68ch;
+    --serif: "IBM Plex Serif", Georgia, serif;
+    --sans: "IBM Plex Sans", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0E1626;
+      --sheet: #16213A;
+      --ink: #E6ECF4;
+      --slate: #9DAABB;
+      --rule: #2C3A55;
+      --mark: #F2D43D;
+      --mark-edge: #F2D43D;
+      --link: #8DB4FF;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 400 1.0625rem/1.6 var(--sans);
+  }
+  a { color: var(--link); text-underline-offset: 0.18em; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--mark-edge); outline-offset: 3px; border-radius: 4px; }
+  code, pre { font-family: var(--mono); font-size: 0.9em; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* header */
+  .top { display: flex; align-items: baseline; justify-content: space-between; padding: 1.4rem 0; }
+  .brand { font: 600 1.25rem/1 var(--serif); color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+  .top nav { display: flex; gap: 1.4rem; font-size: 0.95rem; }
+  .top nav a { color: var(--slate); text-decoration: none; }
+  .top nav a:hover { color: var(--ink); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 3.5rem; align-items: center; padding: 3rem 0 4.5rem; }
+  h1 {
+    font: 500 clamp(2.2rem, 4.4vw, 3.4rem)/1.08 var(--serif); letter-spacing: -0.02em;
+    margin: 0 0 1.25rem; max-width: 15ch;
+  }
+  .lede { font-size: 1.2rem; line-height: 1.55; color: var(--slate); max-width: 46ch; margin: 0 0 2rem; }
+  .lede strong { color: var(--ink); font-weight: 600; }
+  .install {
+    display: flex; align-items: center; gap: 0.75rem; max-width: 30rem;
+    background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 0.7rem 0.7rem 0.7rem 1rem;
+  }
+  .install code { flex: 1; font-size: 0.98rem; white-space: nowrap; overflow-x: auto; }
+  .install code::before { content: "$ "; color: var(--slate); }
+  .copy {
+    font: 500 0.88rem/1 var(--sans); color: var(--ink); background: transparent; cursor: pointer;
+    border: 1px solid var(--rule); border-radius: 7px; padding: 0.5rem 0.75rem;
+  }
+  .copy:hover { border-color: var(--slate); }
+  .ctas { display: flex; gap: 1.25rem; margin-top: 1.25rem; font-size: 0.98rem; align-items: center; }
+  .button {
+    display: inline-block; background: var(--ink); color: var(--paper); text-decoration: none;
+    padding: 0.7rem 1.2rem; border-radius: 8px; font-weight: 500;
+  }
+
+  /* the specimen: a filing page with one row highlighted */
+  .specimen { position: relative; }
+  .ask {
+    font: 500 1.02rem/1.4 var(--sans); background: var(--sheet); border: 1px solid var(--rule);
+    border-radius: 12px 12px 12px 3px; padding: 0.85rem 1.1rem; margin: 0 0 1rem; max-width: 26rem;
+  }
+  .ask span { display: block; font-size: 0.82rem; color: var(--slate); font-weight: 400; margin-bottom: 0.2rem; }
+  .page {
+    background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px;
+    padding: 1.5rem 1.6rem 1.3rem; box-shadow: 0 1px 0 var(--rule), 0 18px 40px -28px rgba(20,33,61,.35);
+    font-family: var(--serif);
+  }
+  .page .filing { font: 400 0.78rem/1.3 var(--sans); color: var(--slate); display: flex; justify-content: space-between; margin-bottom: 0.9rem; }
+  .page h3 { font: 600 0.92rem/1.3 var(--serif); margin: 0 0 0.7rem; text-align: center; }
+  .page table { width: 100%; border-collapse: collapse; font: 400 0.86rem/1.35 var(--serif); font-variant-numeric: tabular-nums; }
+  .page th { font-weight: 600; text-align: right; padding: 0.25rem 0.4rem; border-bottom: 1px solid var(--ink); }
+  .page th:first-child { text-align: left; }
+  .page td { padding: 0.3rem 0.4rem; text-align: right; }
+  .page td:first-child { text-align: left; }
+  .page tr.dim td { color: var(--slate); }
+  .page tr.hit td { position: relative; }
+  .page tr.hit td::after {
+    content: ""; position: absolute; inset: 0; background: var(--mark); mix-blend-mode: multiply; z-index: 0;
+    transform-origin: left; animation: mark 900ms 500ms cubic-bezier(.2,.7,.2,1) both;
+  }
+  @media (prefers-color-scheme: dark) {
+    .page tr.hit td::after { mix-blend-mode: normal; }
+    .page tr.hit td span { color: #14213D; }
+  }
+  .page tr.hit td:first-child::after { border-radius: 3px 0 0 3px; }
+  .page tr.hit td:last-child::after { border-radius: 0 3px 3px 0; }
+  .page tr.hit td > * , .page tr.hit td { z-index: 1; }
+  .page tr.hit td span { position: relative; z-index: 1; font-weight: 600; }
+  @keyframes mark { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .cite {
+    margin-top: 1rem; font: 400 0.86rem/1.5 var(--sans); color: var(--slate);
+    display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.9rem;
+  }
+  .cite b { color: var(--ink); font-weight: 500; }
+
+  /* sections */
+  section { padding: 4.5rem 0; border-top: 1px solid var(--rule); }
+  h2 { font: 500 clamp(1.6rem, 2.6vw, 2.1rem)/1.15 var(--serif); letter-spacing: -0.015em; margin: 0 0 1rem; max-width: 26ch; }
+  .intro { color: var(--slate); max-width: var(--measure); margin: 0 0 2.25rem; }
+
+  /* results */
+  .results { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+  .results caption { text-align: left; font: 500 1.05rem/1.4 var(--serif); padding: 0 0 0.75rem; }
+  .results th, .results td { padding: 0.8rem 1rem; text-align: right; border-bottom: 1px solid var(--rule); }
+  .results th:first-child, .results td:first-child { text-align: left; }
+  .results thead th { font-weight: 500; color: var(--slate); font-size: 0.92rem; }
+  .results tr:last-child td { border-bottom: 0; }
+  .results tr.us td { font-weight: 600; }
+  .results tr.us td:first-child::before { content: ""; display: inline-block; width: 0.6rem; height: 0.6rem; background: var(--mark); border: 1px solid var(--mark-edge); border-radius: 2px; margin-right: 0.55rem; vertical-align: 0.05em; }
+  .tables { display: grid; gap: 2.5rem; }
+  .note { color: var(--slate); font-size: 0.95rem; max-width: var(--measure); margin-top: 1.5rem; }
+
+  /* how it works: a real sequence */
+  .steps { list-style: none; counter-reset: step; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  .steps li { counter-increment: step; }
+  .steps li::before { content: counter(step); display: block; font: 500 2.4rem/1 var(--serif); color: var(--slate); margin-bottom: 0.9rem; }
+  .steps h3 { font: 600 1.1rem/1.3 var(--sans); margin: 0 0 0.4rem; }
+  .steps p { margin: 0; color: var(--slate); }
+
+  /* install options */
+  .ways { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+  .way { min-width: 0; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 1.3rem 1.4rem; }
+  .way h3 { font: 600 1.02rem/1.3 var(--sans); margin: 0 0 0.35rem; }
+  .way p { margin: 0 0 0.8rem; color: var(--slate); font-size: 0.97rem; }
+  .way pre { margin: 0; padding: 0.75rem 0.9rem; background: var(--paper); border-radius: 7px; overflow-x: auto; font-size: 0.88rem; line-height: 1.5; }
+
+  .demo figure { margin: 0; }
+  .specimen { margin: 0; }
+  .demo img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 8px; display: block; }
+  .demo figcaption { color: var(--slate); font-size: 0.93rem; margin-top: 0.75rem; max-width: var(--measure); }
+
+  .limits { max-width: var(--measure); padding-left: 1.2rem; margin: 0; }
+  .limits li { margin-bottom: 0.6rem; }
+
+  footer { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; color: var(--slate); font-size: 0.93rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  footer a { color: var(--slate); }
+
+  @media (max-width: 880px) {
+    .hero { grid-template-columns: 1fr; gap: 2.5rem; padding-top: 1.5rem; }
+    .steps, .ways { grid-template-columns: 1fr; gap: 1.75rem; }
+    .top nav a.hide-sm { display: none; }
+    .results th, .results td { padding: 0.65rem 0.6rem; font-size: 0.92rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .page tr.hit td::after { animation: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./">pdfctx</a>
+    <nav aria-label="Main">
+      <a class="hide-sm" href="#results">Results</a>
+      <a class="hide-sm" href="#install">Install</a>
+      <a href="https://github.com/StanislavV01/pdfctx">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Your agent reads the filing. It quotes the right row.</h1>
+        <p class="lede">pdfctx is document search for AI agents: PDF, Word, PowerPoint and HTML, cited to the page. On FinanceBench an agent using it answers <strong>97% of held-out questions, the same as PageIndex</strong>, and no model has to read your documents first.</p>
+        <div class="install">
+          <code id="cmd">uvx pdfctx serve ./documents</code>
+          <button class="copy" type="button" data-copy="uvx pdfctx serve ./documents" aria-describedby="cmd">Copy</button>
+        </div>
+        <div class="ctas">
+          <a class="button" href="https://github.com/StanislavV01/pdfctx">View on GitHub</a>
+          <a href="#install">Other ways to install</a>
+        </div>
+      </div>
+
+      <figure class="specimen" aria-label="Example: an agent asks about 3M's 2018 capital expenditure and pdfctx returns the cited table row">
+        <p class="ask"><span>Agent asks</span>What did 3M spend on property, plant and equipment in 2018?</p>
+        <div class="page">
+          <div class="filing"><span>3M Company, Form 10-K, fiscal 2018</span><span>page 49</span></div>
+          <h3>Free Cash Flow (non-GAAP measure)</h3>
+          <table>
+            <thead><tr><th scope="col">(Millions)</th><th scope="col">2018</th><th scope="col">2017</th><th scope="col">2016</th></tr></thead>
+            <tbody>
+              <tr class="dim"><td>Net cash provided by operating activities</td><td>$6,439</td><td>$6,240</td><td>$6,662</td></tr>
+              <tr class="hit"><td><span>Purchases of property, plant and equipment (PP&amp;E)</span></td><td><span>(1,577)</span></td><td><span>(1,373)</span></td><td><span>(1,420)</span></td></tr>
+              <tr class="dim"><td>Free cash flow</td><td>$4,862</td><td>$4,867</td><td>$5,242</td></tr>
+            </tbody>
+          </table>
+          <dl class="cite">
+            <dt>Returned</dt><dd><b>one table row</b>, with its column headers and the whole page in reach</dd>
+            <dt>Cited</dt><dd><b>page 49</b>, with the row's box on the page</dd>
+            <dt>Found in</dt><dd>about 50 ms, on a laptop, with no API key</dd>
+          </dl>
+        </div>
+      </figure>
+    </div>
+
+    <section id="results" aria-labelledby="results-h">
+      <h2 id="results-h">As accurate as the best, without paying a model to index</h2>
+      <p class="intro">FinanceBench asks questions about 84 SEC filings. Every system below was given the same questions, answered by the same model and graded the same way. Strict grading wants the exact figure; lenient grading follows the published PageIndex evaluation.</p>
+      <div class="tables">
+        <table class="results">
+          <caption>Told which filing the question is about (67 held-out questions)</caption>
+          <thead><tr><th scope="col">System</th><th scope="col">Strict</th><th scope="col">Lenient</th><th scope="col">Indexing</th></tr></thead>
+          <tbody>
+            <tr class="us"><td>Agent with pdfctx</td><td>77.6%</td><td>97.0%</td><td>No model, about 5 minutes for 84 filings</td></tr>
+            <tr><td>PageIndex (open source)</td><td>77.6%</td><td>97.0%</td><td>A model reads every page</td></tr>
+          </tbody>
+        </table>
+        <table class="results">
+          <caption>Searching all 84 filings, no hint which one</caption>
+          <thead><tr><th scope="col">System</th><th scope="col">Strict</th><th scope="col">Lenient</th><th scope="col">Tokens per question</th></tr></thead>
+          <tbody>
+            <tr class="us"><td>Agent with pdfctx, 150 questions</td><td>75.3%</td><td>96.0%</td><td>12.0k</td></tr>
+            <tr><td>Agent with page search, 150 questions</td><td>71.3%</td><td>96.0%</td><td>14.9k</td></tr>
+            <tr class="us"><td>Agent with pdfctx, file names hidden</td><td>74.6%</td><td>94.0%</td><td>15.2k</td></tr>
+            <tr><td>Agent with page search, file names hidden</td><td>71.6%</td><td>91.0%</td><td>19.2k</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">With search alone and no model, the evidence page is in the top 5 for 65% of questions across all 84 filings; the best method in a 2026 study of this benchmark reaches 55%. Every result file, the token budgets and the settings where pdfctx does not win are in the <a href="https://github.com/StanislavV01/pdfctx#results-agents-answering-financebench">repository</a>.</p>
+    </section>
+
+    <section aria-labelledby="how-h">
+      <h2 id="how-h">How a question gets answered</h2>
+      <p class="intro">Everything runs on your machine in one SQLite file. Your documents never leave it.</p>
+      <ol class="steps">
+        <li><h3>Index once, without a model</h3><p>Each document becomes a tree of sections, paragraphs and tables, with page and box on every block. Tables are kept row by row.</p></li>
+        <li><h3>Route to the right document</h3><p>The company, year and statement a question names pick the filing out of hundreds, so a question about Lockheed Martin is not answered from someone else's earnings release.</p></li>
+        <li><h3>Hand the agent the evidence</h3><p>Rows come with their headers, and the page holding the balance sheet or income statement comes whole, so a ratio is computed from the complete table.</p></li>
+      </ol>
+    </section>
+
+    <section id="install" aria-labelledby="install-h">
+      <h2 id="install-h">Use it where your agent already runs</h2>
+      <p class="intro">Open source under the MIT license. Python 3.11 or newer.</p>
+      <div class="ways">
+        <div class="way">
+          <h3>Any MCP client</h3>
+          <p>Claude Desktop, Cursor, Claude Code and others. Point it at a folder.</p>
+          <pre><code>uvx pdfctx serve ./documents</code></pre>
+        </div>
+        <div class="way">
+          <h3>Claude Code plugin</h3>
+          <p>Adds the server and a skill that tells Claude how to use it.</p>
+          <pre><code>/plugin marketplace add StanislavV01/pdfctx</code></pre>
+        </div>
+        <div class="way">
+          <h3>Python library</h3>
+          <p>Search, cite and pack context from your own code.</p>
+          <pre><code>pip install pdfctx</code></pre>
+        </div>
+        <div class="way">
+          <h3>Claude Desktop extension</h3>
+          <p>One-click install from the latest release.</p>
+          <pre><code><a href="https://github.com/StanislavV01/pdfctx/releases/latest">Download pdfctx.mcpb</a></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="demo-h" class="demo">
+      <h2 id="demo-h">See the citation on the page</h2>
+      <figure>
+        <img src="demo.png" alt="The pdfctx web demo searching 3M's 2018 10-K: the row with 2018 capital expenditure of $1,577 million is the selected hit, and its table is boxed on page 49." loading="lazy" width="1440" height="1000">
+        <figcaption>The bundled web demo on a real 10-K: each hit is boxed on the page it came from.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="limits-h">
+      <h2 id="limits-h">Where it is not the best choice</h2>
+      <ul class="limits">
+        <li>Scanned documents need OCR first (built in, or Docling); pages are not read visually.</li>
+        <li>When an agent may make only three tool calls, plain page search answers two more of 67 questions under lenient grading.</li>
+        <li>There is no hosted version yet: you run it yourself.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>pdfctx is open source (MIT). Built by Stanislav Verbytskiy.</span>
+    <span><a href="https://github.com/StanislavV01/pdfctx">GitHub</a> &nbsp; <a href="https://pypi.org/project/pdfctx/">PyPI</a> &nbsp; <a href="https://glama.ai/mcp/servers/StanislavV01/pdfctx">Glama</a></span>
+  </footer>
+</div>
+<script>
+  for (const b of document.querySelectorAll("button.copy")) {
+    b.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; }
+      catch { b.textContent = "Select and copy"; }
+      setTimeout(() => (b.textContent = "Copy"), 1800);
+    });
+  }
+</script>
+</body>
+</html>
