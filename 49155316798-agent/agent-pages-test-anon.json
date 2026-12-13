@@ -1,0 +1,444 @@
+{
+ "system": "agent-pages",
+ "scope": "corpus",
+ "split": "test",
+ "sample": null,
+ "questions": 67,
+ "metrics": {
+  "answered": 0,
+  "skipped": 67,
+  "accuracy_strict": 0.0,
+  "accuracy_lenient": 0.0,
+  "tool_calls_mean": 0,
+  "agent_tokens_mean": 0,
+  "latency_p50_s": 0,
+  "errors": 0
+ },
+ "model": "gpt-6.2-sol",
+ "grader_model": "gpt-6.2-astra",
+ "max_turns": 12,
+ "question_cap_tokens": 40000,
+ "anon": true,
+ "code_version": "e9c747fb8a4a",
+ "tokens_this_run": {
+  "total_tokens": 1103153,
+  "by_part": {
+   "agent": {
+    "input": 1045503,
+    "output": 24837,
+    "calls": 279
+   },
+   "grader": {
+    "input": 29240,
+    "output": 3573,
+    "calls": 67
+   }
+  },
+  "budget_tokens": 2500000
+ },
+ "date": "2026-12-13",
+ "per_question": [
+  {
+   "id": "financebench_id_03029",
+   "kind": "metrics-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_04672",
+   "kind": "metrics-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_02987",
+   "kind": "metrics-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_07966",
+   "kind": "metrics-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_07507",
+   "kind": "metrics-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00799",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_01079",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_01148",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00684",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00222",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00995",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_01198",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00917",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_01279",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00563",
+   "kind": "novel-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00757",
+   "kind": "novel-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00476",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_01028",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00723",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00720",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_01351",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_01964",
+   "kind": "novel-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_01981",
+   "kind": "novel-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_05718",
+   "kind": "metrics-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_04254",
+   "kind": "metrics-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00685",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_01077",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_01275",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_04660",
+   "kind": "metrics-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00517",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_01091",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00678",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_01290",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00464",
+   "kind": "novel-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00494",
+   "kind": "novel-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00585",
+   "kind": "novel-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_10130",
+   "kind": "metrics-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_01346",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00005",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00839",
+   "kind": "novel-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00822",
+   "kind": "novel-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_03471",
+   "kind": "metrics-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_04854",
+   "kind": "metrics-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_10499",
+   "kind": "metrics-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_03031",
+   "kind": "metrics-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_03849",
+   "kind": "metrics-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00552",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_04458",
+   "kind": "metrics-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_04080",
+   "kind": "metrics-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_01009",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00735",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_01328",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_03620",
+   "kind": "metrics-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_04481",
+   "kind": "metrics-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00302",
+   "kind": "novel-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00702",
+   "kind": "novel-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_02416",
+   "kind": "novel-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00601",
+   "kind": "novel-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00603",
+   "kind": "novel-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00605",
+   "kind": "novel-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00606",
+   "kind": "novel-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00216",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00215",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_00566",
+   "kind": "domain-relevant",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_06247",
+   "kind": "metrics-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_04784",
+   "kind": "metrics-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  },
+  {
+   "id": "financebench_id_06741",
+   "kind": "metrics-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  }
+ ]
+}
