@@ -111,7 +111,8 @@ class PdfctxTools:
         _fn(
             "search",
             "Best passages for a query: paragraphs, tables and single table rows with their headers, each "
-            "with block_id, doc_id, page and section; a row hit includes its whole table when it is small. "
+            "with block_id, doc_id, page and section. The top 2 result pages include their full text "
+            "(page_text); a row hit includes its whole table when it is small. "
             "Without doc_id it picks the document the question names (company, year); pass doc_id to "
             "stay in one document.",
             {

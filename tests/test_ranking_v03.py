@@ -223,7 +223,21 @@ def test_row_hits_carry_their_small_table(tmp_path):
         "| Total assets | 9 | 8 |\n"
     )
     lib = Library(tmp_path / "i.db", roots=[folder])
-    hits = lib.search("accounts receivable 2020", k=3)["results"]
+    hits = lib.search("accounts receivable 2020", k=3, expand_pages=0)["results"]
     row = next(h for h in hits if h["match"] == "row")
     assert "Inventories" in row["table"] and "1,616" in row["text"]
     assert sum("table" in h for h in hits) == 1  # once per table
+
+
+def test_top_result_pages_come_with_their_whole_text(tmp_path):
+    folder = tmp_path / "f"
+    folder.mkdir()
+    (folder / "r.md").write_text(
+        "# Report\n\n## Acquisitions\n\nIn fiscal 2023 the company acquired a Czech plant.\n\n"
+        "It also bought a Shanghai factory.\n\nA third deal added a New Zealand machine maker.\n"
+    )
+    lib = Library(tmp_path / "i.db", roots=[folder])
+    hits = lib.search("Czech acquisition fiscal 2023", k=3)["results"]
+    assert "New Zealand" in hits[0]["page_text"]  # the rest of the list, from the same page
+    assert sum("page_text" in h for h in hits) == 1  # one page here, expanded once
+    assert all("page_text" not in h for h in lib.search("Czech", k=3, expand_pages=0)["results"])

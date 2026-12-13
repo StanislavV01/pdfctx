@@ -109,11 +109,14 @@ def build_server(lib: Library | LibraryResolver) -> MCPServer:
 
     @tool
     @_errors_as_tool_errors
-    def search(ctx: Context, query: str, doc_ids: list[str] | None = None, k: int = 8) -> dict[str, Any]:
+    def search(
+        ctx: Context, query: str, doc_ids: list[str] | None = None, k: int = 8, expand_pages: int = 2
+    ) -> dict[str, Any]:
         """Find the most relevant blocks for a query: paragraphs, tables, or single table rows rendered with
-        their column headers. Each result has page, bbox and section path.
-        Restrict to documents with doc_ids."""
-        return resolve(ctx).search(query, doc_ids, k)
+        their column headers. Each result has page, bbox and section path. The first `expand_pages`
+        result pages also come with their whole text (page_text), so a statement or a list is read
+        complete. Restrict to documents with doc_ids."""
+        return resolve(ctx).search(query, doc_ids, k, expand_pages)
 
     @tool
     @_errors_as_tool_errors

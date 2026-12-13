@@ -26,6 +26,7 @@ def _check(name: str, value: int, lo: int, hi: int) -> None:
 
 
 INLINE_TABLE_TOKENS = 900  # tables up to this size come with their row hits
+PAGE_TEXT_CHARS = 7200  # about 1,800 tokens of page text per expanded result
 
 
 class Library:
@@ -252,13 +253,17 @@ class Library:
             reranker=self.reranker,
         )
 
-    def search(self, query: str, doc_ids: list[str] | None = None, k: int = 8) -> dict:
+    def search(self, query: str, doc_ids: list[str] | None = None, k: int = 8, expand_pages: int = 2) -> dict:
+        """Best blocks for a query. The first `expand_pages` result pages also come with their whole text
+        (page_text), so a balance sheet or a list is read complete instead of row by row."""
         self.refresh()
         _check("k", k, 1, 50)
+        _check("expand_pages", expand_pages, 0, 5)
         hits = self._search(query, doc_ids, k)
         blocks = self.store.blocks_by_ids(h.block_id for h in hits)
         results = []
         inlined: set[str] = set()
+        expanded: set[tuple[str, int]] = set()
         for h in hits:
             b = blocks[h.block_id]
             results.append(
@@ -275,6 +280,14 @@ class Library:
                     "score": h.score,
                 }
             )
+            place = (b.doc_id, b.page)
+            if len(expanded) < expand_pages and place not in expanded:
+                expanded.add(place)
+                text = "\n\n".join(x.text for x in self.store.blocks_on_page(b.doc_id, b.page))
+                results[-1]["page_text"] = text[:PAGE_TEXT_CHARS] + (
+                    "…" if len(text) > PAGE_TEXT_CHARS else ""
+                )
+                continue
             # A row hit carries its whole table when the table is small, so an agent can read the
             # neighbouring rows and years without a get_table round trip (the first hit per table only).
             if h.unit_kind == "row" and b.tokens <= INLINE_TABLE_TOKENS and b.id not in inlined:
