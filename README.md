@@ -14,6 +14,8 @@ borderless SEC-style tables row by row, and it logs every read.
 ![FastAPI](https://img.shields.io/badge/FastAPI-REST-009688?style=flat&logo=fastapi&logoColor=white)
 ![Local-first](https://img.shields.io/badge/local--first-no_API_keys-22C55E?style=flat)
 [![CI](https://github.com/StanislavV01/pdfctx/actions/workflows/ci.yml/badge.svg)](https://github.com/StanislavV01/pdfctx/actions)
+[![PyPI](https://img.shields.io/pypi/v/pdfctx?style=flat)](https://pypi.org/project/pdfctx/)
+[![pdfctx MCP server](https://glama.ai/mcp/servers/StanislavV01/pdfctx/badges/score.svg)](https://glama.ai/mcp/servers/StanislavV01/pdfctx)
 
 </div>
 
