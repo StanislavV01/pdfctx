@@ -16,8 +16,11 @@ on:
         description: agent / PageIndex chat model (empty = the default for the provider)
         default: ""
       agent_flags:
-        description: extra bench.agent flags, e.g. "--anon --max-turns 3"
+        description: extra bench.agent / pageindex flags, e.g. "--anon --max-turns=3 --sample=30"
         default: ""
+      budget_tokens:
+        description: hard token cap for this run (agent + grader + PageIndex); the run stops cleanly
+        default: "1500000"
       scope:
         description: agent scope, corpus or doc (doc names the filing, as PageIndex is told)
         default: corpus
@@ -36,6 +39,11 @@ on:
 
 permissions:
   contents: write
+
+# Paid runs go one at a time: a second dispatch waits for the first instead of spending in parallel.
+concurrency:
+  group: paid-benchmarks
+  cancel-in-progress: false
 
 jobs:
   answers:
@@ -132,17 +140,24 @@ jobs:
           key: financebench-cc39aeb-${{ hashFiles('src/**/*.py') }}
           restore-keys: financebench-cc39aeb-
       - run: pip install -e ".[dev]"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/pdfctx-answers
+          key: answer-cache-${{ github.run_id }}
+          restore-keys: answer-cache-
       - name: Agent benchmark (tools, several turns)
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           PDFCTX_AGENT_MODEL: ${{ inputs.model }}
           AGENT_FLAGS: ${{ inputs.agent_flags }}
+          BUDGET: ${{ inputs.budget_tokens }}
+          PDFCTX_ANSWER_CACHE: ~/.cache/pdfctx-answers/answer-cache.jsonl
         run: |
           set -o pipefail
           [ -z "$PDFCTX_AGENT_MODEL" ] && unset PDFCTX_AGENT_MODEL
           limit=""; [ -n "${{ inputs.limit }}" ] && limit="--limit ${{ inputs.limit }}"
           systems="${{ inputs.systems }}"; case "$systems" in agent-*) ;; *) systems="agent-pdfctx,agent-pages";; esac
-          python -m bench.agent --systems "$systems" --split "${{ inputs.split }}" --scope "${{ inputs.scope }}" $AGENT_FLAGS $limit | tee agent-table.md
+          python -m bench.agent --systems "$systems" --split "${{ inputs.split }}" --scope "${{ inputs.scope }}" --budget-tokens "$BUDGET" $AGENT_FLAGS $limit | tee agent-table.md
           [ -n "${{ inputs.model }}" ] && for f in bench/results/agent-*.json; do mv "$f" "${f%.json}-${{ inputs.model }}.json"; done || true
       - name: Push results to the bench-results branch
         if: always()
@@ -187,10 +202,12 @@ jobs:
       - name: PageIndex (open source), same questions and graders
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          BUDGET: ${{ inputs.budget_tokens }}
+          AGENT_FLAGS: ${{ inputs.agent_flags }}
         run: |
           set -o pipefail
           limit=""; [ -n "${{ inputs.limit }}" ] && limit="--limit ${{ inputs.limit }}"
-          python -m bench.pageindex_bench --split "${{ inputs.split }}" $limit 2>&1 | tee pageindex-table.md
+          python -m bench.pageindex_bench --split "${{ inputs.split }}" --budget-tokens "$BUDGET" $AGENT_FLAGS $limit 2>&1 | tee pageindex-table.md
       - name: Push results to the bench-results branch
         if: always()
         run: |
