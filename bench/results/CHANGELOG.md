@@ -264,3 +264,14 @@ pdfctx vs PageIndex, question by question: lenient identical (both miss the same
 pdfctx vs page search (all filings): strict 5 won, 2 lost; lenient 1 and 1. The anonymised page-search
 run stopped on exhausted credits (the budget guard skipped every question instead of failing them), so
 it is not reported.
+
+### v0.4 follow-up runs (2026-12-13, after the release)
+
+- **Anonymised names, page search** (test, 67): 0.716 strict / 0.910 lenient, 4.5 calls, 19.2k tokens
+  per question, against pdfctx's 0.746 / 0.940 at 15.2k. Paired: strict 5 won 3 lost, lenient 3 won 1
+  lost. 1.32M tokens.
+- **All 150 questions, all filings**: pdfctx 0.753 / 0.960 (2.4 calls, 12.0k tokens). Page search
+  answered 87 before the run's 3.2M-token cap: on those 87, pdfctx 0.759 / 0.977 vs 0.713 / 0.977
+  (4 strict wins, 0 losses), 11.2k vs 14.8k tokens. The test answers were paid for again because the
+  answer cache's code hash included `__version__` (bumped to 0.4.0); the hash now ignores version lines.
+- Campaign total since the cost controls: about 9.4M tokens (plus PageIndex's uncounted chat calls).
