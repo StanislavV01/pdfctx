@@ -42,6 +42,8 @@ from bench.financebench import BENCH_DIR, RESULTS, ensure_data, load, select
 from pdfctx.search import fts_query
 
 MAX_TURNS = 12
+# What the agent's search tool passes on from Library.search (bbox, scores and unit ids are noise to it).
+SEARCH_FIELDS = ("block_id", "doc_id", "kind", "page", "section_path", "text", "table", "page_text")
 TOOL_CHARS = 12_000  # cap on one tool result, so one call cannot fill the context
 KEEP_FULL = 2  # tool results kept in full in the history; older ones are cut to OLD_CHARS
 OLD_CHARS = 800
@@ -117,7 +119,7 @@ class PdfctxTools:
         _fn(
             "search",
             "Best passages for a query: paragraphs, tables and single table rows with their headers, each "
-            "with block_id, doc_id, page and section. The top 2 result pages include their full text "
+            "with block_id, doc_id, page and section. The top 3 result pages include their full text "
             "(page_text); a row hit includes its whole table when it is small. "
             "Without doc_id it picks the document the question names (company, year); pass doc_id to "
             "stay in one document.",
@@ -162,14 +164,7 @@ class PdfctxTools:
         if name == "search":
             doc = args.get("doc_id")
             out = lib.search(args["query"], doc_ids=[doc] if doc else None, k=min(int(args.get("k", 8)), 15))
-            return [
-                {
-                    k: r[k]
-                    for k in ("block_id", "doc_id", "kind", "page", "section_path", "text", "table")
-                    if k in r
-                }
-                for r in out["results"]
-            ]
+            return [{k: r[k] for k in SEARCH_FIELDS if k in r} for r in out["results"]]
         if name == "get_table":
             return lib.get_table(args["table_id"])
         if name == "outline":
