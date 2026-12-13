@@ -1,0 +1,71 @@
+{
+ "system": "agent-pdfctx",
+ "scope": "corpus",
+ "split": "test",
+ "questions": 2,
+ "metrics": {
+  "accuracy_strict": 0.5,
+  "accuracy_lenient": 1.0,
+  "tool_calls_mean": 1,
+  "tokens_mean": 3867,
+  "latency_p50_s": 3.8,
+  "errors": 0
+ },
+ "model": "gpt-6.2-sol",
+ "grader_model": "gpt-6.2-astra",
+ "max_turns": 12,
+ "anon": false,
+ "date": "2026-12-13",
+ "per_question": [
+  {
+   "id": "financebench_id_03029",
+   "kind": "metrics-generated",
+   "strict": true,
+   "lenient": true,
+   "why_strict": "The candidate\u2019s USD 1,577 million matches the reference amount of USD 1,577.00 million.",
+   "why_lenient": "The candidate reports USD 1,577 million, matching the reference, and correctly explains that the parentheses denote a cash outflow.",
+   "answer": "3M\u2019s FY2018 Consolidated Statement of Cash Flows (p. 60) shows **$(1,577) million** in \u201cPurchases of property, plant and equipment\u201d under investing activities. The parentheses indicate a cash outflow.\n\nAnswer: USD 1,577 million.",
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "3M FY2018 10-K consolidated statement of cash flows purchases of property plant and equipment capital expenditures 2018",
+      "doc_id": "",
+      "k": 5
+     }
+    }
+   ],
+   "turns": 1,
+   "tokens": {
+    "prompt": 4240,
+    "completion": 111
+   },
+   "seconds": 3.7
+  },
+  {
+   "id": "financebench_id_04672",
+   "kind": "metrics-generated",
+   "strict": false,
+   "lenient": true,
+   "why_strict": "USD 8.738 billion rounds to USD 8.74 billion at the reference\u2019s two-decimal precision, not USD 8.70 billion.",
+   "why_lenient": "The balance sheet figures yield net PP&E of $8.738 billion, which is consistent with the $8.70 billion reference within rounding tolerance.",
+   "answer": "3M\u2019s FY2018 consolidated balance sheet (Form 10-K, p. 58) reports gross property, plant and equipment of $24.873 billion and accumulated depreciation of $16.135 billion as of December 31, 2018.\n\nAnswer: USD 8.738 billion in net PP&E.",
+   "tool_calls": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "3M FY2018 10-K consolidated balance sheet December 31 2018 property plant and equipment net",
+      "doc_id": "",
+      "k": 5
+     }
+    }
+   ],
+   "turns": 1,
+   "tokens": {
+    "prompt": 3269,
+    "completion": 114
+   },
+   "seconds": 3.8
+  }
+ ]
+}
