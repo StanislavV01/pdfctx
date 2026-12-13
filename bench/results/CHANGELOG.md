@@ -279,3 +279,5 @@ it is not reported.
   cache via `--code-version`; 0.97M tokens): 0.713 / 0.960, 3.8 calls, 14.9k tokens. Against pdfctx's
   0.753 / 0.960: strict 8 won, 2 lost (+0.040, 95% CI [0.000, +0.080]), lenient 1 and 1, 19% fewer
   tokens.
+- **3-call limit, all 67** (1.07M tokens): pdfctx 0.746 / 0.940 (2.2 calls, 9.9k tokens), page search
+  0.746 / 0.970 (3.1 calls, 9.8k tokens). Strict tie; page search two questions ahead under lenient.

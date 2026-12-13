@@ -74,7 +74,8 @@ second finance set (step 5) as well, and `test` is reported, not tuned on.
 ## After v0.4
 
 - **Anonymised names, page search:** done (0.910 lenient vs pdfctx 0.940).
-- **Under a 3-call limit** page search still answers one more of 30 questions (0.933 vs 0.900 lenient).
+- **Under a 3-call limit** (all 67) strict is tied at 0.746; page search answers two more under lenient
+  grading. The one setting where pdfctx is not ahead.
 - **Count PageIndex's chat tokens**: its answer calls bypass the ledger hooks (OpenAI Agents SDK).
 - **All 150 questions:** done. pdfctx 0.753 / 0.960, page search 0.713 / 0.960 (strict 8 won, 2 lost).
 - **Directory listing:** the Claude directory accepts local MCP servers only from Verified

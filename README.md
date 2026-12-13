@@ -60,8 +60,8 @@ question; page search 0.713 / 0.960 with 3.8 calls and 14.9k tokens. Paired: str
   calls and a fifth fewer tokens. FinanceBench's file names (`AMCOR_2020_10K`) tell a page-search agent
   which document to read; with names anonymised pdfctx answers 94.0% (lenient) and page search 91.0%
   (strict: 5 won, 3 lost; lenient: 3 won, 1 lost), with page search using 26% more tokens.
-- **Under a 3-call limit** (30-question sample) pdfctx answers 0.900 lenient / 0.733 strict against
-  0.933 / 0.833 for page search, using 2.3 calls to its 3.3.
+- **Under a 3-call limit** (all 67) both answer 0.746 strict; page search answers two more under lenient
+  grading (0.970 vs 0.940), and pdfctx uses 2.2 calls to its 3.1.
 - 67 questions is a small set: one question is 1.5 points, and none of these differences is
   statistically significant except the indexing cost.
 
