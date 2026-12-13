@@ -12,7 +12,7 @@ def test_version(capsys):
         main(["--version"])
     except SystemExit as e:
         assert e.code == 0
-    assert capsys.readouterr().out.strip() == "0.3.0"
+    assert capsys.readouterr().out.strip() == "0.4.0"
 
 
 def test_no_command_is_usage_error(capsys):

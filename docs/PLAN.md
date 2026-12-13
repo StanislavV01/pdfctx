@@ -1,6 +1,6 @@
 # pdfctx: where it stands and what comes next
 
-Updated 2026-12-12, after v0.3. Numbers are FinanceBench evidence-page recall@10 unless noted; "held-out"
+Updated 2026-12-13, after v0.4. Numbers are FinanceBench evidence-page recall@10 unless noted; "held-out"
 is the `test` split (67 questions, a third of the filings), never used to pick a setting.
 
 ## Where it stands
@@ -11,7 +11,8 @@ is the `test` split (67 questions, a third of the filings), never used to pick a
 | held-out, one filing | 0.567 | 0.672 |
 | corpus latency p50 / p95 | 148 / 274 ms | 53 / 186 ms |
 | LegalBench-RAG recall@1 / @32 (not tuned on) | 0.423 / 0.688 | 0.479 / 0.690 |
-| answer accuracy (held-out, gpt-6.2-sol) | 0.313 (page BM25 0.269) | rerun when the OpenAI account has credits |
+| agent answers, told the filing (strict / lenient) | – | 0.776 / 0.970, the same as PageIndex |
+| agent answers, all filings (strict / lenient) | – | 0.791 / 0.955 (page search 0.746 / 0.955) |
 
 Index-time work is unchanged (no model, no key, no re-index needed for v0.3: statement tags are computed
 from stored blocks on first search).
@@ -48,10 +49,10 @@ second finance set (step 5) as well, and `test` is reported, not tuned on.
 2. **Optional small reranker for the top 30**, only for questions that hit no statement or section
    intent. The v0.2 cross-encoder gained +0.040 R@10 but took 8.5 s on CPU; a quantized small reranker
    (ONNX, int8) must stay under 300 ms or it stays off by default. Ships as `pdfctx[rerank]`.
-3. **Re-run answers** (needs OpenAI credits or `ANTHROPIC_API_KEY`): page BM25, pdfctx v0.3, full filing
+3. **Done in v0.4: agent answers** (`bench/agent.py`): page BM25, pdfctx v0.3, full filing
    in context, and `pdfctx-read` (a strong model reads the routed filing section by section). Retrieval
    moved from 0.373 to 0.627 on these questions; the answer number should follow.
-4. **Head-to-head with PageIndex** (open-source version) on the same 67 questions with the same answering
+4. **Done in v0.4: head-to-head with PageIndex** (open-source version) on the same 67 questions with the same answering
    model. PageIndex reports 98.7% with its commercial agent (Mafin 2.5); nobody has published a like-for-
    like run. Publish whatever comes out.
 5. **A second held-out set.** Candidates: a sample of another public filing QA set with page labels, or
@@ -69,3 +70,11 @@ second finance set (step 5) as well, and `test` is reported, not tuned on.
 - Dense vectors by default: the 84-filing index did not finish embedding inside the 5-hour CI limit, and
   lexical + structure now leads on every number above.
 - Re-tuning on `test`: it would make the held-out number meaningless.
+
+## After v0.4
+
+- **Anonymised names, page search:** the last paid run stopped on credits; pdfctx's half is measured
+  (0.940 lenient). Rerun `--anon --systems agent-pages` (~1M tokens) to complete the comparison.
+- **Under a 3-call limit** page search still answers one more of 30 questions (0.933 vs 0.900 lenient).
+- **Count PageIndex's chat tokens**: its answer calls bypass the ledger hooks (OpenAI Agents SDK).
+- **All 150 questions** for the final table (~3M tokens), once the 67-question results are published.
