@@ -79,3 +79,15 @@ def test_agent_search_tool_passes_page_text_and_tables(tmp_path):
     out = tools.call("search", {"query": "total current assets and liabilities"})
     assert any("page_text" in r for r in out)
     assert set(out[0]) <= set(agent.SEARCH_FIELDS)
+
+
+def test_code_hash_ignores_a_version_bump(tmp_path):
+    pkg = tmp_path / "pkg"
+    pkg.mkdir()
+    (pkg / "__init__.py").write_text('__version__ = "0.3.0"\n')
+    (pkg / "search.py").write_text("x = 1\n")
+    before = costs.code_hash(pkg)
+    (pkg / "__init__.py").write_text('__version__ = "0.4.0"\n')
+    assert costs.code_hash(pkg) == before
+    (pkg / "search.py").write_text("x = 2\n")
+    assert costs.code_hash(pkg) != before

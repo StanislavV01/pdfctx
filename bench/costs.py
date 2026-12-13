@@ -61,7 +61,11 @@ def code_hash(*paths: Path) -> str:
         files = sorted(root.rglob("*.py")) if root.is_dir() else [root]
         for f in files:
             h.update(f.as_posix().encode())
-            h.update(f.read_bytes())
+            # A version bump alone must not invalidate cached answers (it re-paid 67 answers once).
+            text = b"\n".join(
+                line for line in f.read_bytes().splitlines() if not line.lstrip().startswith(b"__version__")
+            )
+            h.update(text)
     return h.hexdigest()[:12]
 
 

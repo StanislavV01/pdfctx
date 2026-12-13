@@ -45,14 +45,21 @@ by `gpt-6.2-sol` and graded by `gpt-6.2-astra`, 2026-12-13:
 |---|---|---|---|---|
 | **agent + pdfctx** | **0.791** | 0.955 | 2.9 | 13.5k |
 | agent + page-level BM25 | 0.746 | 0.955 | 4.3 | 16.6k |
-| agent + pdfctx, file names anonymised | 0.746 | 0.940 | 3.2 | 15.2k |
+| **agent + pdfctx, file names anonymised** | **0.746** | **0.940** | 3.2 | 15.2k |
+| agent + page-level BM25, file names anonymised | 0.716 | 0.910 | 4.5 | 19.2k |
+
+All 150 questions (83 of them were used to tune pdfctx's retrieval, so read this as a second look, not
+a held-out number): pdfctx answers 0.753 strict / 0.960 lenient with 2.4 tool calls and 12.0k tokens per
+question. On the 87 questions both agents answered before the run's token budget ran out, pdfctx is
+0.759 / 0.977 and page search 0.713 / 0.977: 4 strict wins, 0 losses, 24% fewer tokens.
 
 - **Same accuracy as PageIndex**, question for question under lenient grading (both miss the same 2);
   under strict grading each answers 3 that the other misses. pdfctx gets there without an LLM pass over
   the documents and answers about a third faster.
 - **Better than page search**: 5 questions won and 2 lost under strict grading, with a third fewer tool
   calls and a fifth fewer tokens. FinanceBench's file names (`AMCOR_2020_10K`) tell a page-search agent
-  which document to read; with names anonymised pdfctx still answers 94% (lenient).
+  which document to read; with names anonymised pdfctx answers 94.0% (lenient) and page search 91.0%
+  (strict: 5 won, 3 lost; lenient: 3 won, 1 lost), with page search using 26% more tokens.
 - **Under a 3-call limit** (30-question sample) pdfctx answers 0.900 lenient / 0.733 strict against
   0.933 / 0.833 for page search, using 2.3 calls to its 3.3.
 - 67 questions is a small set: one question is 1.5 points, and none of these differences is
