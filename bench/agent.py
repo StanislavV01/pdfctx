@@ -400,6 +400,7 @@ def run(
     max_turns: int = MAX_TURNS,
     n_sample: int | None = None,
     budget: int | None = None,
+    code_version: str | None = None,
 ) -> list[dict]:
     from bench.costs import AnswerCache, BudgetSpent, Ledger, code_hash, default_cache_path
 
@@ -410,7 +411,9 @@ def run(
         raise SystemExit("set OPENAI_API_KEY to run the agent benchmark")
     ledger = Ledger(budget)
     cache = AnswerCache(default_cache_path(BENCH_DIR))
-    version = code_hash(Path(__file__).parent.parent / "src" / "pdfctx", Path(__file__))
+    # --code-version reuses answers cached under an earlier hash when only code that cannot change an
+    # answer moved (docs, cost controls); results record which version produced them.
+    version = code_version or code_hash(Path(__file__).parent.parent / "src" / "pdfctx", Path(__file__))
     reports = []
     for name in systems:
         tools = {"agent-pdfctx": PdfctxTools, "agent-pages": PageTools}[name](BENCH_DIR, anon=anon)
@@ -515,6 +518,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--limit", type=int)
     ap.add_argument("--sample", type=int, help="a fixed stratified subset of this many questions")
     ap.add_argument("--budget-tokens", type=int, help="stop starting questions once this many are spent")
+    ap.add_argument("--code-version", help="cache key of an earlier run whose answers are still valid")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--anon", action="store_true", help="file names that say nothing about the document")
     ap.add_argument("--max-turns", type=int, default=MAX_TURNS)
@@ -534,6 +538,7 @@ def main(argv: list[str] | None = None) -> int:
         args.max_turns,
         args.sample,
         args.budget_tokens,
+        args.code_version,
     )
     return 0
 
