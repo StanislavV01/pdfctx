@@ -241,3 +241,21 @@ def test_top_result_pages_come_with_their_whole_text(tmp_path):
     assert "New Zealand" in hits[0]["page_text"]  # the rest of the list, from the same page
     assert sum("page_text" in h for h in hits) == 1  # one page here, expanded once
     assert all("page_text" not in h for h in lib.search("Czech", k=3, expand_pages=0)["results"])
+
+
+def test_statement_page_gets_full_text_before_better_ranked_pages(tmp_path):
+    folder = tmp_path / "f"
+    folder.mkdir()
+    notes = "\n\n".join(
+        f"## Note {i}\n\nCurrent liabilities and current assets of the joint venture {i} were reviewed."
+        for i in range(4)
+    )
+    (folder / "r.md").write_text(
+        "# Report\n\n" + notes + "\n\n## Consolidated Balance Sheets\n\n| Item | 2020 |\n|---|---|\n"
+        "| Cash | 1 |\n| Total current assets | 5 |\n| Total current liabilities | 4 |\n"
+        "| Total assets | 9 |\n| Total liabilities | 7 |\n"
+    )
+    lib = Library(tmp_path / "i.db", roots=[folder])
+    hits = lib.search("total current assets and current liabilities", k=6, expand_pages=1)["results"]
+    expanded = [h for h in hits if "page_text" in h]
+    assert len(expanded) == 1 and "Total current assets" in expanded[0]["page_text"]

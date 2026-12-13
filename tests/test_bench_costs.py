@@ -62,3 +62,20 @@ def test_question_cap_forces_an_answer(monkeypatch):
     monkeypatch.setattr(agent, "_openai", fake)
     out = agent.run_agent("m", Tools(), "q", max_turns=12, cap=40_000)
     assert out["answer"] == "Answer: 1" and len(bodies) == 3  # 2 tool turns, then forced to answer
+
+
+def test_agent_search_tool_passes_page_text_and_tables(tmp_path):
+    """The benchmark's search tool must forward what Library.search returns for agents."""
+    from pdfctx.library import Library
+
+    folder = tmp_path / "f"
+    folder.mkdir()
+    (folder / "r.md").write_text(
+        "# Report\n\n## Consolidated Balance Sheets\n\n| Item | 2020 |\n|---|---|\n"
+        "| Total current assets | 5 |\n| Total current liabilities | 4 |\n| Total assets | 9 |\n"
+    )
+    tools = agent.PdfctxTools.__new__(agent.PdfctxTools)
+    tools.lib, tools.anon = Library(tmp_path / "i.db", roots=[folder]), False
+    out = tools.call("search", {"query": "total current assets and liabilities"})
+    assert any("page_text" in r for r in out)
+    assert set(out[0]) <= set(agent.SEARCH_FIELDS)

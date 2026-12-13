@@ -27,6 +27,7 @@ def _check(name: str, value: int, lo: int, hi: int) -> None:
 
 INLINE_TABLE_TOKENS = 900  # tables up to this size come with their row hits
 PAGE_TEXT_CHARS = 7200  # about 1,800 tokens of page text per expanded result
+STATEMENT_PAGE_CHARS = 12000  # a balance sheet or income statement page, read whole
 
 
 class Library:
@@ -253,17 +254,41 @@ class Library:
             reranker=self.reranker,
         )
 
-    def search(self, query: str, doc_ids: list[str] | None = None, k: int = 8, expand_pages: int = 2) -> dict:
-        """Best blocks for a query. The first `expand_pages` result pages also come with their whole text
-        (page_text), so a balance sheet or a list is read complete instead of row by row."""
+    def _pages_to_expand(self, query: str, hits, blocks, n: int) -> dict[tuple[str, int], int]:
+        """{(doc_id, page): characters} for the pages whose whole text a search returns. A page holding
+        the statement a line-item question asks about comes first (with a larger allowance: a balance
+        sheet must be read whole), then the best-ranked pages."""
+        if n <= 0 or not hits:
+            return {}
+        from .search import _statement_pages
+        from .statements import query_kinds
+
+        order = [(blocks[h.block_id].doc_id, blocks[h.block_id].page) for h in hits]
+        wanted = query_kinds(query)
+        chosen: dict[tuple[str, int], int] = {}
+        if wanted:
+            kinds = _statement_pages(self.store, {d for d, _ in order})
+            for d, p in order:
+                if len(chosen) < n and (d, p) not in chosen and kinds[d].get(p, set()) & wanted:
+                    chosen[(d, p)] = STATEMENT_PAGE_CHARS
+        for place in order:
+            if len(chosen) >= n:
+                break
+            chosen.setdefault(place, PAGE_TEXT_CHARS)
+        return chosen
+
+    def search(self, query: str, doc_ids: list[str] | None = None, k: int = 8, expand_pages: int = 3) -> dict:
+        """Best blocks for a query. Up to `expand_pages` result pages also come with their whole text
+        (page_text), the statement a line-item question asks about first, so a balance sheet or a list
+        is read complete instead of row by row."""
         self.refresh()
         _check("k", k, 1, 50)
         _check("expand_pages", expand_pages, 0, 5)
         hits = self._search(query, doc_ids, k)
         blocks = self.store.blocks_by_ids(h.block_id for h in hits)
+        expand = self._pages_to_expand(query, hits, blocks, expand_pages)
         results = []
         inlined: set[str] = set()
-        expanded: set[tuple[str, int]] = set()
         for h in hits:
             b = blocks[h.block_id]
             results.append(
@@ -281,12 +306,10 @@ class Library:
                 }
             )
             place = (b.doc_id, b.page)
-            if len(expanded) < expand_pages and place not in expanded:
-                expanded.add(place)
+            if place in expand:
+                limit = expand.pop(place)
                 text = "\n\n".join(x.text for x in self.store.blocks_on_page(b.doc_id, b.page))
-                results[-1]["page_text"] = text[:PAGE_TEXT_CHARS] + (
-                    "…" if len(text) > PAGE_TEXT_CHARS else ""
-                )
+                results[-1]["page_text"] = text[:limit] + ("…" if len(text) > limit else "")
                 continue
             # A row hit carries its whole table when the table is small, so an agent can read the
             # neighbouring rows and years without a get_table round trip (the first hit per table only).
