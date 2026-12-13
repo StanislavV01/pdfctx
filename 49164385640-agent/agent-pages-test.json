@@ -1,0 +1,37 @@
+{
+ "system": "agent-pages",
+ "scope": "corpus",
+ "split": "test",
+ "sample": null,
+ "questions": 1,
+ "metrics": {
+  "answered": 0,
+  "skipped": 1,
+  "accuracy_strict": 0.0,
+  "accuracy_lenient": 0.0,
+  "tool_calls_mean": 0,
+  "agent_tokens_mean": 0,
+  "latency_p50_s": 0,
+  "errors": 0
+ },
+ "model": "gpt-6.2-sol",
+ "grader_model": "gpt-6.2-astra",
+ "max_turns": 12,
+ "question_cap_tokens": 40000,
+ "anon": false,
+ "code_version": "36ee4713dbcc",
+ "tokens_this_run": {
+  "total_tokens": 0,
+  "by_part": {},
+  "budget_tokens": 30000
+ },
+ "date": "2026-12-13",
+ "per_question": [
+  {
+   "id": "financebench_id_03029",
+   "kind": "metrics-generated",
+   "skipped": true,
+   "error": "model API returned HTTP 429: {\n  \"error\": {\n    \"code\": \"credit_balance_exhausted\",\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"param\": null,\n    \"type\": \"insufficient_quota\"\n  }\n}"
+  }
+ ]
+}
