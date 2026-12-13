@@ -224,3 +224,43 @@ Caveat: the categories of the held-out misses (legal, acquisitions, customers) w
 diagnosing v0.3, so this test number is not as clean as v0.3's. The map follows the 10-K item list,
 not those questions, and LegalBench-RAG (never tuned on) is unchanged (recall@1 0.479, @32 0.690):
 contract questions rarely carry these intents, so it confirms no harm rather than a gain.
+
+## v0.4: agent benchmark, cost controls, page context, PageIndex head-to-head
+
+**Agent benchmark** (`bench/agent.py`): a model answers with tools for up to 12 turns; one grader call
+gives a strict and a lenient (Mafin 2.5 criteria) verdict. Same model (`gpt-6.2-sol`) and grader
+(`gpt-6.2-astra`) for every system; held-out test split.
+
+What the first runs showed, and what changed because of it:
+
+1. With giveaway file names (`AMCOR_2020_10K`) a page-search agent skips the "which document?" step.
+   Added `--anon` (opaque names, cards built without file names).
+2. Under a 3-call limit pdfctx lost (0.866 vs 0.940 lenient): it returned single rows and paragraphs, so
+   the agent computed ratios from partial balance sheets and listed two of three acquisitions. Search now
+   returns the whole text of the top result pages, the page of the statement a line-item question asks
+   about first (12k chars), 3 pages by default. One call, told the filing, now returns the evidence page
+   in full for 62.7% of test questions (page search 25.4%) at 3.7k tokens.
+3. A text edit had silently failed to pass `page_text` through the benchmark's search tool, so one paid
+   screening run measured the old behaviour (0.833 lenient); a test now pins the forwarded fields.
+4. The harness was expensive (about 55M tokens over two days with PageIndex indexing and failed runs).
+   Now: old tool results cut to 800 chars after two turns, 40k tokens per question, a hard per-run
+   budget, one grader call, a token ledger, an answer cache, a stratified 30-question screening sample,
+   PageIndex indexing only with `--allow-index`, and one paid run at a time (concurrency group). The
+   whole final campaign below used about 4.9M tokens (plus PageIndex's uncounted chat calls).
+
+**Results (test, 67 questions unless noted):**
+
+| setting | system | strict | lenient | calls | tokens/q |
+|---|---|---|---|---|---|
+| told the filing | pdfctx | 0.776 | 0.970 | 2.2 | 11.5k |
+| told the filing | PageIndex 0.8.11 | 0.776 | 0.970 | n/a | not counted |
+| all filings | pdfctx | 0.791 | 0.955 | 2.9 | 13.5k |
+| all filings | page-level BM25 | 0.746 | 0.955 | 4.3 | 16.6k |
+| all filings, anonymised names | pdfctx | 0.746 | 0.940 | 3.2 | 15.2k |
+| 3-call limit, 30-question sample | pdfctx | 0.733 | 0.900 | 2.3 | 10.2k |
+| 3-call limit, 30-question sample | page-level BM25 | 0.833 | 0.933 | 3.3 | 10.4k |
+
+pdfctx vs PageIndex, question by question: lenient identical (both miss the same 2); strict 3 won, 3 lost.
+pdfctx vs page search (all filings): strict 5 won, 2 lost; lenient 1 and 1. The anonymised page-search
+run stopped on exhausted credits (the budget guard skipped every question instead of failing them), so
+it is not reported.
