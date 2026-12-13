@@ -309,6 +309,10 @@ class Store:
         )
         return [(r[0], r[1], json.loads(r[2] or "[]")) for r in self.db.execute(sql, (fts, limit))]
 
+    def blocks_on_page(self, doc_id: str, page: int) -> list[BlockRow]:
+        rows = self.db.execute("SELECT * FROM blocks WHERE doc_id=? AND page=? ORDER BY idx", (doc_id, page))
+        return [self._block(r) for r in rows]
+
     def all_cards(self) -> list[tuple[str, str, list[int]]]:
         """Every card: (doc_id, text, years)."""
         rows = self.db.execute("SELECT doc_id, text, years FROM cards ORDER BY rowid")
