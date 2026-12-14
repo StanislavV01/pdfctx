@@ -48,6 +48,50 @@ def _join(lines: list[Line]) -> str:
     return out
 
 
+def carry_table_headers(blocks: list[RawBlock]) -> int:
+    """Give a table that continues from the previous page the header it lost at the page break.
+
+    A filing often prints a table's column header ("2018 2017 2016") only on its first page. The part on
+    the next page is found as a table of rows with no header, so its rows would be indexed as "col1: …".
+    A table inherits the header of the last table on the previous page when:
+    - it has no header of its own and is the first table on its page, with no heading above it there and
+      no title of its own (a title that repeats the old one or says "continued" is fine);
+    - the previous page's last table has a header, no heading follows it on that page, and both tables
+      have the same number of value columns.
+    Blocks are changed in place, in reading order, so a table running over three pages is carried twice.
+    Returns how many tables got a header.
+    """
+    carried = 0
+    for i, cur in enumerate(blocks):
+        if cur.kind != "table" or not cur.rows or (cur.header and any(h.strip() for h in cur.header)):
+            continue
+        before = [b for b in blocks[:i] if b.page == cur.page]
+        if any(b.kind in ("heading", "table") for b in before):
+            continue
+        prev_page = [b for b in blocks[:i] if b.page == cur.page - 1]
+        last_table = max((k for k, b in enumerate(prev_page) if b.kind == "table"), default=None)
+        if last_table is None:
+            continue
+        prev = prev_page[last_table]
+        if any(b.kind == "heading" for b in prev_page[last_table + 1 :]):
+            continue
+        if not prev.header or not any(h.strip() for h in prev.header):
+            continue
+        width = len(cur.header) if cur.header else max(len(r) for r in cur.rows) - 1
+        if len(prev.header) != width:
+            continue
+        # A title of its own above the rows starts a new table, unless it repeats the old one or says so.
+        own = " ".join(cur.caption.lower().split())
+        if own and "continued" not in own and own != " ".join(prev.caption.lower().split()):
+            continue
+        cur.header = list(prev.header)
+        if not cur.caption:
+            cur.caption = prev.caption
+        cur.text = to_markdown(cur.header, cur.rows)
+        carried += 1
+    return carried
+
+
 def group_blocks(lines: list[Line], body: float, tables: list[TableRegion]) -> list[RawBlock]:
     """Blocks for one page. `lines` are in reading order; table lines are replaced by table blocks."""
     owner: dict[int, TableRegion] = {}

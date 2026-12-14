@@ -281,3 +281,12 @@ it is not reported.
   tokens.
 - **3-call limit, all 67** (1.07M tokens): pdfctx 0.746 / 0.940 (2.2 calls, 9.9k tokens), page search
   0.746 / 0.970 (3.1 calls, 9.8k tokens). Strict tie; page search two questions ahead under lenient.
+
+## v0.4.1: table headers across page breaks
+
+A table that continues on the next page without its own header now inherits the header of the last table on
+the previous page (same number of value columns, no heading in between, no new title of its own). Over the 84
+FinanceBench filings this fires on 37 of 8,865 tables; spot checks (3M 2018 p. 57, Boeing 2018 p. 113, CVS 2018
+p. 347) gave the right years. Retrieval, corpus scope, all 150, fresh index: R@3/R@5/R@10 unchanged
+(0.553 / 0.653 / 0.760); R@1 0.280 → 0.273 (one question moved from rank 1 to 2). The change is for row
+correctness ("Debt premiums | 2018: 302" instead of "col1: 302"), not ranking.
