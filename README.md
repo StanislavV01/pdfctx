@@ -211,6 +211,7 @@ sections, while the answer spans are often a sentence. `python -m bench.legalben
   nothing in them. pdfctx finds tables from text alignment: a label plus right-aligned numeric cells, with year
   and caption lines above. Each **row** is indexed with its headers and caption:
   `Consolidated Statement of Cash Flows · (Millions) › Purchases of PP&E | 2018: (1,577) | 2017: (1,373)`.
+  A table that runs onto the next page without repeating its header keeps the header from the previous page.
 - **Page-aware ranking.** One result per page, a bounded boost for pages with several matches, and the most
   specific match (a row rather than the whole table). This is how small units beat whole pages on recall while
   staying cheap.

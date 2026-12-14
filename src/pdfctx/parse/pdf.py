@@ -9,7 +9,7 @@ import pypdfium2 as pdfium
 from PIL import Image
 
 from . import ocr
-from .blocks import body_size, group_blocks
+from .blocks import body_size, carry_table_headers, group_blocks
 from .lines import drop_running_lines, lines_from_words, page_words
 from .model import ParsedDoc, Word
 from .tables import find_tables
@@ -124,6 +124,7 @@ def _assemble(raw: _Raw, path: Path) -> ParsedDoc:
     for page_no in sorted(by_page):
         lines = by_page[page_no]
         blocks.extend(group_blocks(lines, body, find_tables(lines)))
+    carry_table_headers(blocks)
 
     first_heading = next((b.text for b in blocks if b.kind == "heading"), "")
     title = raw.meta_title or first_heading or path.stem
