@@ -28,8 +28,12 @@ def test_query_years_reads_fiscal_and_quarter_forms():
     assert query_years("What is the FY2018 capex for 3M?") == [2018]
     assert query_years("change from FY2015 to FY2016") == [2015, 2016]
     assert query_years("Q2 2023 liquidity") == [2023]
+    assert query_years("Q2'23 liquidity") == [2023]
+    assert query_years("Q2’23 liquidity") == [2023]
+    assert query_years("Q2'99 liquidity") == [1999]
     assert query_years("revenue in 1999 vs 2001") == [1999, 2001]
     assert query_years("12,345 units at 300 dpi") == []
+    assert query_years("12018 units") == []
 
 
 def test_card_years_come_from_cover_period_name_and_title():
@@ -71,6 +75,15 @@ def test_route_picks_company_and_year(filings, tmp_path):
     top = route(lib.store, "What were Globex's purchases of property, plant and equipment in FY2022?", 3)
     first = lib.store.get_document(top[0].doc_id)
     assert first.path.endswith("globex-annual-2022.md")
+    assert top[0].year_match and top[0].score == 1.0
+
+
+def test_route_reads_short_quarter_year(filings, tmp_path):
+    lib = Library(tmp_path / "i.db", roots=[filings])
+    lib.refresh(force=True)
+    top = route(lib.store, "Globex Q2'23 purchases of property, plant and equipment", 3)
+    first = lib.store.get_document(top[0].doc_id)
+    assert first.path.endswith("globex-annual-2023.md")
     assert top[0].year_match and top[0].score == 1.0
 
 
