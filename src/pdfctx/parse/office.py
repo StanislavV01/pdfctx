@@ -106,15 +106,15 @@ def _docx_text(el: ET.Element) -> str:
     return "".join(out)
 
 
-def _docx_body_items(body: ET.Element):
-    """Paragraphs and tables in reading order, looking through content controls."""
-    for child in body:
-        if child.tag in (f"{W}p", f"{W}tbl"):
+def _docx_items(parent: ET.Element, *tags: str):
+    """Matching children in reading order, looking through content controls only."""
+    for child in parent:
+        if child.tag in tags:
             yield child
         elif child.tag == f"{W}sdt":
             content = child.find(f"{W}sdtContent")
             if content is not None:
-                yield from _docx_body_items(content)
+                yield from _docx_items(content, *tags)
 
 
 def _docx_cell_text(tc: ET.Element) -> str:
@@ -123,9 +123,9 @@ def _docx_cell_text(tc: ET.Element) -> str:
 
 def _docx_table(tbl: ET.Element) -> list[list[str]]:
     rows = []
-    for tr in tbl.findall(f"{W}tr"):
+    for tr in _docx_items(tbl, f"{W}tr"):
         row: list[str] = []
-        for tc in tr.findall(f"{W}tc"):
+        for tc in _docx_items(tr, f"{W}tc"):
             props = tc.find(f"{W}tcPr")
             span = 1
             merged = False
@@ -158,7 +158,7 @@ def parse_docx(path: Path) -> ParsedDoc:
         return b.done(meta_title)
     rendered = any(True for _ in body.iter(f"{W}lastRenderedPageBreak"))
     caption = ""
-    for item in _docx_body_items(body):
+    for item in _docx_items(body, f"{W}p", f"{W}tbl"):
         if item.tag == f"{W}tbl":
             b.table(_docx_table(item), caption)
             caption = ""

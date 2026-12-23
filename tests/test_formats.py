@@ -56,6 +56,30 @@ def test_docx_pages_follow_page_breaks(tmp_path):
     assert doc.pages == 3
 
 
+def test_docx_content_controls_keep_table_rows_and_cells_in_order(tmp_path):
+    def control(content):
+        return f"<w:sdt><w:sdtPr/><w:sdtContent>{content}</w:sdtContent></w:sdt>"
+
+    def cell(value):
+        return f"<w:tc>{docgen._p(value)}</w:tc>"
+
+    header = f"<w:tr>{cell('Item')}{cell('Units')}{cell('Price')}</w:tr>"
+    first = f"<w:tr>{cell('Pears')}{cell('2')}{cell('5')}</w:tr>"
+    repeated = f"<w:tr>{cell('Apples')}{cell('4')}{cell('8')}</w:tr>"
+    last = f"<w:tr>{cell('Lemons')}{control(cell('3'))}{cell('6')}</w:tr>"
+    table = f"<w:tbl>{header}{first}{control(control(repeated))}{last}</w:tbl>"
+    path = tmp_path / "form.docx"
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr(
+            "word/document.xml",
+            f'<w:document xmlns:w="{docgen.W}"><w:body>{control(table)}</w:body></w:document>',
+        )
+
+    block = _table(parse_document(path))
+    assert block.header == ["Units", "Price"]
+    assert block.rows == [["Pears", "2", "5"], ["Apples", "4", "8"], ["Lemons", "3", "6"]]
+
+
 def test_pptx_slides_are_pages_with_titles_boxes_tables_and_notes(tmp_path):
     doc = parse_document(docgen.make_pptx(tmp_path / "deck.pptx"))
     assert doc.status == "ok", doc.error
