@@ -55,9 +55,16 @@ def build_card(doc: ParsedDoc, sections: list[Section], *, use_file_name: bool =
     return Card(text=text, years=sorted(years))
 
 
+_YEAR_TOKEN = re.compile(r"(?<!\d)(?:fy|cy|q[1-4])?[\s'’]?(19[5-9]\d|20\d\d)(?!\d)", re.I)
+_SHORT_QUARTER_YEAR = re.compile(r"(?<!\d)q[1-4][\s'’](\d{2})(?!\d)", re.I)
+
+
 def query_years(query: str) -> list[int]:
     """Years a question is about, including the ones written as FY2018 or Q2'23 style tokens."""
-    found = {int(y) for y in re.findall(r"(?:fy|cy|q[1-4])?[\s']?(19[5-9]\d|20\d\d)", query, re.I)}
+    found = {int(y) for y in _YEAR_TOKEN.findall(query)}
+    for short in _SHORT_QUARTER_YEAR.findall(query):
+        year = int(short)
+        found.add(year + (1900 if year >= 50 else 2000))
     return sorted(found)
 
 
