@@ -251,6 +251,8 @@ def route(
     Each card scores 1/(1 + its BM25 rank), plus year_bonus when it covers the year the query names, plus
     name_bonus × the share of the query's name words (capitalised words, weighted by rarity) on the card.
     """
+    if n <= 0:
+        return []
     years = query_years(query)
     q = fts_query(" ".join([query, *map(str, years)]))
     if q is None:
@@ -304,6 +306,8 @@ def _search(
         raise PdfctxError("vector search needs an embedder (index and search with the same one)")
     if cfg.rerank and reranker is None:
         raise PdfctxError("rerank needs a reranker")
+    if k <= 0:
+        return []
 
     prior: dict[str, float] = {}
     if doc_ids is None and cfg.route_docs and store.count_documents() > cfg.route_docs:

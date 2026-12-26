@@ -104,6 +104,53 @@ def _post(url: str, key_env: str, payload: dict) -> dict:
         raise PdfctxError(f"cannot reach {url}: {e.reason}") from e
 
 
+def _valid_index(item: object, expected: int, seen: set[int], provider: str) -> int:
+    if not isinstance(item, dict):
+        raise PdfctxError(f"{provider} response entry must be an object")
+    idx = item.get("index")
+    if isinstance(idx, bool) or not isinstance(idx, int) or not 0 <= idx < expected:
+        raise PdfctxError(f"{provider} returned out-of-range index {idx!r} for batch of {expected}")
+    if idx in seen:
+        raise PdfctxError(f"{provider} returned duplicate index {idx}")
+    seen.add(idx)
+    return idx
+
+
+def _ordered_embeddings(items: object, expected: int, provider: str) -> list[list[float]]:
+    if not isinstance(items, list) or len(items) != expected:
+        got = len(items) if isinstance(items, list) else type(items).__name__
+        raise PdfctxError(f"{provider} returned {got} embeddings for batch of {expected}")
+    ordered: list[list[float] | None] = [None] * expected
+    seen: set[int] = set()
+    for item in items:
+        idx = _valid_index(item, expected, seen, provider)
+        vec = item.get("embedding")
+        if not isinstance(vec, list) or not vec:
+            raise PdfctxError(f"{provider} returned invalid embedding at index {idx}")
+        floats: list[float] = []
+        for x in vec:
+            if isinstance(x, bool) or not isinstance(x, int | float) or not math.isfinite(x):
+                raise PdfctxError(f"{provider} returned non-finite embedding value at index {idx}")
+            floats.append(float(x))
+        ordered[idx] = _normalize(floats)
+    return [v for v in ordered if v is not None]
+
+
+def _ordered_scores(items: object, expected: int, provider: str) -> list[float]:
+    if not isinstance(items, list) or len(items) != expected:
+        got = len(items) if isinstance(items, list) else type(items).__name__
+        raise PdfctxError(f"{provider} returned {got} rerank scores for batch of {expected}")
+    scores = [0.0] * expected
+    seen: set[int] = set()
+    for item in items:
+        idx = _valid_index(item, expected, seen, provider)
+        raw = item.get("relevance_score")
+        if isinstance(raw, bool) or not isinstance(raw, int | float) or not math.isfinite(raw):
+            raise PdfctxError(f"{provider} returned non-finite relevance_score at index {idx}")
+        scores[idx] = float(raw)
+    return scores
+
+
 class OpenAIEmbedder:
     def __init__(self, model: str = "text-embedding-3-small", dim: int = 1536):
         self.model, self.dim, self.name = model, dim, f"openai:{model}"
@@ -111,12 +158,13 @@ class OpenAIEmbedder:
     def embed(self, texts: list[str]) -> list[list[float]]:
         out: list[list[float]] = []
         for i in range(0, len(texts), 64):
+            batch = texts[i : i + 64]
             r = _post(
                 "https://api.openai.com/v1/embeddings",
                 "OPENAI_API_KEY",
-                {"model": self.model, "input": texts[i : i + 64]},
+                {"model": self.model, "input": batch},
             )
-            out += [_normalize(d["embedding"]) for d in sorted(r["data"], key=lambda d: d["index"])]
+            out += _ordered_embeddings(r.get("data"), len(batch), "openai")
         return out
 
 
@@ -127,12 +175,13 @@ class VoyageEmbedder:
     def embed(self, texts: list[str]) -> list[list[float]]:
         out: list[list[float]] = []
         for i in range(0, len(texts), 64):
+            batch = texts[i : i + 64]
             r = _post(
                 "https://api.voyageai.com/v1/embeddings",
                 "VOYAGE_API_KEY",
-                {"model": self.model, "input": texts[i : i + 64]},
+                {"model": self.model, "input": batch},
             )
-            out += [_normalize(d["embedding"]) for d in sorted(r["data"], key=lambda d: d["index"])]
+            out += _ordered_embeddings(r.get("data"), len(batch), "voyage")
         return out
 
 
@@ -141,15 +190,14 @@ class CohereReranker:
         self.model, self.name = model, f"cohere:{model}"
 
     def score(self, query: str, texts: list[str]) -> list[float]:
+        if not texts:
+            return []
         r = _post(
             "https://api.cohere.com/v2/rerank",
             "COHERE_API_KEY",
             {"model": self.model, "query": query, "documents": texts},
         )
-        scores = [0.0] * len(texts)
-        for item in r["results"]:
-            scores[item["index"]] = float(item["relevance_score"])
-        return scores
+        return _ordered_scores(r.get("results"), len(texts), "cohere")
 
 
 class VoyageReranker:
@@ -157,15 +205,14 @@ class VoyageReranker:
         self.model, self.name = model, f"voyage:{model}"
 
     def score(self, query: str, texts: list[str]) -> list[float]:
+        if not texts:
+            return []
         r = _post(
             "https://api.voyageai.com/v1/rerank",
             "VOYAGE_API_KEY",
             {"model": self.model, "query": query, "documents": texts},
         )
-        scores = [0.0] * len(texts)
-        for item in r["data"]:
-            scores[item["index"]] = float(item["relevance_score"])
-        return scores
+        return _ordered_scores(r.get("data"), len(texts), "voyage")
 
 
 def get_embedder(name: str | None) -> Embedder | None:
