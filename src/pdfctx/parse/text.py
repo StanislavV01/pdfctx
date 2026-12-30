@@ -186,7 +186,7 @@ def parse_html(path: Path) -> ParsedDoc:
 
 _ATX = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 _SETEXT = re.compile(r"^(=+|-+)\s*$")
-_FENCE = re.compile(r"^(```|~~~)")
+_FENCE = re.compile(r"^(`{3,}|~{3,})")
 _TABLE_SEP = re.compile(r"^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$")
 
 
@@ -239,12 +239,17 @@ def parse_markdown(path: Path, *, plain: bool = False) -> ParsedDoc:
                 flush()
             i += 1
             continue
-        if _FENCE.match(stripped):
+        opening = _FENCE.match(stripped)
+        if opening:
             flush()
-            fence = stripped[:3]
+            fence = opening.group(1)
             code = []
             i += 1
-            while i < len(lines) and not lines[i].strip().startswith(fence):
+            while i < len(lines):
+                candidate = lines[i].strip()
+                # A closing fence has the same marker, at least the opening length, and no info string.
+                if candidate.startswith(fence) and not candidate.strip(fence[0]):
+                    break
                 code.append(lines[i])
                 i += 1
             b.paragraph("\n".join(code))
