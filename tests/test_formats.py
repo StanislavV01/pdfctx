@@ -109,6 +109,24 @@ def test_markdown_code_fences_are_not_headings(tmp_path):
     assert any(b.text == REVENUE_SENTENCE for b in doc.blocks)  # emphasis markup dropped
 
 
+@pytest.mark.parametrize(
+    ("opening", "literal", "closing"),
+    [
+        ("````markdown", "```", "````"),
+        ("~~~~markdown", "~~~", "~~~~~"),
+        ("```markdown", "``` another example", "```"),
+    ],
+)
+def test_markdown_code_fence_keeps_short_or_nonclosing_markers(tmp_path, opening, literal, closing):
+    path = tmp_path / "example.md"
+    code = f"A literal Markdown example\n{literal}\n# not a section inside code"
+    path.write_text(f"# Guide\n\n{opening}\n{code}\n{closing}\n\n## Actual section\n\nFinal paragraph.\n")
+    doc = parse_document(path)
+    assert doc.status == "ok"
+    assert [b.text for b in doc.blocks if b.kind == "heading"] == ["Guide", "Actual section"]
+    assert [b.text for b in doc.blocks if b.kind == "paragraph"] == [code, "Final paragraph."]
+
+
 def test_plain_text_is_paragraphs(tmp_path):
     p = tmp_path / "notes.txt"
     p.write_text("First paragraph about the termination notice period.\n\n# kept as text\nsecond line\n")
