@@ -66,7 +66,7 @@ METRICS: dict[str, list[str]] = {
 
 _YEAR = re.compile(r"\b(19[89]\d|20[0-4]\d)\b")
 _UNIT = re.compile(r"\b(?:in\s+)?(thousands|millions|billions)\b", re.I)
-_NUM = re.compile(r"^\(?-?\$?\(?\s*([\d,]+(?:\.\d+)?)\s*\)?\s*%?\)?$")
+_NUM = re.compile(r"^\(?(?:-?\$?|\$-)\(?\s*([\d,]+(?:\.\d+)?)\s*\)?\s*%?\)?$")
 
 
 def norm(label: str) -> str:
