@@ -31,7 +31,7 @@ def _failed(path: Path, e: Exception) -> ParsedDoc:
 _SKIP = {"script", "style", "noscript", "template", "svg", "head", "nav", "button", "select", "form"}
 _BLOCK = {
     "p", "div", "section", "article", "main", "aside", "header", "footer", "li", "ul", "ol", "dl", "dt", "dd",
-    "blockquote", "pre", "figure", "figcaption", "address", "details", "summary", "hr", "br", "body",
+    "blockquote", "pre", "figure", "figcaption", "address", "details", "summary", "hr", "body",
 }  # fmt: skip
 _HEADING = re.compile(r"^h([1-6])$")
 
@@ -73,6 +73,12 @@ class _HtmlReader(HTMLParser):
                 self.skip += 1
             return
         if self.skip:
+            return
+        if tag == "br":
+            if self.heading or self.tables:
+                self._sink().append(" ")
+            else:
+                self._flush()
             return
         m = _HEADING.match(tag)
         if self.heading and (tag in _BLOCK or tag == "table" or m) and not self.tables:
