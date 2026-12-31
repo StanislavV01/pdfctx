@@ -103,6 +103,7 @@ def context_pack(store: Store, hits: list[Hit], budget_tokens: int) -> dict:
     blocks = store.blocks_by_ids({h.block_id for h in hits})
     chosen: list[tuple[BlockRow, dict]] = []
     seen: set[str] = set()
+    neighbors: list[BlockRow] = []
     used, dropped = 0, 0
 
     def add(b: BlockRow, item: dict) -> bool:
@@ -132,16 +133,24 @@ def context_pack(store: Store, hits: list[Hit], budget_tokens: int) -> dict:
             }
         else:
             item = {"block_id": b.id, "kind": b.kind, "page": b.page, "text": b.text}
-            # A short hit (a heading or one-line paragraph) is easier to use with the paragraph before it.
-            if b.kind == "paragraph" and b.tokens < 40 and b.idx > 0:
-                try:
-                    prev = store.get_block(f"{b.doc_id}:b{b.idx - 1}")
-                except PdfctxError:
-                    prev = None
-                if prev and prev.section_id == b.section_id and prev.kind == "paragraph":
-                    add(prev, {"block_id": prev.id, "kind": prev.kind, "page": prev.page, "text": prev.text})
         if not add(b, item):
             dropped += 1
+            continue
+
+        # A short paragraph is easier to use with the paragraph before it.
+        # Defer optional context until all ranked hits have been considered:
+        # otherwise an unrelated neighbor can consume the budget and evict the
+        # actual answer, or displace evidence from a later hit.
+        if h.unit_kind != "row" and b.kind == "paragraph" and b.tokens < 40 and b.idx > 0:
+            try:
+                prev = store.get_block(f"{b.doc_id}:b{b.idx - 1}")
+            except PdfctxError:
+                prev = None
+            if prev and prev.section_id == b.section_id and prev.kind == "paragraph":
+                neighbors.append(prev)
+
+    for prev in neighbors:
+        add(prev, {"block_id": prev.id, "kind": prev.kind, "page": prev.page, "text": prev.text})
 
     chosen.sort(key=lambda x: (x[0].doc_id, x[0].idx))
     sections: list[dict] = []

@@ -149,3 +149,71 @@ def test_hide_paths_reports_files_relative_to_their_root(tmp_path):
     (doc,) = lib.list_documents()["documents"]
     assert doc["file"] == "reports/sub.pdf"
     lib.close()
+
+
+def test_context_pack_retains_the_only_hit_when_preceding_context_would_fill_budget(tmp_path):
+    path = tmp_path / "report.md"
+    background = ("Background information for the annual filing. " * 17).strip()
+    evidence = "Zirconium storage costs were $42."
+    path.write_text(f"# Filing\n\n{background}\n\n{evidence}\n", encoding="utf-8")
+    lib = Library(tmp_path / "index.db", roots=[path])
+    try:
+        (hit,) = lib.search("zirconium")["results"]
+        assert hit["text"] == evidence
+
+        pack = lib.context_pack("zirconium", budget_tokens=200)
+        blocks = [b for s in pack["sections"] for b in s["blocks"]]
+        # The optional preceding paragraph costs 196 tokens, the only real hit
+        # costs 9. Reserving context first used to evict the answer itself.
+        assert [b["block_id"] for b in blocks] == [hit["block_id"]]
+        assert pack["used_tokens"] == 9
+        assert pack["dropped"] == 0
+    finally:
+        lib.close()
+
+
+@pytest.mark.parametrize("budget,include_background", [(200, False), (400, True)])
+def test_context_pack_reserves_budget_for_multiple_hits_before_neighbors(
+    tmp_path, budget, include_background
+):
+    path = tmp_path / "report.md"
+    background = ("Background information for the annual filing. " * 16).strip()
+    cost = "Zirconium storage costs were $42; zirconium price rose."
+    quantity = "Zirconium inventory was 120 kilograms."
+    path.write_text(f"# Filing\n\n{background}\n\n{cost}\n\n## Inventory\n\n{quantity}\n", encoding="utf-8")
+    lib = Library(tmp_path / "index.db", roots=[path])
+    try:
+        hits = lib.search("zirconium", k=10)["results"]
+        assert [h["text"] for h in hits] == [cost, quantity]
+
+        pack = lib.context_pack("zirconium", budget_tokens=budget)
+        blocks = [b for s in pack["sections"] for b in s["blocks"]]
+        # The first hit and its neighbor fit (14 + 184), but adding that
+        # neighbor immediately would crowd out the second ranked hit (10).
+        expected = ([background] if include_background else []) + [cost, quantity]
+        assert [b["text"] for b in blocks] == expected
+        assert pack["used_tokens"] == (208 if include_background else 24)
+        assert pack["used_tokens"] <= budget
+        assert pack["dropped"] == 0
+    finally:
+        lib.close()
+
+
+def test_context_pack_does_not_add_context_for_a_hit_that_cannot_fit(tmp_path):
+    path = tmp_path / "report.md"
+    first = ("Zirconium is included in the annual filing. " * 17).strip() + " Notes remain preliminary."
+    background = "Additional background."
+    second = "Zirconium inventory was 120 kilograms."
+    path.write_text(f"# Filing\n\n{first}\n\n## Inventory\n\n{background}\n\n{second}\n", encoding="utf-8")
+    lib = Library(tmp_path / "index.db", roots=[path])
+    try:
+        hits = lib.search("zirconium", k=10)["results"]
+        assert [h["text"] for h in hits] == [first, second]
+
+        pack = lib.context_pack("zirconium", budget_tokens=200)
+        blocks = [b for s in pack["sections"] for b in s["blocks"]]
+        assert [b["text"] for b in blocks] == [first]
+        assert pack["used_tokens"] <= 200
+        assert pack["dropped"] == 1
+    finally:
+        lib.close()
