@@ -56,6 +56,26 @@ def test_docx_pages_follow_page_breaks(tmp_path):
     assert doc.pages == 3
 
 
+def test_docx_keeps_nonbreaking_hyphens_in_text_and_table_cells(tmp_path):
+    def label(left, right):
+        return f"<w:p><w:r><w:t>{left}</w:t><w:noBreakHyphen/><w:t>{right}</w:t></w:r></w:p>"
+
+    paragraph = label("See section A", "12.")
+    header = f"<w:tr><w:tc>{docgen._p('Code')}</w:tc><w:tc>{docgen._p('Units')}</w:tc></w:tr>"
+    row = f"<w:tr><w:tc>{label('AB', '123')}</w:tc><w:tc>{docgen._p('5')}</w:tc></w:tr>"
+    table = f"<w:tbl>{header}{row}</w:tbl>"
+    path = tmp_path / "codes.docx"
+    with zipfile.ZipFile(path, "w") as z:
+        z.writestr(
+            "word/document.xml",
+            f'<w:document xmlns:w="{docgen.W}"><w:body>{paragraph}{table}</w:body></w:document>',
+        )
+
+    doc = parse_document(path)
+    assert doc.blocks[0].text == "See section A\N{NON-BREAKING HYPHEN}12."
+    assert _table(doc).rows == [["AB\N{NON-BREAKING HYPHEN}123", "5"]]
+
+
 def test_docx_content_controls_keep_table_rows_and_cells_in_order(tmp_path):
     def control(content):
         return f"<w:sdt><w:sdtPr/><w:sdtContent>{content}</w:sdtContent></w:sdt>"
