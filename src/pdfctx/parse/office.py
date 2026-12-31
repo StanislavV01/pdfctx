@@ -238,7 +238,13 @@ def _shape_box(sp: ET.Element) -> BBox:
 def _paragraphs(tx: ET.Element) -> str:
     out = []
     for p in tx.iter(f"{A}p"):
-        text = "".join((t.text or "") for t in p.iter(f"{A}t"))
+        parts = []
+        for node in p.iter():
+            if node.tag == f"{A}t":
+                parts.append(node.text or "")
+            elif node.tag == f"{A}br":
+                parts.append("\n")
+        text = "".join(parts)
         if text.strip():
             out.append(text)
     return "\n".join(out)
