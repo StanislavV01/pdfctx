@@ -99,6 +99,8 @@ def _docx_text(el: ET.Element) -> str:
     for node in el.iter():
         if node.tag == f"{W}t":
             out.append(node.text or "")
+        elif node.tag == f"{W}noBreakHyphen":
+            out.append("\u2011")
         elif node.tag == f"{W}tab":
             out.append(" ")
         elif node.tag in (f"{W}br", f"{W}cr"):
