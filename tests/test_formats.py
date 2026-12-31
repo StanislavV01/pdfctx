@@ -94,6 +94,17 @@ def test_pptx_slides_are_pages_with_titles_boxes_tables_and_notes(tmp_path):
     assert any(b.text == "Speaker notes: Legal reviewed this." and b.page == 3 for b in doc.blocks)
 
 
+def test_pptx_soft_breaks_separate_words_but_formatting_runs_do_not(tmp_path, monkeypatch):
+    shape = docgen._sp("North", "body", 0, 0).replace(
+        "North</a:t></a:r>",
+        "Nor</a:t></a:r><a:r><a:t>th</a:t></a:r><a:br/><a:r><a:t>South</a:t></a:r>",
+    )
+    monkeypatch.setattr(docgen, "SLIDES", [("Sales by region", [shape], "")])
+    doc = parse_document(docgen.make_pptx(tmp_path / "regions.pptx"))
+    assert doc.status == "ok"
+    assert [b.text for b in doc.blocks if b.kind == "paragraph"] == ["North\nSouth"]
+
+
 def test_html_skips_script_style_and_nav(tmp_path):
     doc = parse_document(docgen.make_html(tmp_path / "r.html"))
     texts = " ".join(b.text for b in doc.blocks)
