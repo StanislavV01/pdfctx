@@ -102,6 +102,20 @@ def test_html_skips_script_style_and_nav(tmp_path):
     assert _table(doc).caption == "In thousands"
 
 
+@pytest.mark.parametrize("br", ["<br>", "<br/>"])
+def test_html_line_break_keeps_the_full_section_heading(tmp_path, br):
+    path = tmp_path / "report.html"
+    path.write_text(f"<h2>2.1{br}<em>Revenue</em></h2><p>First{br}Second</p>")
+    doc = parse_document(path)
+    assert [(b.kind, b.text) for b in doc.blocks] == [
+        ("heading", "2.1 Revenue"),
+        ("paragraph", "First"),
+        ("paragraph", "Second"),
+    ]
+    sections, _ = build_outline(doc)
+    assert "2.1 Revenue" in [s.title for s in sections]
+
+
 def test_markdown_code_fences_are_not_headings(tmp_path):
     doc = parse_document(docgen.make_markdown(tmp_path / "r.md"))
     assert "# not a heading inside code" in " ".join(b.text for b in doc.blocks if b.kind == "paragraph")
